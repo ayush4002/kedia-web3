@@ -1,26 +1,60 @@
 {{--
-    Interactive inventory: every REAL unit of a project drawn as a colour-coded cell
-    (available / on hold / sold). Click a cell to select the unit.
+    Interactive inventory. Every REAL unit of a project is drawn as part of an
+    illustrative site view chosen from the unit type:
+      - apartments → a tower elevation inside its society (floors × flats)
+      - villas     → a lane of villa façades facing each other across a boulevard
+      - plots      → a layout plan with parcels sized by plot area
+    Each unit is a <button data-unit> coloured by status; clicking one fills the panel.
 --}}
 @props(['project', 'units'])
 @php
-    $groups = $units->groupBy(fn ($u) => $u->tower_or_block ?: __('Phase 1'));
-    $cell = [
-        'available' => 'border-status-available/60 bg-status-available/15 text-paper hover:bg-status-available/35',
-        'on_hold' => 'border-brass/60 bg-brass/15 text-paper hover:bg-brass/30',
-        'sold' => 'border-paper/15 bg-paper/5 text-paper/40',
+    $type = strtolower((string) ($units->first()->unit_type ?? $project->type));
+    $kind = match (true) {
+        str_contains($type, 'apart') || str_contains($type, 'flat') => 'tower',
+        str_contains($type, 'villa') || str_contains($type, 'house') => 'villas',
+        default => 'plots',
+    };
+    // Normalise block labels: a mis-encoded import can turn "·" into "??".
+    $groups = $units->groupBy(fn ($u) => str_replace([' ?? ', ' ? '], ' · ', $u->tower_or_block ?: __('Phase 1')));
+    $tone = [
+        'available' => 'border-status-available/70 bg-status-available/20 text-paper hover:bg-status-available/40',
+        'on_hold' => 'border-brass/70 bg-brass/20 text-paper hover:bg-brass/35',
+        'sold' => 'border-paper/15 bg-paper/[0.04] text-paper/35',
     ];
     $first = $units->firstWhere('status', 'available') ?? $units->first();
+    $sqyd = fn ($u) => rtrim(rtrim(number_format((float) $u->area_sqyd, 2), '0'), '.');
+    $payload = fn ($u) => json_encode([
+        'code' => $u->unit_code,
+        'number' => $u->unit_number,
+        'title' => $u->title,
+        'status' => $u->status,
+        'statusLabel' => $u->status_label,
+        'area' => \App\Support\Format::inr($u->area_sqft) . ' ' . __('sq ft'),
+        'plot' => $sqyd($u) . ' ' . __('sq yd'),
+        'level' => __($u->floor_level ?: '—'),
+        'facing' => $u->facing,
+        'price' => $u->price_formatted,
+        'url' => $u->url,
+        'book' => route('booking.checkout', $u->id),
+    ]);
+    $btn = 'transition focus-visible:outline-brass aria-pressed:ring-2 aria-pressed:ring-brass aria-pressed:ring-offset-2 aria-pressed:ring-offset-navy';
+    $shared = ['tone' => $tone, 'payload' => $payload, 'first' => $first, 'btn' => $btn, 'sqyd' => $sqyd];
 @endphp
 <div {{ $attributes->merge(['class' => 'overflow-hidden rounded-[2rem] bg-navy text-paper']) }} data-inventory>
     <div class="grid lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <div class="relative p-6 sm:p-8">
+        <div class="relative min-w-0 p-6 sm:p-8">
             <div class="blueprint-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
             <div class="relative">
                 <div class="flex flex-wrap items-center justify-between gap-4">
                     <div>
                         <div class="eyebrow">{{ __('Interactive inventory') }}</div>
-                        <h3 class="mt-1 font-serif text-2xl">{{ __('Pick your unit') }}</h3>
+                        <h3 class="mt-1 font-serif text-2xl">
+                            @switch($kind)
+                                @case('tower') {{ __('Pick your floor and flat') }} @break
+                                @case('villas') {{ __('Pick your villa') }} @break
+                                @default {{ __('Pick your plot') }}
+                            @endswitch
+                        </h3>
                     </div>
                     <ul class="flex flex-wrap gap-4 font-mono text-[11px] uppercase tracking-wider text-paper/70" aria-label="{{ __('Legend') }}">
                         <li class="flex items-center gap-1.5"><span class="h-3 w-3 rounded-sm bg-status-available" aria-hidden="true"></span>{{ __('Available') }} ({{ $units->where('status', 'available')->count() }})</li>
@@ -32,32 +66,13 @@
                 @foreach($groups as $block => $blockUnits)
                     <div class="mt-8">
                         <div class="label flex items-center gap-3 text-paper/50"><span class="h-px flex-1 bg-paper/10" aria-hidden="true"></span>{{ $block }}<span class="h-px flex-1 bg-paper/10" aria-hidden="true"></span></div>
-                        <div class="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-5 xl:grid-cols-7">
-                            @foreach($blockUnits as $unit)
-                                <button type="button"
-                                    class="rounded-lg border px-2 py-3 text-center transition focus-visible:outline-brass aria-pressed:ring-2 aria-pressed:ring-brass aria-pressed:ring-offset-2 aria-pressed:ring-offset-navy {{ $cell[$unit->status] ?? $cell['sold'] }}"
-                                    aria-pressed="{{ $first && $unit->id === $first->id ? 'true' : 'false' }}"
-                                    aria-label="{{ $unit->unit_number }} — {{ $unit->status_label }}, {{ $unit->price_formatted }}"
-                                    data-unit="{{ json_encode([
-                                        'code' => $unit->unit_code,
-                                        'number' => $unit->unit_number,
-                                        'title' => $unit->title,
-                                        'status' => $unit->status,
-                                        'statusLabel' => $unit->status_label,
-                                        'area' => \App\Support\Format::inr($unit->area_sqft) . ' ' . __('sq ft'),
-                                        'plot' => rtrim(rtrim(number_format((float) $unit->area_sqyd, 2), '0'), '.') . ' ' . __('sq yd'),
-                                        'facing' => $unit->facing,
-                                        'price' => $unit->price_formatted,
-                                        'url' => $unit->url,
-                                        'book' => route('booking.checkout', $unit->id),
-                                    ]) }}">
-                                    <span class="block font-mono text-[11px] font-medium">{{ preg_replace('/^[A-Z]+-/', '', $unit->unit_code) }}</span>
-                                    <span class="mt-0.5 block font-mono text-[9px] opacity-70">{{ rtrim(rtrim(number_format((float) $unit->area_sqyd, 1), '0'), '.') }} {{ __('sq yd') }}</span>
-                                </button>
-                            @endforeach
-                        </div>
+                        @include('components.inventory.' . $kind, ['block' => $block, 'blockUnits' => $blockUnits] + $shared)
                     </div>
                 @endforeach
+
+                @if($units->isNotEmpty())
+                    <p class="mt-6 font-mono text-[10px] uppercase tracking-wider text-paper/35">{{ __('Illustrative view, not to scale. Tap a unit to see its details.') }}</p>
+                @endif
             </div>
         </div>
 
@@ -73,7 +88,11 @@
                 <dl class="mt-6 space-y-3 border-y border-paper/10 py-5 text-sm">
                     <div class="flex justify-between gap-4"><dt class="label text-paper/50">{{ __('Unit code') }}</dt><dd class="font-mono" data-inv="code">{{ $first->unit_code }}</dd></div>
                     <div class="flex justify-between gap-4"><dt class="label text-paper/50">{{ __('Area') }}</dt><dd data-inv="area">{{ \App\Support\Format::inr($first->area_sqft) }} {{ __('sq ft') }}</dd></div>
-                    <div class="flex justify-between gap-4"><dt class="label text-paper/50">{{ __('Plot size') }}</dt><dd data-inv="plot">{{ rtrim(rtrim(number_format((float) $first->area_sqyd, 2), '0'), '.') }} {{ __('sq yd') }}</dd></div>
+                    @if($kind === 'tower')
+                        <div class="flex justify-between gap-4"><dt class="label text-paper/50">{{ __('Floor') }}</dt><dd data-inv="level">{{ __($first->floor_level ?: '—') }}</dd></div>
+                    @else
+                        <div class="flex justify-between gap-4"><dt class="label text-paper/50">{{ __('Plot size') }}</dt><dd data-inv="plot">{{ $sqyd($first) }} {{ __('sq yd') }}</dd></div>
+                    @endif
                     <div class="flex justify-between gap-4"><dt class="label text-paper/50">{{ __('Facing') }}</dt><dd data-inv="facing">{{ $first->facing }}</dd></div>
                 </dl>
                 <div class="mt-5">
