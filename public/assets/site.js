@@ -296,18 +296,30 @@
   function revealAll() { $$('[data-reveal]').forEach((n) => n.classList.add('is-in')); }
 
   function wireReveal() {
+    const nodes = $$('[data-reveal]');
+    if (!nodes.length) return;
     if (reduceMotion || !('IntersectionObserver' in window)) { revealAll(); return; }
+
+    // Reveal above-the-fold & near-viewport items immediately so pages never flash blank
+    const cutoff = window.innerHeight * 1.15;
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         const node = entry.target;
-        const delay = parseInt(node.dataset.revealDelay || '0', 10);
+        const delay = Math.min(parseInt(node.dataset.revealDelay || '0', 10), 250);
         setTimeout(() => node.classList.add('is-in'), delay);
         io.unobserve(node);
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    $$('[data-reveal]').forEach((n) => io.observe(n));
-    setTimeout(revealAll, 4000); // never leave content hidden
+    }, { rootMargin: '120px 0px 120px 0px', threshold: 0.01 });
+
+    nodes.forEach((n) => {
+      if (n.getBoundingClientRect().top < cutoff) {
+        n.classList.add('is-in');
+      } else {
+        io.observe(n);
+      }
+    });
+    setTimeout(revealAll, 1500); // never leave content hidden
   }
 
   function wireDraw() {

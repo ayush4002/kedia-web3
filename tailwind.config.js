@@ -5,36 +5,37 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // "The Jaipur Blueprint" palette
+        // Claude Warm Editorial + Jaipur Heritage palette (see DESIGN.md)
         navy: {
-          DEFAULT: '#0E1520', // the site's existing navy
-          900: '#0A0F17',
-          800: '#0E1520',
-          700: '#152033',
-          600: '#1D2B42',
-          500: '#2A3A55',
+          DEFAULT: '#141413', // Deep Warm Charcoal
+          900: '#0D0D0C',
+          800: '#141413',
+          700: '#1F1E1C',
+          600: '#2B2A27',
+          500: '#3D3B37',
         },
         paper: {
-          DEFAULT: '#F6F1E7',
-          50: '#FBF8F2',
-          100: '#F6F1E7',
-          200: '#EDE5D4',
-          300: '#E0D5BE',
+          DEFAULT: '#F5F4ED', // Claude Warm Parchment
+          50: '#FAF9F5',
+          100: '#F5F4ED',
+          200: '#EAE7DD',
+          300: '#DDD8CA',
         },
         brass: {
-          DEFAULT: '#C8A24B',
-          300: '#DEC48A',
-          400: '#D3B263',
-          500: '#C8A24B',
-          600: '#A9863A',
-          700: '#86692E',
+          DEFAULT: '#CC785C', // Jaipur Terracotta / Claude Coral
+          300: '#E6A993',
+          400: '#D88E73',
+          500: '#CC785C',
+          600: '#B86245',
+          700: '#A9583E',
         },
-        terracotta: '#C2674B', // tiny hover details only
-        ink: '#1B2433',
+        terracotta: '#A9583E', // Deep Clay accent
+        sand: '#C9B38C', // Subtle Sandstone detail
+        ink: '#262523', // Warm Charcoal body ink
         status: {
-          available: '#3F8F6B',
-          hold: '#C8A24B',
-          sold: '#9A8F80',
+          available: '#3B7A57', // Warm Sage Emerald
+          hold: '#B86D3B', // Warm Amber Ochre
+          sold: '#87867F', // Warm Stone Muted
         },
       },
       fontFamily: {

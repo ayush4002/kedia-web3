@@ -3,7 +3,7 @@
 @section('title', 'EMI, Price & Home Loan Tools | Kedia Builders & Colonizers')
 @section('meta_description', 'Home loan EMI calculator, property price calculator for Kedia projects in Jaipur, stamp duty estimate and home loan enquiry.')
 
-@php $range = 'w-full accent-[#C8A24B]'; @endphp
+@php $range = 'w-full accent-brass'; @endphp
 
 @section('content')
 <x-page-hero :eyebrow="__('Tools')" :title="__('Plan the numbers')" :crumb="__('Tools')">

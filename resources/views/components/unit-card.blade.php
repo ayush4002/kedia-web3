@@ -1,7 +1,7 @@
 {{-- Unit "product" card with shortlist and compare. --}}
 @props(['unit', 'layout' => 'grid'])
 @php $img = $unit->relationLoaded('project') && $unit->project ? \App\Models\Project::media($unit->project->cover_image, 600) : null; @endphp
-<article {{ $attributes->merge(['class' => 'group relative flex flex-col overflow-hidden rounded-[1.25rem] border border-navy/10 bg-paper-50 transition duration-300 hover:-translate-y-0.5 hover:border-brass/60 hover:shadow-[0_24px_50px_-30px_rgba(14,21,32,0.5)] ' . ($layout === 'list' ? 'sm:flex-row' : '')]) }} data-reveal>
+<article {{ $attributes->merge(['class' => 'group relative flex flex-col overflow-hidden rounded-[1.25rem] border border-navy/10 bg-paper-50 transition duration-300 hover:-translate-y-0.5 hover:border-brass/70 hover:shadow-[0_20px_44px_-26px_rgba(20,20,19,0.32)] ' . ($layout === 'list' ? 'sm:flex-row' : '')]) }} data-reveal>
     <a href="{{ $unit->url }}" class="block {{ $layout === 'list' ? 'sm:w-60 sm:flex-none' : '' }}" tabindex="-1" aria-hidden="true">
         <div class="relative {{ $layout === 'list' ? 'aspect-[4/3] sm:aspect-auto sm:h-full' : 'aspect-[4/3]' }} overflow-hidden bg-navy">
             @if($img)

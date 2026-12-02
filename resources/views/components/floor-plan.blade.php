@@ -48,18 +48,18 @@
     </div>
     <svg viewBox="0 0 490 370" class="mt-4 w-full" role="group" aria-label="{{ __('Interactive floor plan. Select a room for details.') }}">
         <defs>
-            <pattern id="{{ $uid }}-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#0E1520" stroke-opacity=".06"/></pattern>
+            <pattern id="{{ $uid }}-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#141413" stroke-opacity=".06"/></pattern>
         </defs>
         <rect width="490" height="370" fill="url(#{{ $uid }}-grid)"/>
         @foreach($rooms as [$key, $label, $x, $y, $w, $h, $share])
             <g tabindex="0" role="button" class="cursor-pointer outline-none [&:focus-visible>rect]:stroke-brass [&:hover>rect]:fill-brass/25 [&.is-on>rect]:fill-brass/30 [&.is-on>rect]:stroke-brass"
                data-room="{{ $label }}" data-size="{{ \App\Support\Format::inr(round($sqft * $share)) }} {{ __('sq ft') }}" aria-label="{{ $label }}, {{ __('about') }} {{ round($sqft * $share) }} {{ __('sq ft') }}">
-                <rect x="{{ $x }}" y="{{ $y }}" width="{{ $w }}" height="{{ $h }}" fill="#FBF8F2" stroke="#0E1520" stroke-width="1.5" class="transition-colors"/>
-                <text x="{{ $x + $w / 2 }}" y="{{ $y + $h / 2 }}" text-anchor="middle" dominant-baseline="middle" font-family="JetBrains Mono, monospace" font-size="{{ $w < 110 ? 8 : 10 }}" fill="#0E1520" class="pointer-events-none uppercase">{{ \Illuminate\Support\Str::limit($label, $w < 110 ? 12 : 26, '…') }}</text>
+                <rect x="{{ $x }}" y="{{ $y }}" width="{{ $w }}" height="{{ $h }}" fill="#FAF9F5" stroke="#141413" stroke-width="1.5" class="transition-colors"/>
+                <text x="{{ $x + $w / 2 }}" y="{{ $y + $h / 2 }}" text-anchor="middle" dominant-baseline="middle" font-family="JetBrains Mono, monospace" font-size="{{ $w < 110 ? 8 : 10 }}" fill="#141413" class="pointer-events-none uppercase">{{ \Illuminate\Support\Str::limit($label, $w < 110 ? 12 : 26, '…') }}</text>
             </g>
         @endforeach
         {{-- north arrow --}}
-        <g transform="translate(455 22)" stroke="#C8A24B" fill="none" stroke-width="1.5"><path d="M0 14V-8M-5 -2l5 -8 5 8"/><text x="0" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#C8A24B" stroke="none">N</text></g>
+        <g transform="translate(455 22)" stroke="#CC785C" fill="none" stroke-width="1.5"><path d="M0 14V-8M-5 -2l5 -8 5 8"/><text x="0" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#CC785C" stroke="none">N</text></g>
     </svg>
     <p class="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm" aria-live="polite">
         <span class="font-medium text-navy" data-room-name>{{ __('Select a room') }}</span>

@@ -16,7 +16,7 @@
     $navLink = 'relative py-2 text-[13px] font-medium text-paper/80 transition hover:text-paper after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-brass after:transition-all hover:after:w-full';
     $iconBtn = 'relative grid h-10 w-10 place-items-center rounded-full text-paper/80 transition hover:bg-white/5 hover:text-paper';
 @endphp
-<header id="siteHeader" class="group/header sticky top-0 z-50 border-b border-white/5 bg-navy/95 text-paper backdrop-blur-md transition-shadow [&.is-scrolled]:shadow-[0_10px_40px_-20px_rgba(0,0,0,0.6)]">
+<header id="siteHeader" class="group/header sticky top-0 z-50 border-b border-paper/10 bg-navy/95 text-paper backdrop-blur-md transition-shadow [&.is-scrolled]:shadow-[0_12px_36px_-20px_rgba(20,20,19,0.75)]">
     <div class="container-site flex h-[76px] items-center justify-between gap-4">
         <a href="{{ route('home') }}" class="flex flex-none items-center" aria-label="{{ __('Kedia Builders & Colonizers — home') }}">
             <img src="{{ asset('assets/logo-white.png') }}" alt="Kedia Builders & Colonizers" class="h-10 w-auto sm:h-11" width="160" height="44">

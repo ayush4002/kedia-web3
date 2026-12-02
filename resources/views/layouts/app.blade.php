@@ -18,7 +18,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="theme-color" content="#0E1520">
+    <meta name="theme-color" content="#141413">
     <script>document.documentElement.classList.add('js');</script>
 
     <title>{{ $pageTitle }}</title>

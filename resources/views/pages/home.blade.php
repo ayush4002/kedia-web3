@@ -57,7 +57,7 @@
     {{-- product-style search bar --}}
     <div class="container-site absolute inset-x-0 bottom-0 z-20 translate-y-1/2">
         <form action="{{ route('projects.index') }}" method="GET" role="search" aria-label="{{ __('Find a home') }}"
-              class="grid gap-px overflow-hidden rounded-[1.75rem] border border-navy/10 bg-navy/10 shadow-[0_30px_60px_-30px_rgba(14,21,32,0.55)] sm:grid-cols-2 lg:grid-cols-[repeat(6,minmax(0,1fr))_auto]" data-reveal data-reveal-delay="500">
+              class="grid gap-px overflow-hidden rounded-[1.75rem] border border-navy/15 bg-paper-300 shadow-[0_24px_48px_-24px_rgba(20,20,19,0.28)] sm:grid-cols-2 lg:grid-cols-[repeat(6,minmax(0,1fr))_auto]" data-reveal data-reveal-delay="500">
             <input type="hidden" name="view" value="units">
             <div class="bg-paper-50 px-5 py-4">
                 <label for="hs_status" class="label block text-ink/50">{{ __('Status') }}</label>
@@ -217,7 +217,7 @@
             @foreach(config('kedia.leaders') as $i => $leader)
                 <article data-reveal data-reveal-delay="{{ $i * 120 }}" class="{{ $i === 1 ? 'md:mt-12' : '' }}">
                     <div class="arch aspect-[4/5] border border-brass/30 bg-navy-700">
-                        <img src="{{ $leader['photo'] }}" alt="{{ $leader['name'] }}" loading="lazy" decoding="async" class="h-full w-full object-cover grayscale transition duration-700 hover:grayscale-0">
+                        <img src="{{ str_starts_with($leader['photo'], 'http') ? $leader['photo'] : asset(ltrim($leader['photo'], '/')) }}" alt="{{ $leader['name'] }}" loading="lazy" decoding="async" class="h-full w-full object-cover grayscale transition duration-700 hover:grayscale-0">
                     </div>
                     <div class="label mt-6 text-brass">{{ __($leader['role']) }}</div>
                     <h3 class="mt-1 font-serif text-2xl text-paper">{{ __($leader['name']) }}</h3>

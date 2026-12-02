@@ -104,7 +104,7 @@
                 </div>
             @endif
             <div class="relative overflow-hidden rounded-[1.5rem] bg-navy {{ $project->video_url ? 'lg:col-span-5' : 'lg:col-span-12' }}" data-reveal>
-                <img src="{{ $project->aerial_backdrop ?: $project->hero_image }}" alt="" loading="lazy" decoding="async" class="h-full max-h-[26rem] w-full object-cover opacity-60">
+                <img src="{{ \App\Models\Project::media($project->aerial_backdrop) ?: $project->hero_image }}" alt="" loading="lazy" decoding="async" class="h-full max-h-[26rem] w-full object-cover opacity-60">
                 <div class="absolute inset-0 grid place-items-center p-6 text-center text-paper">
                     <div>
                         <div class="mx-auto grid h-16 w-16 place-items-center rounded-full border border-brass text-brass font-mono text-sm">360°</div>
