@@ -3,11 +3,11 @@
 @section('title', 'cPanel Production Setup & Diagnostics | Kedia Builders')
 
 @section('content')
-<section class="py-12 bg-slate-50 min-h-screen">
+<section class="py-12 bg-paper-100 min-h-screen">
     <div class="max-w-4xl mx-auto px-6 sm:px-10 lg:px-12 space-y-6">
         
         <!-- Header -->
-        <div class="bg-white p-7 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="bg-white p-7 rounded-2xl border border-paper-300 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
                 <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Production Ready</span>
                 <h1 class="text-2xl font-bold text-navy mt-1">cPanel Deployment &amp; Diagnostics</h1>

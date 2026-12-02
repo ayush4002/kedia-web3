@@ -5,52 +5,52 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Classic Corporate Real Estate palette (DLF / Knight Frank inspired)
+        // Modern Architectural Bento palette: Travertine, Forest Olive, Obsidian & Copper Sand
         navy: {
-          DEFAULT: '#1B365D', // Deep Royal Navy
-          900: '#0F213B',
-          800: '#1B365D',
-          700: '#244575',
-          600: '#2E558D',
-          500: '#3B68A8',
+          DEFAULT: '#1A2E25', // Deep Forest Olive
+          900: '#111315', // Obsidian Charcoal
+          800: '#1A2E25',
+          700: '#233C31',
+          600: '#2D4D3F',
+          500: '#3D6352',
         },
         paper: {
-          DEFAULT: '#FFFFFF', // Crisp Daylight White
+          DEFAULT: '#FFFFFF',
           50: '#FFFFFF',
-          100: '#F8FAFC',
-          200: '#F1F5F9',
-          300: '#E2E8F0',
+          100: '#F4F2ED', // Warm Travertine Stone
+          200: '#EAE6DD',
+          300: '#DCD6CA',
         },
         brass: {
-          DEFAULT: '#C58B2A', // Classic Real Estate Gold
-          300: '#E5BE75',
-          400: '#D49C3D',
-          500: '#C58B2A',
-          600: '#A6721E',
-          700: '#875A14',
+          DEFAULT: '#C67D4B', // Copper Sand
+          300: '#DFA57B',
+          400: '#D18D5E',
+          500: '#C67D4B',
+          600: '#AE6737',
+          700: '#8F5127',
         },
-        terracotta: '#9A6B16', // Warm amber link hover
-        sand: '#CBD5E1', // Neutral slate accent
-        ink: '#1E293B', // Crisp slate body ink
+        terracotta: '#8F5127',
+        sand: '#D4C8B4',
+        ink: '#111315',
         status: {
-          available: '#15803D',
-          hold: '#B45309',
-          sold: '#64748B',
+          available: '#1F7A53',
+          hold: '#C67D4B',
+          sold: '#6B7280',
         },
       },
       fontFamily: {
-        serif: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        serif: ['Outfit', 'Inter', 'system-ui', 'sans-serif'],
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['Inter', 'system-ui', 'sans-serif'],
       },
       letterSpacing: {
-        label: '0.08em',
+        label: '0.1em',
       },
       maxWidth: {
-        site: '1320px',
+        site: '1380px',
       },
       borderRadius: {
-        arch: '0.75rem',
+        arch: '1.25rem',
       },
     },
   },

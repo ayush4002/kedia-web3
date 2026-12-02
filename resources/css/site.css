@@ -3,16 +3,15 @@
 @tailwind utilities;
 
 /* ------------------------------------------------------------------
-   Classic Corporate Real Estate — base (see DESIGN.md)
+   Modern Architectural Bento — base (see DESIGN.md)
    ------------------------------------------------------------------ */
 @layer base {
   html { -webkit-tap-highlight-color: transparent; }
   body { @apply bg-white text-ink font-sans antialiased leading-relaxed; }
-  ::selection { background: rgba(27, 54, 93, 0.16); }
+  ::selection { background: rgba(198, 125, 75, 0.22); }
   h1, h2, h3, .font-display { font-family: theme('fontFamily.serif'); font-weight: 700; }
-  :focus-visible { outline: 2px solid theme('colors.navy.DEFAULT'); outline-offset: 2px; }
+  :focus-visible { outline: 2px solid theme('colors.brass.DEFAULT'); outline-offset: 2px; }
   [x-cloak], [hidden] { display: none !important; }
-  /* Lenis */
   html.lenis, html.lenis body { height: auto; }
   .lenis.lenis-smooth { scroll-behavior: auto !important; }
   .lenis.lenis-stopped { overflow: hidden; }
@@ -21,83 +20,74 @@
 @layer components {
   .container-site { @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-10; }
 
-  /* Clean uppercase labels with tabular numerals */
   .label { @apply font-sans text-[11px] font-semibold uppercase tracking-label tabular-nums; }
 
-  /* Crisp everyday corporate buttons */
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50; }
+  /* Architectural Pill & Studio Buttons */
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50; }
   .btn-brass { @apply btn bg-brass text-white shadow-sm hover:bg-brass-600 hover:shadow; }
-  .btn-navy { @apply btn bg-navy text-white shadow-sm hover:bg-navy-700 hover:shadow; }
-  .btn-ghost { @apply btn border border-slate-300 bg-white text-navy hover:border-navy hover:bg-slate-50; }
-  .btn-ghost-light { @apply btn border border-white/35 bg-white/10 text-white backdrop-blur-sm hover:border-white hover:bg-white/20; }
-  .btn-sm { @apply px-3.5 py-2 text-xs; }
+  .btn-navy { @apply btn bg-navy-900 text-white shadow-sm hover:bg-navy; }
+  .btn-ghost { @apply btn border border-paper-300 bg-white text-ink hover:border-navy-900 hover:bg-paper-100; }
+  .btn-ghost-light { @apply btn border border-white/25 bg-white/10 text-white backdrop-blur-sm hover:border-white hover:bg-white/20; }
+  .btn-sm { @apply px-4 py-2 text-xs; }
 
-  /* Form fields */
-  .field { @apply w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 transition focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15; }
-  .field-dark { @apply w-full rounded-lg border border-white/20 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/50 focus:border-brass focus:outline-none focus:ring-2 focus:ring-brass/30; }
-  .field-label { @apply label mb-1.5 block text-slate-600; }
+  /* Studio Form Fields */
+  .field { @apply w-full rounded-xl border border-paper-300 bg-white px-4 py-2.5 text-sm text-ink placeholder:text-stone-400 transition focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15; }
+  .field-dark { @apply w-full rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-white/45 focus:border-brass focus:outline-none focus:ring-2 focus:ring-brass/30; }
+  .field-label { @apply label mb-1.5 block text-stone-600; }
 
   /* Chips & status pills */
-  .chip { @apply inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700; }
-  .pill-available { @apply inline-flex items-center gap-1.5 rounded-md bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-emerald-700 ring-1 ring-inset ring-emerald-600/20; }
-  .pill-hold { @apply inline-flex items-center gap-1.5 rounded-md bg-amber-50 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-amber-700 ring-1 ring-inset ring-amber-600/20; }
-  .pill-sold { @apply inline-flex items-center gap-1.5 rounded-md bg-slate-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-600 ring-1 ring-inset ring-slate-500/20; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-paper-300 bg-paper-100 px-3 py-1 text-xs font-medium text-stone-700; }
+  .pill-available { @apply inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-emerald-800 ring-1 ring-inset ring-emerald-600/20; }
+  .pill-hold { @apply inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-amber-800 ring-1 ring-inset ring-amber-600/20; }
+  .pill-sold { @apply inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-stone-600 ring-1 ring-inset ring-stone-500/20; }
 
-  /* Standard clean photography frames (no arches) */
-  .arch { border-radius: 0.75rem; overflow: hidden; }
-  .arch-soft { border-radius: 0.75rem; overflow: hidden; }
+  /* Clean Architectural Bento Frames */
+  .arch { border-radius: 1.25rem; overflow: hidden; }
+  .arch-soft { border-radius: 1.25rem; overflow: hidden; }
 
-  /* Clean subtle hairline divider (replaces AI jaali SVG patterns) */
-  .jaali { height: 1px; background-color: #E2E8F0; width: 100%; }
+  .jaali { height: 1px; background-color: #DCD6CA; width: 100%; }
   .jaali-panel { display: none; }
   .blueprint-grid { display: none; }
 
-  /* Clean Project Photo Card */
-  .plate { @apply relative block overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-300; }
-  .plate:hover { @apply -translate-y-0.5 border-navy/30 shadow-md; }
+  /* Architectural Bento Card */
+  .plate { @apply relative block overflow-hidden rounded-2xl border border-paper-300 bg-white transition duration-300; }
+  .plate:hover { @apply -translate-y-1 border-navy/40 shadow-[0_20px_40px_-20px_rgba(17,19,21,0.18)]; }
   .plate .plate-sketch { display: none !important; }
   .plate:hover .plate-photo { @apply opacity-100 grayscale-0; }
 
   /* Section helpers */
   .section-navy { @apply relative bg-navy text-white; }
-  .section-paper { @apply relative bg-white text-ink; }
+  .section-paper { @apply relative bg-paper-100 text-ink; }
   .eyebrow { @apply label text-brass-600; }
   .section-navy .eyebrow { @apply text-brass-300; }
-  .display-xl { @apply font-serif text-3xl font-bold leading-tight tracking-[-0.02em] sm:text-5xl lg:text-[3.25rem]; }
-  .display-lg { @apply font-serif text-2xl font-bold leading-tight tracking-[-0.015em] sm:text-3xl lg:text-4xl; }
-  .display-md { @apply font-serif text-xl font-bold leading-snug tracking-[-0.01em] sm:text-2xl; }
+  .display-xl { @apply font-serif text-4xl font-bold leading-[1.04] tracking-[-0.03em] sm:text-5xl lg:text-[3.5rem]; }
+  .display-lg { @apply font-serif text-3xl font-bold leading-[1.08] tracking-[-0.025em] sm:text-4xl lg:text-[2.65rem]; }
+  .display-md { @apply font-serif text-2xl font-bold leading-snug tracking-[-0.02em] sm:text-3xl; }
 
-  .card { @apply rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition duration-200 hover:border-slate-300; }
-  .card-dark { @apply rounded-xl border border-white/15 bg-white/5 p-6; }
+  .card { @apply rounded-2xl border border-paper-300 bg-white p-6 transition duration-200 hover:border-stone-400; }
+  .card-dark { @apply rounded-2xl border border-white/12 bg-white/[0.04] p-6; }
 
   .table-clean { @apply w-full text-left text-sm; }
-  .table-clean th { @apply label border-b border-slate-200 bg-slate-50 px-4 py-3 font-semibold text-slate-600; }
-  .table-clean td { @apply border-b border-slate-100 px-4 py-3.5 align-middle; }
+  .table-clean th { @apply label border-b border-paper-300 bg-paper-100 px-4 py-3 font-semibold text-stone-600; }
+  .table-clean td { @apply border-b border-paper-200 px-4 py-3.5 align-middle; }
 }
 
-/* ------------------------------------------------------------------
-   Immediate clean visibility (no blank AI scroll-reveal lag)
-   ------------------------------------------------------------------ */
 [data-reveal] { opacity: 1; transform: none; }
 .haveli-door { display: none !important; }
 .cursor-ring { display: none !important; }
 
-/* Horizontal track */
 .timeline-track { scroll-snap-type: x mandatory; scrollbar-width: thin; }
 .timeline-track > * { scroll-snap-align: start; }
 
-/* Masonry gallery */
 .masonry { columns: 1; column-gap: 1.25rem; }
 @media (min-width: 640px) { .masonry { columns: 2; } }
 @media (min-width: 1024px) { .masonry { columns: 3; } }
 .masonry > * { break-inside: avoid; margin-bottom: 1.25rem; }
 
-/* Print: cost sheets and vouchers */
 @media print {
   header, footer, .no-print, .cursor-ring, #floatingDock, #compareTray { display: none !important; }
   body { background: #fff !important; }
   .print-sheet { box-shadow: none !important; border: none !important; }
 }
 
-/* Keep the floating dock clear of the compare tray */
 body.has-compare-tray #floatingDock { bottom: 5.25rem; }

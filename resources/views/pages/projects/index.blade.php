@@ -17,11 +17,11 @@
 
 @section('content')
 
-<section class="bg-navy-900 text-white">
+<section class="bg-navy text-white">
     <div class="container-site py-12 lg:py-16">
-        <nav class="text-xs font-medium text-slate-300" aria-label="{{ __('Breadcrumb') }}"><a href="{{ route('home') }}" class="hover:text-brass-300">{{ __('Home') }}</a> <span class="mx-1.5 text-slate-500">/</span> {{ __('Projects') }}</nav>
+        <nav class="text-xs font-medium text-stone-300" aria-label="{{ __('Breadcrumb') }}"><a href="{{ route('home') }}" class="hover:text-brass-300">{{ __('Home') }}</a> <span class="mx-1.5 text-stone-500">/</span> {{ __('Projects') }}</nav>
         <h1 class="display-lg mt-3 max-w-3xl text-white">{{ $view === 'units' ? __('Every plot, villa and flat') : __('Projects & townships') }}</h1>
-        <p class="mt-3 max-w-2xl text-slate-200">{{ __('Filter like a catalogue. Save what you like, compare up to three units side by side, then hold one online with a token.') }}</p>
+        <p class="mt-3 max-w-2xl text-stone-200">{{ __('Filter like a catalogue. Save what you like, compare up to three units side by side, then hold one online with a token.') }}</p>
     </div>
 </section>
 
