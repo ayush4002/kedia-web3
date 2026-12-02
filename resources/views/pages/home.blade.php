@@ -12,8 +12,6 @@
     $bentoSide = $bentoPool->slice(1, 2)->values();
     $bentoRow = $bentoPool->slice(3, 3)->values();
     $leaders = config('kedia.leaders');
-    $chairman = $leaders[0] ?? null;
-    $nextGenLeaders = array_slice($leaders, 1);
 @endphp
 
 @section('content')
@@ -354,48 +352,32 @@
     </div>
 </section>
 
-{{-- 5. ASYMMETRIC LEADERSHIP STUDIO --}}
-<section class="bg-white py-20">
+{{-- 5. LEADERSHIP (Compact Single-Screen Bento Studio Row) --}}
+<section class="bg-white py-14">
     <div class="container-site">
-        <div class="flex flex-wrap items-end justify-between gap-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
             <x-section-head :eyebrow="__('Leadership')" :title="__('Three generations of builders')">
                 {{ __(config('kedia.about.intro')) }}
             </x-section-head>
             <a href="{{ route('about.chairman') }}" class="btn-ghost btn-sm">{{ __('Meet the leadership') }} →</a>
         </div>
 
-        <div class="mt-10 grid gap-6 lg:grid-cols-12">
-            @if($chairman)
-                <article class="flex flex-col overflow-hidden rounded-3xl border border-paper-300 bg-paper-100/50 lg:col-span-5">
-                    <div class="aspect-[4/3] overflow-hidden bg-stone-200">
-                        <img src="{{ str_starts_with($chairman['photo'], 'http') ? $chairman['photo'] : asset(ltrim($chairman['photo'], '/')) }}" alt="{{ $chairman['name'] }}" decoding="async" class="h-full w-full object-cover object-top">
-                    </div>
-                    <div class="flex flex-1 flex-col justify-between p-7">
-                        <div>
-                            <div class="text-xs font-semibold uppercase tracking-wider text-brass-700">{{ __($chairman['role']) }}</div>
-                            <h3 class="mt-1.5 font-serif text-2xl font-bold text-ink">{{ __($chairman['name']) }}</h3>
-                            <p class="mt-1 text-xs font-medium text-stone-500">{{ __($chairman['meta']) }}</p>
-                            <p class="mt-4 text-sm leading-relaxed text-stone-700">{{ __($chairman['bio']) }}</p>
-                        </div>
-                    </div>
-                </article>
-            @endif
-
-            <div class="flex flex-col gap-6 lg:col-span-7">
-                @foreach($nextGenLeaders as $leader)
-                    <article class="grid flex-1 overflow-hidden rounded-3xl border border-paper-300 bg-white shadow-sm sm:grid-cols-12">
-                        <div class="aspect-[4/3] overflow-hidden bg-stone-200 sm:col-span-5 sm:aspect-auto">
+        <div class="mt-8 grid gap-6 md:grid-cols-3">
+            @foreach($leaders as $leader)
+                <article class="flex flex-col overflow-hidden rounded-3xl border border-paper-300 bg-paper-100/45 transition hover:border-navy/35 hover:bg-white hover:shadow-md">
+                    <div class="flex justify-center bg-paper-100 px-6 pt-6">
+                        <div class="aspect-[5/7] w-44 overflow-hidden rounded-2xl border border-paper-300 bg-stone-200 shadow-sm">
                             <img src="{{ str_starts_with($leader['photo'], 'http') ? $leader['photo'] : asset(ltrim($leader['photo'], '/')) }}" alt="{{ $leader['name'] }}" decoding="async" class="h-full w-full object-cover object-top">
                         </div>
-                        <div class="flex flex-col justify-center p-6 sm:col-span-7">
-                            <div class="text-xs font-semibold uppercase tracking-wider text-brass-700">{{ __($leader['role']) }}</div>
-                            <h3 class="mt-1 font-serif text-xl font-bold text-ink">{{ __($leader['name']) }}</h3>
-                            <p class="mt-1 text-xs font-medium text-stone-500">{{ __($leader['meta']) }}</p>
-                            <p class="mt-3 text-sm leading-relaxed text-stone-600">{{ __($leader['bio']) }}</p>
-                        </div>
-                    </article>
-                @endforeach
-            </div>
+                    </div>
+                    <div class="flex flex-1 flex-col p-6">
+                        <div class="text-[11px] font-semibold uppercase tracking-wider text-brass-700">{{ __($leader['role']) }}</div>
+                        <h3 class="mt-1 font-serif text-xl font-bold text-ink">{{ __($leader['name']) }}</h3>
+                        <p class="mt-0.5 text-xs font-medium text-stone-500">{{ __($leader['meta']) }}</p>
+                        <p class="mt-3 text-sm leading-relaxed text-stone-600">{{ __($leader['bio']) }}</p>
+                    </div>
+                </article>
+            @endforeach
         </div>
     </div>
 </section>
