@@ -366,28 +366,11 @@
 
   function wireHaveli() {
     const hero = $('[data-haveli]');
-    if (!hero) return;
-    if (reduceMotion) { hero.classList.add('is-open'); return; }
-    setTimeout(() => hero.classList.add('is-open'), 350);
+    if (hero) hero.classList.add('is-open');
   }
 
   function wireCursor() {
-    if (!finePointer || reduceMotion) return;
-    const ring = el('div', 'cursor-ring');
-    ring.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(ring);
-    let x = 0, y = 0, rx = 0, ry = 0;
-    window.addEventListener('mousemove', (e) => { x = e.clientX; y = e.clientY; ring.classList.add('is-active'); }, { passive: true });
-    document.addEventListener('mouseleave', () => ring.classList.remove('is-active'));
-    document.addEventListener('mouseover', (e) => {
-      ring.classList.toggle('is-hover', !!e.target.closest('a, button, [role="button"], input, select, textarea, label'));
-    });
-    const loop = () => {
-      rx += (x - rx) * 0.2; ry += (y - ry) * 0.2;
-      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-      requestAnimationFrame(loop);
-    };
-    loop();
+    // Standard browser cursor for classic corporate site
   }
 
   function wireSmoothScroll() {

@@ -63,8 +63,7 @@
 
 {{-- Book a visit --}}
 <div id="visitModal" data-panel hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="visitTitle" class="{{ $panel }} grid place-items-center p-4">
-    <div class="relative w-full max-w-lg overflow-hidden rounded-[2rem] bg-navy text-paper shadow-2xl">
-        <div class="jaali-panel absolute inset-0 opacity-60" aria-hidden="true"></div>
+    <div class="relative w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-navy text-white shadow-2xl">
         <div class="relative p-6 sm:p-8">
             <div class="flex items-start justify-between">
                 <div>
@@ -187,13 +186,13 @@
 
 {{-- Floating dock: AI assistant + WhatsApp --}}
 <div id="floatingDock" class="no-print fixed bottom-5 right-4 z-40 flex flex-col items-end gap-3 sm:right-6">
-    <button type="button" data-open="assistantPanel" class="group flex items-center gap-2 rounded-full bg-navy py-2.5 pl-3 pr-4 text-xs font-semibold text-paper shadow-xl ring-1 ring-brass/40 transition hover:-translate-y-0.5">
-        <span class="grid h-7 w-7 place-items-center rounded-full bg-brass text-navy" aria-hidden="true">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+    <button type="button" data-open="assistantPanel" class="group flex items-center gap-2 rounded-lg bg-navy py-2.5 pl-3 pr-4 text-xs font-semibold text-white shadow-lg ring-1 ring-white/15 transition hover:-translate-y-0.5 hover:bg-navy-700">
+        <span class="grid h-6 w-6 place-items-center rounded-md bg-brass text-white" aria-hidden="true">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
         </span>
         <span class="hidden sm:inline">{{ __('Ask our assistant') }}</span>
     </button>
-    <a href="https://wa.me/{{ $company['whatsapp_href'] }}?text={{ rawurlencode('Hello Kedia Builders, I would like to know more about your Jaipur projects.') }}" target="_blank" rel="noopener" class="flex items-center gap-2 rounded-full bg-[#25D366] py-2.5 pl-3 pr-4 text-xs font-semibold text-white shadow-xl transition hover:-translate-y-0.5" aria-label="{{ __('Chat on WhatsApp') }} {{ $company['whatsapp'] }}">
+    <a href="https://wa.me/{{ $company['whatsapp_href'] }}?text={{ rawurlencode('Hello Kedia Builders, I would like to know more about your Jaipur projects.') }}" target="_blank" rel="noopener" class="flex items-center gap-2 rounded-lg bg-[#25D366] py-2.5 pl-3 pr-4 text-xs font-semibold text-white shadow-lg transition hover:-translate-y-0.5" aria-label="{{ __('Chat on WhatsApp') }} {{ $company['whatsapp'] }}">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 000-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.7-1.2 2.2 2.2 0 00.2-1.2c-.1-.1-.2-.2-.5-.3z"/></svg>
         <span class="hidden sm:inline">WhatsApp</span>
     </a>

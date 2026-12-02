@@ -1,39 +1,42 @@
-{{-- "Architectural plate" project card: hovering swaps the photo for a floor-plan sketch. --}}
+{{-- Standard corporate property project card --}}
 @props(['project', 'index' => null])
 @php $available = $project->available_units_count ?? null; @endphp
-<article {{ $attributes->merge(['class' => 'group relative']) }} data-reveal>
-    <a href="{{ route('projects.show', $project->slug) }}" class="plate">
-        <div class="relative aspect-[4/5] overflow-hidden bg-navy">
-            <img src="{{ $project->card_image }}" alt="{{ $project->name }}" loading="lazy" decoding="async" class="plate-photo h-full w-full object-cover transition duration-700 group-hover:scale-105">
-            <div class="plate-sketch grid place-items-center bg-navy/80 text-brass">
-                <x-blueprint variant="plots" class="h-3/4 w-3/4" />
-                <span class="label absolute bottom-4 left-0 right-0 text-center text-brass/80">{{ __('Layout sketch') }} · {{ $project->type }}</span>
-            </div>
-            <div class="absolute inset-x-0 top-0 flex flex-wrap items-start gap-2 p-4 pr-16">
-                <span class="label rounded-full bg-navy/80 px-3 py-1 text-paper backdrop-blur">{{ $index !== null ? __('Plate') . ' ' . str_pad($index + 1, 2, '0', STR_PAD_LEFT) : $project->classification }}</span>
-                <span class="label rounded-full px-3 py-1 backdrop-blur {{ $project->status === 'completed' ? 'bg-paper/90 text-navy' : 'bg-brass/90 text-navy' }}">{{ $project->status === 'completed' ? __('Completed') : __('Ongoing') }}</span>
+<article {{ $attributes->merge(['class' => 'group relative flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-navy/30 hover:shadow-md']) }}>
+    <a href="{{ route('projects.show', $project->slug) }}" class="flex flex-1 flex-col">
+        <div class="relative aspect-[4/3] overflow-hidden bg-slate-100">
+            <img src="{{ $project->card_image }}" alt="{{ $project->name }}" decoding="async" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+            <div class="absolute inset-x-0 top-0 flex flex-wrap items-start gap-2 p-3.5 pr-14">
+                <span class="rounded-md px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide shadow-sm {{ $project->status === 'completed' ? 'bg-white/95 text-slate-700' : 'bg-navy text-white' }}">
+                    {{ $project->status === 'completed' ? __('Completed') : __('Ongoing') }}
+                </span>
+                <span class="rounded-md bg-white/90 px-2.5 py-1 text-[11px] font-medium text-slate-700 backdrop-blur-sm">
+                    {{ $project->classification }}
+                </span>
             </div>
         </div>
-        <div class="border-t border-navy/10 p-5">
-            <h3 class="truncate font-serif text-2xl text-navy">{{ $project->name }}</h3>
-            <p class="mt-1 truncate text-sm text-ink/60">{{ $project->location }} · {{ $project->type }}</p>
-            <div class="mt-4 flex items-end justify-between gap-3 border-t border-dashed border-navy/15 pt-4">
+        <div class="flex flex-1 flex-col p-5">
+            <h3 class="truncate text-lg font-bold text-navy group-hover:text-brass-600 transition">{{ $project->name }}</h3>
+            <p class="mt-1 truncate text-sm text-slate-600">{{ $project->location }} · {{ $project->type }}</p>
+            <div class="mt-4 flex items-end justify-between gap-3 border-t border-slate-100 pt-4">
                 <div>
-                    <div class="label text-ink/40">{{ __('Starting') }}</div>
-                    <div class="font-serif text-lg text-navy">{{ str_replace(['Starting at ', '*'], '', $project->price_range) }}</div>
+                    <div class="text-[11px] font-medium uppercase tracking-wider text-slate-400">{{ __('Starting') }}</div>
+                    <div class="text-base font-bold text-navy">{{ str_replace(['Starting at ', '*'], '', $project->price_range) }}</div>
                 </div>
                 <div class="text-right">
-                    <div class="label text-ink/40">RERA</div>
-                    <div class="font-mono text-xs text-ink/70">{{ $project->rera_number }}</div>
+                    <div class="text-[11px] font-medium uppercase tracking-wider text-slate-400">RERA</div>
+                    <div class="text-xs font-medium text-slate-600 tabular-nums">{{ $project->rera_number }}</div>
                 </div>
             </div>
             @if($available !== null && $project->status !== 'completed')
-                <div class="label mt-3 text-status-available">{{ $available }} {{ __('units available') }}</div>
+                <div class="mt-3 flex items-center justify-between text-xs font-semibold text-emerald-700">
+                    <span>{{ $available }} {{ __('units available') }}</span>
+                    <span class="text-navy/70 group-hover:translate-x-0.5 transition">→</span>
+                </div>
             @endif
         </div>
     </a>
     <button type="button" data-wishlist="{{ json_encode($project->shopItem()) }}" aria-pressed="false" aria-label="{{ __('Save to shortlist') }}: {{ $project->name }}"
-        class="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full bg-paper/95 text-navy shadow-lg transition hover:text-terracotta [&.is-on]:text-terracotta">
-        <svg class="h-[18px] w-[18px] [.is-on_&]:fill-current" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>
+        class="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-white/95 text-slate-600 shadow transition hover:text-rose-600 [&.is-on]:text-rose-600">
+        <svg class="h-[18px] w-[18px] [.is-on_&]:fill-current" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>
     </button>
 </article>

@@ -5,52 +5,52 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Claude Warm Editorial + Jaipur Heritage palette (see DESIGN.md)
+        // Classic Corporate Real Estate palette (DLF / Knight Frank inspired)
         navy: {
-          DEFAULT: '#141413', // Deep Warm Charcoal
-          900: '#0D0D0C',
-          800: '#141413',
-          700: '#1F1E1C',
-          600: '#2B2A27',
-          500: '#3D3B37',
+          DEFAULT: '#1B365D', // Deep Royal Navy
+          900: '#0F213B',
+          800: '#1B365D',
+          700: '#244575',
+          600: '#2E558D',
+          500: '#3B68A8',
         },
         paper: {
-          DEFAULT: '#F5F4ED', // Claude Warm Parchment
-          50: '#FAF9F5',
-          100: '#F5F4ED',
-          200: '#EAE7DD',
-          300: '#DDD8CA',
+          DEFAULT: '#FFFFFF', // Crisp Daylight White
+          50: '#FFFFFF',
+          100: '#F8FAFC',
+          200: '#F1F5F9',
+          300: '#E2E8F0',
         },
         brass: {
-          DEFAULT: '#CC785C', // Jaipur Terracotta / Claude Coral
-          300: '#E6A993',
-          400: '#D88E73',
-          500: '#CC785C',
-          600: '#B86245',
-          700: '#A9583E',
+          DEFAULT: '#C58B2A', // Classic Real Estate Gold
+          300: '#E5BE75',
+          400: '#D49C3D',
+          500: '#C58B2A',
+          600: '#A6721E',
+          700: '#875A14',
         },
-        terracotta: '#A9583E', // Deep Clay accent
-        sand: '#C9B38C', // Subtle Sandstone detail
-        ink: '#262523', // Warm Charcoal body ink
+        terracotta: '#9A6B16', // Warm amber link hover
+        sand: '#CBD5E1', // Neutral slate accent
+        ink: '#1E293B', // Crisp slate body ink
         status: {
-          available: '#3B7A57', // Warm Sage Emerald
-          hold: '#B86D3B', // Warm Amber Ochre
-          sold: '#87867F', // Warm Stone Muted
+          available: '#15803D',
+          hold: '#B45309',
+          sold: '#64748B',
         },
       },
       fontFamily: {
-        serif: ['Fraunces', 'Playfair Display', 'Georgia', 'serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        serif: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['Inter', 'system-ui', 'sans-serif'],
       },
       letterSpacing: {
-        label: '0.18em',
+        label: '0.08em',
       },
       maxWidth: {
-        site: '1440px',
+        site: '1320px',
       },
       borderRadius: {
-        arch: '999px 999px 0 0',
+        arch: '0.75rem',
       },
     },
   },

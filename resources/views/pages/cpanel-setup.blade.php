@@ -3,18 +3,18 @@
 @section('title', 'cPanel Production Setup & Diagnostics | Kedia Builders')
 
 @section('content')
-<section class="py-12 bg-paper min-h-screen">
-    <div class="max-w-4xl mx-auto px-6 sm:px-10 lg:px-12 space-y-8">
+<section class="py-12 bg-slate-50 min-h-screen">
+    <div class="max-w-4xl mx-auto px-6 sm:px-10 lg:px-12 space-y-6">
         
         <!-- Header -->
-        <div class="bg-paper-50 p-8 rounded-3xl border border-navy/10 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="bg-white p-7 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-                <span class="label text-status-available font-bold">Production Ready</span>
-                <h1 class="font-serif text-3xl font-medium text-navy mt-1">cPanel Deployment &amp; Diagnostics</h1>
-                <p class="text-sm text-ink/65 mt-1">System health, environment checks, and one-click artisan utilities for shared hosting.</p>
+                <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Production Ready</span>
+                <h1 class="text-2xl font-bold text-navy mt-1">cPanel Deployment &amp; Diagnostics</h1>
+                <p class="text-sm text-slate-600 mt-1">System health, environment checks, and one-click artisan utilities for shared hosting.</p>
             </div>
             <div class="text-right">
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-navy text-brass border border-brass/30">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold bg-navy text-white">
                     PHP {{ $phpVersion }}
                 </span>
             </div>
@@ -24,34 +24,34 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             
             <!-- Database Connection Card -->
-            <div class="bg-paper-50 p-6 rounded-3xl border border-navy/10 shadow-sm space-y-4">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
                 <div class="flex items-center justify-between">
-                    <h2 class="font-serif text-lg font-medium text-navy">Database Status</h2>
-                    <span class="px-2.5 py-1 rounded-full text-xs font-mono font-semibold {{ $dbConnected ? 'bg-status-available/15 text-status-available' : 'bg-red-100 text-red-800' }}">
+                    <h2 class="text-lg font-bold text-navy">Database Status</h2>
+                    <span class="px-2.5 py-1 rounded-md text-xs font-semibold {{ $dbConnected ? 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/20' : 'bg-red-50 text-red-700 ring-1 ring-inset ring-red-600/20' }}">
                         {{ $dbConnected ? 'CONNECTED' : 'DISCONNECTED' }}
                     </span>
                 </div>
                 @if($dbConnected)
-                    <div class="text-xs space-y-1 text-ink/75">
+                    <div class="text-xs space-y-1 text-slate-600">
                         <div>Database connection established successfully via PDO.</div>
-                        <div class="font-mono font-semibold text-status-available">{{ $dbTables }} tables detected in schema.</div>
+                        <div class="font-semibold text-emerald-700">{{ $dbTables }} tables detected in schema.</div>
                     </div>
                 @else
-                    <div class="p-3 rounded-xl bg-red-50 text-red-700 text-xs font-mono break-all">
+                    <div class="p-3 rounded-lg bg-red-50 text-red-700 text-xs break-all">
                         {{ $dbError }}
                     </div>
-                    <p class="text-xs text-ink/60">Check DB_HOST (usually 'localhost' on cPanel), DB_DATABASE, DB_USERNAME, and DB_PASSWORD in your .env file.</p>
+                    <p class="text-xs text-slate-500">Check DB_HOST (usually 'localhost' on cPanel), DB_DATABASE, DB_USERNAME, and DB_PASSWORD in your .env file.</p>
                 @endif
             </div>
 
             <!-- Directory Permissions Card -->
-            <div class="bg-paper-50 p-6 rounded-3xl border border-navy/10 shadow-sm space-y-4">
-                <h2 class="font-serif text-lg font-medium text-navy">Storage Writable Checks</h2>
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                <h2 class="text-lg font-bold text-navy">Storage Writable Checks</h2>
                 <div class="grid grid-cols-1 gap-2 text-xs">
                     @foreach($writablePaths as $path => $status)
-                        <div class="flex items-center justify-between py-1 border-b border-navy/5">
-                            <span class="font-mono text-ink/80">{{ $path }}</span>
-                            <span class="font-mono font-semibold {{ $status ? 'text-status-available' : 'text-red-600' }}">
+                        <div class="flex items-center justify-between py-1.5 border-b border-slate-100">
+                            <span class="text-slate-700">{{ $path }}</span>
+                            <span class="font-semibold {{ $status ? 'text-emerald-700' : 'text-red-600' }}">
                                 {{ $status ? 'WRITABLE' : 'PERMISSION DENIED' }}
                             </span>
                         </div>
@@ -60,12 +60,12 @@
             </div>
 
             <!-- Required Extensions Card -->
-            <div class="bg-paper-50 p-6 rounded-3xl border border-navy/10 shadow-sm space-y-4 md:col-span-2">
-                <h2 class="font-serif text-lg font-medium text-navy">Required PHP Extensions</h2>
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4 md:col-span-2">
+                <h2 class="text-lg font-bold text-navy">Required PHP Extensions</h2>
                 <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
                     @foreach($extensionStatus as $ext => $loaded)
-                        <div class="p-3 rounded-2xl border flex items-center justify-between {{ $loaded ? 'bg-status-available/10 border-status-available/30 text-status-available' : 'bg-red-50 border-red-200 text-red-900' }}">
-                            <span class="font-mono font-semibold">{{ $ext }}</span>
+                        <div class="p-3 rounded-lg border flex items-center justify-between {{ $loaded ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-red-50 border-red-200 text-red-800' }}">
+                            <span class="font-semibold">{{ $ext }}</span>
                             <span>{{ $loaded ? '✓' : '✗' }}</span>
                         </div>
                     @endforeach
@@ -75,10 +75,10 @@
         </div>
 
         <!-- One-Click cPanel Maintenance Actions -->
-        <div class="bg-paper-50 p-8 rounded-3xl border border-navy/10 shadow-sm space-y-6">
+        <div class="bg-white p-7 rounded-xl border border-slate-200 shadow-sm space-y-5">
             <div>
-                <h2 class="font-serif text-xl font-medium text-navy">One-Click Artisan Actions</h2>
-                <p class="text-xs text-ink/60 mt-1">Run production maintenance tasks directly from this page without needing SSH terminal access.</p>
+                <h2 class="text-lg font-bold text-navy">One-Click Artisan Actions</h2>
+                <p class="text-xs text-slate-600 mt-1">Run production maintenance tasks directly from this page without needing SSH terminal access.</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -88,10 +88,10 @@
                     @csrf
                     <input type="hidden" name="key" value="{{ request('key') }}">
                     <input type="hidden" name="action" value="migrate">
-                    <button type="submit" class="w-full p-4 rounded-2xl bg-navy hover:bg-navy-700 text-paper text-xs font-semibold transition-all text-left space-y-1 border border-navy/15 shadow-sm">
-                        <div class="text-brass font-mono">⚡ DATABASE</div>
-                        <div>Run Migrations</div>
-                        <div class="text-[10px] text-paper/50 font-normal">migrate --force</div>
+                    <button type="submit" class="w-full p-4 rounded-xl bg-navy hover:bg-navy-700 text-white text-xs font-semibold transition text-left space-y-1 shadow-sm">
+                        <div class="text-brass-300 uppercase tracking-wide">Database</div>
+                        <div class="text-sm">Run Migrations</div>
+                        <div class="text-[11px] text-slate-300 font-normal">migrate --force</div>
                     </button>
                 </form>
 
@@ -100,10 +100,10 @@
                     @csrf
                     <input type="hidden" name="key" value="{{ request('key') }}">
                     <input type="hidden" name="action" value="cache">
-                    <button type="submit" class="w-full p-4 rounded-2xl bg-navy hover:bg-navy-700 text-paper text-xs font-semibold transition-all text-left space-y-1 border border-navy/15 shadow-sm">
-                        <div class="text-status-available font-mono">🚀 PERFORMANCE</div>
-                        <div>Compile Caches</div>
-                        <div class="text-[10px] text-paper/50 font-normal">config, route &amp; view</div>
+                    <button type="submit" class="w-full p-4 rounded-xl bg-navy hover:bg-navy-700 text-white text-xs font-semibold transition text-left space-y-1 shadow-sm">
+                        <div class="text-emerald-300 uppercase tracking-wide">Performance</div>
+                        <div class="text-sm">Compile Caches</div>
+                        <div class="text-[11px] text-slate-300 font-normal">config, route &amp; view</div>
                     </button>
                 </form>
 
@@ -112,10 +112,10 @@
                     @csrf
                     <input type="hidden" name="key" value="{{ request('key') }}">
                     <input type="hidden" name="action" value="clear">
-                    <button type="submit" class="w-full p-4 rounded-2xl bg-navy hover:bg-navy-700 text-paper text-xs font-semibold transition-all text-left space-y-1 border border-navy/15 shadow-sm">
-                        <div class="text-brass-300 font-mono">🧹 REFRESH</div>
-                        <div>Clear All Caches</div>
-                        <div class="text-[10px] text-paper/50 font-normal">optimize:clear</div>
+                    <button type="submit" class="w-full p-4 rounded-xl bg-navy hover:bg-navy-700 text-white text-xs font-semibold transition text-left space-y-1 shadow-sm">
+                        <div class="text-amber-300 uppercase tracking-wide">Refresh</div>
+                        <div class="text-sm">Clear All Caches</div>
+                        <div class="text-[11px] text-slate-300 font-normal">optimize:clear</div>
                     </button>
                 </form>
 
@@ -124,10 +124,10 @@
                     @csrf
                     <input type="hidden" name="key" value="{{ request('key') }}">
                     <input type="hidden" name="action" value="storage_link">
-                    <button type="submit" class="w-full p-4 rounded-2xl bg-navy hover:bg-navy-700 text-paper text-xs font-semibold transition-all text-left space-y-1 border border-navy/15 shadow-sm">
-                        <div class="text-sand font-mono">🔗 MEDIA</div>
-                        <div>Storage Symlink</div>
-                        <div class="text-[10px] text-paper/50 font-normal">storage:link / mirror</div>
+                    <button type="submit" class="w-full p-4 rounded-xl bg-navy hover:bg-navy-700 text-white text-xs font-semibold transition text-left space-y-1 shadow-sm">
+                        <div class="text-sky-300 uppercase tracking-wide">Media</div>
+                        <div class="text-sm">Storage Symlink</div>
+                        <div class="text-[11px] text-slate-300 font-normal">storage:link / mirror</div>
                     </button>
                 </form>
 
@@ -135,9 +135,9 @@
         </div>
 
         <!-- Quick Deployment Notes -->
-        <div class="bg-navy text-paper p-6 sm:p-8 rounded-3xl border border-brass/25 space-y-3">
-            <h3 class="font-serif text-lg font-medium text-brass">cPanel Quick Deployment Instructions</h3>
-            <ol class="list-decimal list-inside text-xs text-paper/80 space-y-2 leading-relaxed">
+        <div class="bg-navy-900 text-white p-6 sm:p-7 rounded-xl shadow-sm space-y-3">
+            <h3 class="text-base font-bold text-brass-300">cPanel Quick Deployment Instructions</h3>
+            <ol class="list-decimal list-inside text-xs text-slate-300 space-y-2 leading-relaxed">
                 <li>Create your MySQL database and user in cPanel <strong>MySQL Databases</strong>, then assign all privileges to the user.</li>
                 <li>Import <code>database/cpanel_import.sql</code> via cPanel <strong>phpMyAdmin</strong>.</li>
                 <li>Copy <code>.env.cpanel.example</code> to <code>.env</code> and update your database credentials and <code>APP_URL</code>.</li>

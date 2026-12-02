@@ -17,13 +17,11 @@
 
 @section('content')
 
-<section class="section-navy overflow-hidden">
-    <div class="blueprint-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
-    <x-blueprint variant="plots" class="absolute -right-16 -top-10 hidden h-80 w-[30rem] text-brass/20 md:block" />
-    <div class="container-site relative py-14 lg:py-20">
-        <nav class="label text-paper/40" aria-label="{{ __('Breadcrumb') }}"><a href="{{ route('home') }}" class="hover:text-brass">{{ __('Home') }}</a> / {{ __('Projects') }}</nav>
-        <h1 class="display-lg mt-4 max-w-3xl text-paper">{{ $view === 'units' ? __('Every plot, villa and flat') : __('Projects & townships') }}</h1>
-        <p class="mt-4 max-w-2xl text-paper/70">{{ __('Filter like a catalogue. Save what you like, compare up to three units side by side, then hold one online with a token.') }}</p>
+<section class="bg-navy-900 text-white">
+    <div class="container-site py-12 lg:py-16">
+        <nav class="text-xs font-medium text-slate-300" aria-label="{{ __('Breadcrumb') }}"><a href="{{ route('home') }}" class="hover:text-brass-300">{{ __('Home') }}</a> <span class="mx-1.5 text-slate-500">/</span> {{ __('Projects') }}</nav>
+        <h1 class="display-lg mt-3 max-w-3xl text-white">{{ $view === 'units' ? __('Every plot, villa and flat') : __('Projects & townships') }}</h1>
+        <p class="mt-3 max-w-2xl text-slate-200">{{ __('Filter like a catalogue. Save what you like, compare up to three units side by side, then hold one online with a token.') }}</p>
     </div>
 </section>
 

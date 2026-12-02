@@ -3,14 +3,14 @@
 @tailwind utilities;
 
 /* ------------------------------------------------------------------
-   Claude Warm Editorial & Jaipur Heritage — base (see DESIGN.md)
+   Classic Corporate Real Estate — base (see DESIGN.md)
    ------------------------------------------------------------------ */
 @layer base {
   html { -webkit-tap-highlight-color: transparent; }
-  body { @apply bg-paper text-ink font-sans antialiased leading-relaxed; }
-  ::selection { background: rgba(204, 120, 92, 0.28); }
-  h1, h2, h3, .font-display { font-family: theme('fontFamily.serif'); font-optical-sizing: auto; }
-  :focus-visible { outline: 2px solid theme('colors.brass.DEFAULT'); outline-offset: 3px; }
+  body { @apply bg-white text-ink font-sans antialiased leading-relaxed; }
+  ::selection { background: rgba(27, 54, 93, 0.16); }
+  h1, h2, h3, .font-display { font-family: theme('fontFamily.serif'); font-weight: 700; }
+  :focus-visible { outline: 2px solid theme('colors.navy.DEFAULT'); outline-offset: 2px; }
   [x-cloak], [hidden] { display: none !important; }
   /* Lenis */
   html.lenis, html.lenis body { height: auto; }
@@ -19,128 +19,84 @@
 }
 
 @layer components {
-  .container-site { @apply mx-auto w-full max-w-site px-4 sm:px-8 lg:px-12; }
+  .container-site { @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-10; }
 
-  /* Small monospace labels: plot sizes, statuses, RERA numbers */
-  .label { @apply font-mono text-[11px] uppercase tracking-label; }
+  /* Clean uppercase labels with tabular numerals */
+  .label { @apply font-sans text-[11px] font-semibold uppercase tracking-label tabular-nums; }
 
-  /* Buttons */
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition duration-300 disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-brass { @apply btn bg-brass text-navy hover:bg-brass-400 hover:shadow-[0_10px_28px_-10px_rgba(204,120,92,0.55)]; }
-  .btn-navy { @apply btn bg-navy text-paper hover:bg-navy-700 hover:shadow-[0_10px_24px_-10px_rgba(20,20,19,0.45)]; }
-  .btn-ghost { @apply btn border border-navy/20 text-navy hover:border-terracotta hover:bg-paper-200/60 hover:text-terracotta; }
-  .btn-ghost-light { @apply btn border border-paper/25 text-paper hover:border-brass hover:bg-white/[0.04] hover:text-brass-300; }
-  .btn-sm { @apply px-4 py-2 text-[11px]; }
+  /* Crisp everyday corporate buttons */
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-brass { @apply btn bg-brass text-white shadow-sm hover:bg-brass-600 hover:shadow; }
+  .btn-navy { @apply btn bg-navy text-white shadow-sm hover:bg-navy-700 hover:shadow; }
+  .btn-ghost { @apply btn border border-slate-300 bg-white text-navy hover:border-navy hover:bg-slate-50; }
+  .btn-ghost-light { @apply btn border border-white/35 bg-white/10 text-white backdrop-blur-sm hover:border-white hover:bg-white/20; }
+  .btn-sm { @apply px-3.5 py-2 text-xs; }
 
   /* Form fields */
-  .field { @apply w-full rounded-xl border border-paper-300 bg-paper-50 px-4 py-3 text-sm text-ink placeholder:text-ink/40 transition focus:border-brass focus:outline-none focus:ring-2 focus:ring-brass/25; }
-  .field-dark { @apply w-full rounded-xl border border-paper/15 bg-white/[0.04] px-4 py-3 text-sm text-paper placeholder:text-paper/40 focus:border-brass focus:outline-none focus:ring-2 focus:ring-brass/25; }
-  .field-label { @apply label mb-1.5 block text-ink/60; }
+  .field { @apply w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 transition focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15; }
+  .field-dark { @apply w-full rounded-lg border border-white/20 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/50 focus:border-brass focus:outline-none focus:ring-2 focus:ring-brass/30; }
+  .field-label { @apply label mb-1.5 block text-slate-600; }
 
   /* Chips & status pills */
-  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-navy/15 bg-paper-50/70 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-ink/70; }
-  .pill-available { @apply inline-flex items-center gap-1.5 rounded-full bg-status-available/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-status-available; }
-  .pill-hold { @apply inline-flex items-center gap-1.5 rounded-full bg-brass/15 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-brass-700; }
-  .pill-sold { @apply inline-flex items-center gap-1.5 rounded-full bg-status-sold/15 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-status-sold; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700; }
+  .pill-available { @apply inline-flex items-center gap-1.5 rounded-md bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-emerald-700 ring-1 ring-inset ring-emerald-600/20; }
+  .pill-hold { @apply inline-flex items-center gap-1.5 rounded-md bg-amber-50 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-amber-700 ring-1 ring-inset ring-amber-600/20; }
+  .pill-sold { @apply inline-flex items-center gap-1.5 rounded-md bg-slate-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-600 ring-1 ring-inset ring-slate-500/20; }
 
-  /* Arch-shaped image frame (haveli doorway) */
-  .arch { border-radius: 999px 999px 1.25rem 1.25rem; overflow: hidden; }
-  .arch-soft { border-radius: 12rem 12rem 1.25rem 1.25rem; overflow: hidden; }
+  /* Standard clean photography frames (no arches) */
+  .arch { border-radius: 0.75rem; overflow: hidden; }
+  .arch-soft { border-radius: 0.75rem; overflow: hidden; }
 
-  /* Jaali (lattice) divider */
-  .jaali {
-    height: 28px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%23CC785C' stroke-width='1' opacity='.50'%3E%3Cpath d='M14 1l13 13-13 13L1 14z'/%3E%3Ccircle cx='14' cy='14' r='4'/%3E%3C/g%3E%3C/svg%3E");
-    background-repeat: repeat-x;
-    background-position: center;
-  }
-  .jaali-panel {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23CC785C' stroke-width='.8' opacity='.16'%3E%3Cpath d='M20 0l20 20-20 20L0 20z'/%3E%3Ccircle cx='20' cy='20' r='6'/%3E%3Cpath d='M20 8v24M8 20h24'/%3E%3C/g%3E%3C/svg%3E");
-  }
-  /* Subtle warm architectural grid + radial editorial aura for charcoal sections */
-  .blueprint-grid {
-    background-image:
-      radial-gradient(ellipse 75% 55% at 72% 18%, rgba(204, 120, 92, 0.09), transparent 70%),
-      linear-gradient(rgba(204, 120, 92, 0.055) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(204, 120, 92, 0.055) 1px, transparent 1px);
-    background-size: 100% 100%, 48px 48px, 48px 48px;
-  }
+  /* Clean subtle hairline divider (replaces AI jaali SVG patterns) */
+  .jaali { height: 1px; background-color: #E2E8F0; width: 100%; }
+  .jaali-panel { display: none; }
+  .blueprint-grid { display: none; }
 
-  /* "Architectural plate" project card */
-  .plate { @apply relative block overflow-hidden rounded-[1.5rem] border border-navy/10 bg-paper-50 transition duration-500; }
-  .plate:hover { @apply -translate-y-1 border-brass/70 shadow-[0_24px_48px_-28px_rgba(20,20,19,0.32)]; }
-  .plate .plate-sketch { @apply pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500; }
-  .plate:hover .plate-sketch, .plate:focus-visible .plate-sketch { @apply opacity-100; }
-  .plate:hover .plate-photo { @apply opacity-25 grayscale; }
+  /* Clean Project Photo Card */
+  .plate { @apply relative block overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-300; }
+  .plate:hover { @apply -translate-y-0.5 border-navy/30 shadow-md; }
+  .plate .plate-sketch { display: none !important; }
+  .plate:hover .plate-photo { @apply opacity-100 grayscale-0; }
 
   /* Section helpers */
-  .section-navy { @apply relative bg-navy text-paper; }
-  .section-paper { @apply relative bg-paper text-ink; }
-  .eyebrow { @apply label text-brass; }
-  .display-xl { @apply font-serif text-5xl font-medium leading-[0.96] tracking-[-0.025em] sm:text-6xl lg:text-7xl xl:text-[5.5rem]; }
-  .display-lg { @apply font-serif text-4xl font-medium leading-[1.02] tracking-[-0.02em] sm:text-5xl lg:text-6xl; }
-  .display-md { @apply font-serif text-3xl font-medium leading-tight tracking-[-0.015em] sm:text-4xl; }
+  .section-navy { @apply relative bg-navy text-white; }
+  .section-paper { @apply relative bg-white text-ink; }
+  .eyebrow { @apply label text-brass-600; }
+  .section-navy .eyebrow { @apply text-brass-300; }
+  .display-xl { @apply font-serif text-3xl font-bold leading-tight tracking-[-0.02em] sm:text-5xl lg:text-[3.25rem]; }
+  .display-lg { @apply font-serif text-2xl font-bold leading-tight tracking-[-0.015em] sm:text-3xl lg:text-4xl; }
+  .display-md { @apply font-serif text-xl font-bold leading-snug tracking-[-0.01em] sm:text-2xl; }
 
-  .card { @apply rounded-2xl border border-navy/10 bg-paper-50 p-6 transition duration-300 hover:border-paper-300; }
-  .card-dark { @apply rounded-2xl border border-paper/10 bg-white/[0.03] p-6; }
+  .card { @apply rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition duration-200 hover:border-slate-300; }
+  .card-dark { @apply rounded-xl border border-white/15 bg-white/5 p-6; }
 
   .table-clean { @apply w-full text-left text-sm; }
-  .table-clean th { @apply label border-b border-navy/10 px-3 py-3 font-medium text-ink/50; }
-  .table-clean td { @apply border-b border-navy/5 px-3 py-3 align-middle; }
+  .table-clean th { @apply label border-b border-slate-200 bg-slate-50 px-4 py-3 font-semibold text-slate-600; }
+  .table-clean td { @apply border-b border-slate-100 px-4 py-3.5 align-middle; }
 }
 
 /* ------------------------------------------------------------------
-   Motion (progressively enhanced by site.js; off for reduced motion)
+   Immediate clean visibility (no blank AI scroll-reveal lag)
    ------------------------------------------------------------------ */
-.js [data-reveal] { opacity: 0; transform: translateY(16px); }
-.js [data-reveal].is-in { opacity: 1; transform: none; transition: opacity .65s cubic-bezier(.2,.7,.2,1), transform .65s cubic-bezier(.2,.7,.2,1); }
+[data-reveal] { opacity: 1; transform: none; }
+.haveli-door { display: none !important; }
+.cursor-ring { display: none !important; }
 
-/* Blueprint line drawings that draw themselves */
-.js [data-draw] path, .js [data-draw] line, .js [data-draw] rect, .js [data-draw] circle, .js [data-draw] polyline {
-  stroke-dasharray: var(--len, 1200);
-  stroke-dashoffset: var(--len, 1200);
-}
-.js [data-draw].is-drawn path, .js [data-draw].is-drawn line, .js [data-draw].is-drawn rect, .js [data-draw].is-drawn circle, .js [data-draw].is-drawn polyline {
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 2.4s cubic-bezier(.4,0,.2,1);
-}
-
-/* Haveli doorway hero: the arch doors part to reveal the headline */
-.haveli-door { transition: transform 1.6s cubic-bezier(.7,0,.2,1); }
-.is-open .haveli-door-left { transform: translateX(-101%); }
-.is-open .haveli-door-right { transform: translateX(101%); }
-
-/* Terracotta coral cursor ring (fine pointers only) */
-.cursor-ring {
-  position: fixed; top: 0; left: 0; z-index: 9999; width: 34px; height: 34px;
-  margin: -17px 0 0 -17px; border: 1.5px solid #CC785C; border-radius: 999px;
-  pointer-events: none; opacity: 0; transition: width .25s, height .25s, margin .25s, opacity .3s, background-color .25s;
-}
-.cursor-ring.is-active { opacity: .9; }
-.cursor-ring.is-hover { width: 58px; height: 58px; margin: -29px 0 0 -29px; background-color: rgba(204,120,92,.14); }
-
-/* Horizontal heritage timeline */
+/* Horizontal track */
 .timeline-track { scroll-snap-type: x mandatory; scrollbar-width: thin; }
 .timeline-track > * { scroll-snap-align: start; }
 
 /* Masonry gallery */
-.masonry { columns: 1; column-gap: 1rem; }
+.masonry { columns: 1; column-gap: 1.25rem; }
 @media (min-width: 640px) { .masonry { columns: 2; } }
 @media (min-width: 1024px) { .masonry { columns: 3; } }
-.masonry > * { break-inside: avoid; margin-bottom: 1rem; }
+.masonry > * { break-inside: avoid; margin-bottom: 1.25rem; }
 
 /* Print: cost sheets and vouchers */
 @media print {
   header, footer, .no-print, .cursor-ring, #floatingDock, #compareTray { display: none !important; }
   body { background: #fff !important; }
   .print-sheet { box-shadow: none !important; border: none !important; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-  .js [data-reveal] { opacity: 1; transform: none; }
-  .js [data-draw] * { stroke-dashoffset: 0 !important; }
-  .cursor-ring { display: none; }
 }
 
 /* Keep the floating dock clear of the compare tray */

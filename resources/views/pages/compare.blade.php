@@ -26,22 +26,23 @@
 @endphp
 
 @section('content')
-<section class="section-navy overflow-hidden">
-    <div class="blueprint-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
-    <div class="container-site relative py-14">
-        <div class="eyebrow">{{ __('Compare') }}</div>
-        <h1 class="display-lg mt-3 text-paper">{{ __('Side by side') }}</h1>
-        <p class="mt-3 max-w-xl text-paper/70">{{ __('Compare up to three units on size, price and specifications before you book.') }}</p>
+<section class="bg-navy-900 text-white">
+    <div class="container-site py-12">
+        <div class="text-xs font-semibold uppercase tracking-wider text-brass-300">{{ __('Compare') }}</div>
+        <h1 class="display-lg mt-2 text-white">{{ __('Side by side') }}</h1>
+        <p class="mt-2 max-w-xl text-slate-200">{{ __('Compare up to three units on size, price and specifications before you book.') }}</p>
     </div>
 </section>
 
-<section class="section-paper py-14">
+<section class="bg-slate-50 py-14">
     <div class="container-site">
         @if($units->isEmpty())
-            <div class="rounded-[2rem] border border-dashed border-navy/20 p-12 text-center" id="compareEmpty">
-                <x-blueprint variant="plots" class="mx-auto h-32 w-48 text-brass/70" />
-                <h2 class="mt-6 font-serif text-3xl text-navy">{{ __('No units to compare yet') }}</h2>
-                <p class="mt-2 text-ink/60">{{ __('Tap the compare icon on any unit card to add it here (up to 3).') }}</p>
+            <div class="rounded-xl border border-dashed border-slate-300 bg-white p-12 text-center shadow-sm" id="compareEmpty">
+                <div class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-slate-100 text-navy">
+                    <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4v16M17 4v16M3 8h8M13 16h8"/></svg>
+                </div>
+                <h2 class="mt-5 text-2xl font-bold text-navy">{{ __('No units to compare yet') }}</h2>
+                <p class="mt-2 text-slate-600">{{ __('Tap the compare icon on any unit card to add it here (up to 3).') }}</p>
                 <a href="{{ route('projects.index', ['view' => 'units']) }}" class="btn-navy mt-6">{{ __('Browse units') }}</a>
             </div>
         @else

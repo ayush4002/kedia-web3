@@ -34,47 +34,46 @@
 <div data-recent="{{ json_encode($project->shopItem()) }}"></div>
 
 {{-- HERO --}}
-<section class="section-navy overflow-hidden">
-    <div class="blueprint-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
-    <div class="container-site relative grid items-end gap-10 py-12 lg:grid-cols-12 lg:py-16">
+<section class="bg-navy-900 text-white">
+    <div class="container-site relative grid items-center gap-10 py-12 lg:grid-cols-12 lg:py-16">
         <div class="lg:col-span-7">
-            <nav class="label text-paper/40" aria-label="{{ __('Breadcrumb') }}">
-                <a href="{{ route('home') }}" class="hover:text-brass">{{ __('Home') }}</a> /
-                <a href="{{ route('projects.index') }}" class="hover:text-brass">{{ __('Projects') }}</a> / {{ $project->name }}
+            <nav class="text-xs font-medium text-slate-300" aria-label="{{ __('Breadcrumb') }}">
+                <a href="{{ route('home') }}" class="hover:text-brass-300">{{ __('Home') }}</a> <span class="mx-1.5 text-slate-500">/</span>
+                <a href="{{ route('projects.index') }}" class="hover:text-brass-300">{{ __('Projects') }}</a> <span class="mx-1.5 text-slate-500">/</span> {{ $project->name }}
             </nav>
-            <div class="mt-6 flex flex-wrap items-center gap-2" data-reveal>
-                <span class="label rounded-full px-3 py-1 {{ $ongoing ? 'bg-brass text-navy' : 'bg-paper text-navy' }}">{{ $ongoing ? __('Ongoing') : __('Completed') }}</span>
-                <span class="chip border-paper/20 text-paper/70">{{ $project->type }}</span>
-                @if($project->rera_number)<span class="chip border-brass/40 text-brass">RERA {{ $project->rera_number }}</span>@endif
+            <div class="mt-5 flex flex-wrap items-center gap-2">
+                <span class="rounded-md px-3 py-1 text-xs font-semibold uppercase tracking-wide {{ $ongoing ? 'bg-brass text-white' : 'bg-white text-navy' }}">{{ $ongoing ? __('Ongoing') : __('Completed') }}</span>
+                <span class="rounded-md border border-white/20 bg-white/10 px-2.5 py-1 text-xs font-medium text-white">{{ $project->type }}</span>
+                @if($project->rera_number)<span class="rounded-md border border-brass/50 bg-brass/15 px-2.5 py-1 text-xs font-semibold text-brass-300">RERA {{ $project->rera_number }}</span>@endif
             </div>
-            <h1 class="display-xl mt-5 text-paper" data-reveal data-reveal-delay="100">{{ $project->name }}</h1>
-            <p class="mt-4 flex items-center gap-2 text-lg text-paper/70" data-reveal data-reveal-delay="160">
-                <svg class="h-5 w-5 text-brass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21c-4-3-7-6.5-7-10a7 7 0 0114 0c0 3.5-3 7-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg>
+            <h1 class="display-xl mt-4 text-white">{{ $project->name }}</h1>
+            <p class="mt-3 flex items-center gap-2 text-base text-slate-200 sm:text-lg">
+                <svg class="h-5 w-5 text-brass-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21c-4-3-7-6.5-7-10a7 7 0 0114 0c0 3.5-3 7-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg>
                 {{ $project->address ?: $project->location . ', Jaipur' }}
             </p>
-            <p class="mt-5 max-w-2xl leading-relaxed text-paper/70" data-reveal data-reveal-delay="220">{{ $description }}</p>
+            <p class="mt-4 max-w-2xl leading-relaxed text-slate-300">{{ $description }}</p>
 
-            <dl class="mt-8 grid max-w-xl grid-cols-3 gap-6 border-t border-paper/10 pt-6" data-reveal data-reveal-delay="280">
-                <div><dt class="label text-paper/40">{{ __('Starting') }}</dt><dd class="mt-1 font-serif text-2xl text-brass">{{ str_replace(['Starting at ', '*'], '', $project->price_range) }}</dd></div>
-                <div><dt class="label text-paper/40">{{ __('Possession') }}</dt><dd class="mt-1 text-sm text-paper">{{ $project->possession_label ?: '—' }}</dd></div>
-                <div><dt class="label text-paper/40">{{ __('Available') }}</dt><dd class="mt-1 font-serif text-2xl text-paper">{{ $unitStats['available'] }}<span class="text-base text-paper/40"> / {{ $unitStats['total'] }}</span></dd></div>
+            <dl class="mt-7 grid max-w-xl grid-cols-3 gap-6 border-t border-white/15 pt-5">
+                <div><dt class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">{{ __('Starting') }}</dt><dd class="mt-1 text-xl font-bold text-brass-300 sm:text-2xl">{{ str_replace(['Starting at ', '*'], '', $project->price_range) }}</dd></div>
+                <div><dt class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">{{ __('Possession') }}</dt><dd class="mt-1 text-sm font-medium text-white">{{ $project->possession_label ?: '—' }}</dd></div>
+                <div><dt class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">{{ __('Available') }}</dt><dd class="mt-1 text-xl font-bold text-white sm:text-2xl">{{ $unitStats['available'] }}<span class="text-sm font-normal text-slate-400"> / {{ $unitStats['total'] }}</span></dd></div>
             </dl>
 
-            <div class="mt-8 flex flex-wrap gap-3" data-reveal data-reveal-delay="340">
+            <div class="mt-7 flex flex-wrap gap-3">
                 @if($unitStats['total'] > 0)<a href="#inventory" class="btn-brass">{{ __('Choose a unit') }}</a>@endif
                 <button type="button" data-open="visitModal" class="btn-ghost-light">{{ __('Schedule a visit') }}</button>
                 @if($project->brochure_url)
                     <a href="{{ $project->brochure_url }}" download class="btn-ghost-light">{{ __('Download Brochure (PDF)') }}</a>
                 @endif
-                <button type="button" data-wishlist="{{ json_encode($project->shopItem()) }}" aria-pressed="false" class="btn-ghost-light [&.is-on]:border-terracotta [&.is-on]:text-terracotta">
-                    <svg class="h-4 w-4 [.is-on_&]:fill-current" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>
+                <button type="button" data-wishlist="{{ json_encode($project->shopItem()) }}" aria-pressed="false" class="btn-ghost-light [&.is-on]:border-rose-400 [&.is-on]:text-rose-300">
+                    <svg class="h-4 w-4 [.is-on_&]:fill-current" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>
                     {{ __('Shortlist') }}
                 </button>
             </div>
         </div>
         <div class="lg:col-span-5">
-            <div class="arch aspect-[4/5] border border-brass/40 bg-navy-900" data-reveal>
-                <img fetchpriority="high" src="{{ $project->hero_image }}" alt="{{ $project->name }}, {{ $project->location }}" class="h-full w-full object-cover" data-parallax="0.08">
+            <div class="overflow-hidden rounded-xl border border-white/15 bg-navy shadow-2xl">
+                <img fetchpriority="high" src="{{ $project->hero_image }}" alt="{{ $project->name }}, {{ $project->location }}" class="aspect-[4/3] w-full object-cover">
             </div>
         </div>
     </div>
