@@ -30,7 +30,7 @@
     <div class="container-site py-12">
         <div class="text-xs font-semibold uppercase tracking-wider text-brass-300">{{ __('Compare') }}</div>
         <h1 class="display-lg mt-2 text-white">{{ __('Side by side') }}</h1>
-        <p class="mt-2 max-w-xl text-stone-200">{{ __('Compare up to three units on size, price and specifications before you book.') }}</p>
+        <p class="mt-2 max-w-xl text-zinc-200">{{ __('Compare up to three units on size, price and specifications before you book.') }}</p>
     </div>
 </section>
 
@@ -42,7 +42,7 @@
                     <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4v16M17 4v16M3 8h8M13 16h8"/></svg>
                 </div>
                 <h2 class="mt-5 font-serif text-2xl font-bold text-ink">{{ __('No units to compare yet') }}</h2>
-                <p class="mt-2 text-stone-600">{{ __('Tap the compare icon on any unit card to add it here (up to 3).') }}</p>
+                <p class="mt-2 text-zinc-600">{{ __('Tap the compare icon on any unit card to add it here (up to 3).') }}</p>
                 <a href="{{ route('projects.index', ['view' => 'units']) }}" class="btn-navy mt-6">{{ __('Browse units') }}</a>
             </div>
         @else

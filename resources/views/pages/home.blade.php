@@ -16,8 +16,8 @@
 
 @section('content')
 
-{{-- 1. INTERACTIVE SPLIT ARCHITECTURAL HERO --}}
-<section class="bg-paper-100 pb-14 pt-8 lg:pb-20 lg:pt-12">
+{{-- 1. INTERACTIVE SPLIT ARCHITECTURAL HERO (Pure White Canvas) --}}
+<section class="bg-white pb-14 pt-8 lg:pb-20 lg:pt-12">
     <div class="container-site">
         <div class="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
 
@@ -26,8 +26,8 @@
                 <div>
                     <div class="inline-flex items-center gap-2 rounded-full border border-paper-300 bg-white px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-navy shadow-sm">
                         <span>{{ __('Jaipur') }} · {{ __('Est.') }} {{ $company['founded'] }}</span>
-                        <span class="text-stone-300">|</span>
-                        <span class="text-stone-600">{{ __('JDA & RAJ-RERA') }}</span>
+                        <span class="text-zinc-300">|</span>
+                        <span class="text-zinc-600">{{ __('JDA & RAJ-RERA') }}</span>
                     </div>
 
                     <h1 class="display-xl mt-6 text-ink">
@@ -39,7 +39,7 @@
                         <br class="hidden sm:inline">{{ __('built to last.') }}
                     </h1>
 
-                    <p class="mt-4 max-w-xl text-base leading-relaxed text-stone-600 sm:text-lg">
+                    <p class="mt-4 max-w-xl text-base leading-relaxed text-zinc-600 sm:text-lg">
                         {{ __($company['tagline']) }}
                     </p>
 
@@ -57,7 +57,7 @@
                     <input type="hidden" name="view" value="units">
                     <div class="grid gap-1 sm:grid-cols-2 lg:grid-cols-4">
                         <div class="rounded-xl px-3.5 py-2.5 transition hover:bg-paper-100/70">
-                            <label for="hs_status" class="block text-[10px] font-semibold uppercase tracking-wider text-stone-500">{{ __('Status') }}</label>
+                            <label for="hs_status" class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-500">{{ __('Status') }}</label>
                             <select id="hs_status" name="status" class="{{ $field }}">
                                 <option value="">{{ __('Any') }}</option>
                                 <option value="ongoing">{{ __('Ongoing') }}</option>
@@ -65,7 +65,7 @@
                             </select>
                         </div>
                         <div class="rounded-xl px-3.5 py-2.5 transition hover:bg-paper-100/70">
-                            <label for="hs_location" class="block text-[10px] font-semibold uppercase tracking-wider text-stone-500">{{ __('Location') }}</label>
+                            <label for="hs_location" class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-500">{{ __('Location') }}</label>
                             <select id="hs_location" name="location" class="{{ $field }}">
                                 <option value="">{{ __('All Jaipur') }}</option>
                                 @foreach($search['locations'] as $loc)
@@ -74,14 +74,14 @@
                             </select>
                         </div>
                         <div class="rounded-xl px-3.5 py-2.5 transition hover:bg-paper-100/70">
-                            <label for="hs_beds" class="block text-[10px] font-semibold uppercase tracking-wider text-stone-500">{{ __('Bedrooms') }}</label>
+                            <label for="hs_beds" class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-500">{{ __('Bedrooms') }}</label>
                             <select id="hs_beds" name="bedrooms" class="{{ $field }}">
                                 <option value="">{{ __('Any') }}</option>
                                 @foreach([2, 3, 4] as $n)<option value="{{ $n }}">{{ $n }} {{ __('BHK') }}</option>@endforeach
                             </select>
                         </div>
                         <div class="rounded-xl px-3.5 py-2.5 transition hover:bg-paper-100/70">
-                            <label for="hs_budget" class="block text-[10px] font-semibold uppercase tracking-wider text-stone-500">{{ __('Budget') }}</label>
+                            <label for="hs_budget" class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-500">{{ __('Budget') }}</label>
                             <select id="hs_budget" name="max_price" class="{{ $field }}">
                                 <option value="">{{ __('Any') }}</option>
                                 <option value="4000000">{{ __('Up to ₹40 L') }}</option>
@@ -92,13 +92,13 @@
                         </div>
                     </div>
                     <div class="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-paper-200 px-3 pt-2 pb-1">
-                        <div class="flex flex-wrap items-center gap-3 text-xs text-stone-500">
-                            <select id="hs_area" name="min_area" aria-label="{{ __('Min. area') }}" class="bg-transparent font-medium text-stone-700 focus:outline-none">
+                        <div class="flex flex-wrap items-center gap-3 text-xs text-zinc-500">
+                            <select id="hs_area" name="min_area" aria-label="{{ __('Min. area') }}" class="bg-transparent font-medium text-zinc-700 focus:outline-none">
                                 <option value="">{{ __('Min. area') }}: {{ __('Any') }}</option>
                                 @foreach([1000, 1500, 2000] as $a)<option value="{{ $a }}">{{ \App\Support\Format::inr($a) }}+ {{ __('sq ft') }}</option>@endforeach
                             </select>
-                            <span class="text-stone-300">·</span>
-                            <select id="hs_baths" name="bathrooms" aria-label="{{ __('Baths') }}" class="bg-transparent font-medium text-stone-700 focus:outline-none">
+                            <span class="text-zinc-300">·</span>
+                            <select id="hs_baths" name="bathrooms" aria-label="{{ __('Baths') }}" class="bg-transparent font-medium text-zinc-700 focus:outline-none">
                                 <option value="">{{ __('Baths') }}: {{ __('Any') }}</option>
                                 @foreach([2, 3, 4] as $n)<option value="{{ $n }}">{{ $n }}+ {{ __('Baths') }}</option>@endforeach
                             </select>
@@ -150,13 +150,13 @@
                                 <h2 id="heroPreviewTitle" class="mt-1 font-serif text-2xl font-bold text-white sm:text-3xl">
                                     {{ $firstHero->name ?? '' }}
                                 </h2>
-                                <p id="heroPreviewMeta" class="mt-0.5 text-sm text-stone-300">
+                                <p id="heroPreviewMeta" class="mt-0.5 text-sm text-zinc-300">
                                     {{ $firstHero ? ($firstHero->location . ' · ' . $firstHero->type) : '' }}
                                 </p>
                             </div>
                             <div class="flex items-center gap-4">
                                 <div class="text-right">
-                                    <div class="text-[10px] font-semibold uppercase tracking-wider text-stone-400">{{ __('Starting') }}</div>
+                                    <div class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">{{ __('Starting') }}</div>
                                     <div id="heroPreviewPrice" class="text-lg font-bold text-white sm:text-xl">
                                         {{ $firstHero ? str_replace(['Starting at ', '*'], '', $firstHero->price_range) : '' }}
                                     </div>
@@ -175,7 +175,7 @@
 </section>
 
 {{-- 2. ASYMMETRIC 12-COLUMN BENTO SHOWCASE --}}
-<section class="bg-white py-20">
+<section class="border-y border-paper-200 bg-paper-100 py-20">
     <div class="container-site">
         <div class="flex flex-wrap items-end justify-between gap-6">
             <x-section-head :eyebrow="__('Signature townships')" :title="__('Featured projects')">
@@ -196,15 +196,15 @@
                         <span class="rounded-full bg-white/15 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-sm">RERA {{ $bentoLead->rera_number }}</span>
                     </div>
                     <h3 class="mt-4 font-serif text-3xl font-bold text-white sm:text-4xl">{{ $bentoLead->name }}</h3>
-                    <p class="mt-1.5 text-sm text-stone-200">{{ $bentoLead->location }} · {{ $bentoLead->type }}</p>
+                    <p class="mt-1.5 text-sm text-zinc-200">{{ $bentoLead->location }} · {{ $bentoLead->type }}</p>
                     <div class="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-4">
                         <div class="flex items-center gap-6">
                             <div>
-                                <span class="block text-[10px] font-semibold uppercase tracking-wider text-stone-400">{{ __('Starting') }}</span>
+                                <span class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400">{{ __('Starting') }}</span>
                                 <span class="text-lg font-bold text-white">{{ str_replace(['Starting at ', '*'], '', $bentoLead->price_range) }}</span>
                             </div>
                             <div>
-                                <span class="block text-[10px] font-semibold uppercase tracking-wider text-stone-400">{{ __('Availability') }}</span>
+                                <span class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400">{{ __('Availability') }}</span>
                                 <span class="text-sm font-semibold text-emerald-300">{{ $bentoLead->available_units_count }} {{ __('units available') }}</span>
                             </div>
                         </div>
@@ -216,7 +216,7 @@
             <div class="flex flex-col justify-between gap-6 lg:col-span-5">
                 @foreach($bentoSide as $sideProject)
                     <a href="{{ route('projects.show', $sideProject->slug) }}" class="group grid flex-1 overflow-hidden rounded-3xl border border-paper-300 bg-paper-100/60 transition duration-300 hover:-translate-y-0.5 hover:border-navy/40 hover:bg-white hover:shadow-lg sm:grid-cols-12">
-                        <div class="relative aspect-[4/3] overflow-hidden bg-stone-200 sm:col-span-5 sm:aspect-auto">
+                        <div class="relative aspect-[4/3] overflow-hidden bg-zinc-200 sm:col-span-5 sm:aspect-auto">
                             <img src="{{ $sideProject->card_image }}" alt="{{ $sideProject->name }}" decoding="async" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
                         </div>
                         <div class="flex flex-col justify-between p-5 sm:col-span-7">
@@ -226,7 +226,7 @@
                                     <span class="text-[11px] font-semibold text-emerald-700">{{ $sideProject->available_units_count }} {{ __('units') }}</span>
                                 </div>
                                 <h3 class="mt-1.5 font-serif text-xl font-bold text-ink transition group-hover:text-navy">{{ $sideProject->name }}</h3>
-                                <p class="mt-1 text-xs text-stone-600">{{ $sideProject->type }} · RERA {{ $sideProject->rera_number }}</p>
+                                <p class="mt-1 text-xs text-zinc-600">{{ $sideProject->type }} · RERA {{ $sideProject->rera_number }}</p>
                             </div>
                             <div class="mt-4 flex items-center justify-between border-t border-paper-300/70 pt-3">
                                 <span class="text-base font-bold text-ink">{{ str_replace(['Starting at ', '*'], '', $sideProject->price_range) }}</span>
@@ -257,13 +257,13 @@
             <div class="lg:col-span-7">
                 <div class="text-xs font-semibold uppercase tracking-wider text-brass-300">{{ __('Growth corridors') }}</div>
                 <h2 class="display-lg mt-2 text-white">{{ __('Explore Jaipur by location') }}</h2>
-                <p class="mt-3 max-w-2xl text-stone-300">{{ __('Select a growth corridor to preview active townships, plot sizes, and live availability.') }}</p>
+                <p class="mt-3 max-w-2xl text-zinc-300">{{ __('Select a growth corridor to preview active townships, plot sizes, and live availability.') }}</p>
             </div>
             <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-span-5">
                 @foreach(config('kedia.stats') as $stat)
                     <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
                         <div class="font-serif text-2xl font-bold text-brass-300 sm:text-3xl tabular-nums">{{ $stat['value'] }}{{ $stat['suffix'] }}</div>
-                        <div class="mt-1 text-[10px] font-semibold uppercase tracking-wider text-stone-300">{{ __($stat['label']) }}</div>
+                        <div class="mt-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-300">{{ __($stat['label']) }}</div>
                     </div>
                 @endforeach
             </div>
@@ -273,7 +273,7 @@
         <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="{{ __('Filter by Jaipur corridor') }}">
             @foreach(['All' => __('All corridors'), 'Sikar Road' => 'Sikar Road', 'Ajmer Road' => 'Ajmer Road', 'Vaishali Nagar' => 'Vaishali Nagar', 'Jaipur' => __('Central & Bani Park')] as $locKey => $locLabel)
                 <button type="button" data-corridor="{{ $locKey }}" aria-pressed="{{ $locKey === 'All' ? 'true' : 'false' }}"
-                    class="rounded-full border px-4 py-2 text-xs font-semibold transition {{ $locKey === 'All' ? 'border-brass bg-brass text-white' : 'border-white/20 bg-white/5 text-stone-200 hover:border-white/50 hover:text-white' }}">
+                    class="rounded-full border px-4 py-2 text-xs font-semibold transition {{ $locKey === 'All' ? 'border-brass bg-brass text-white' : 'border-white/20 bg-white/5 text-zinc-200 hover:border-white/50 hover:text-white' }}">
                     {{ $locLabel }}
                 </button>
             @endforeach
@@ -290,11 +290,11 @@
                             <span class="text-emerald-300">{{ $p->available_units_count }} {{ __('left') }}</span>
                         </div>
                         <h3 class="mt-2 font-serif text-lg font-bold text-white transition group-hover:text-brass-300">{{ $p->name }}</h3>
-                        <p class="mt-1 text-xs text-stone-300">{{ $p->type }}</p>
+                        <p class="mt-1 text-xs text-zinc-300">{{ $p->type }}</p>
                     </div>
                     <div class="mt-5 flex items-center justify-between border-t border-white/10 pt-3 text-xs">
                         <span class="font-bold text-white">{{ str_replace(['Starting at ', '*'], '', $p->price_range) }}</span>
-                        <span class="text-stone-300 transition group-hover:translate-x-0.5 group-hover:text-white">→</span>
+                        <span class="text-zinc-300 transition group-hover:translate-x-0.5 group-hover:text-white">→</span>
                     </div>
                 </a>
             @endforeach
@@ -302,8 +302,8 @@
     </div>
 </section>
 
-{{-- 4. TRAVERTINE BENTO: WHY KEDIA + LIVE PORTFOLIO LEDGER --}}
-<section class="bg-paper-100 py-20">
+{{-- 4. CLEAN WHITE BENTO: WHY KEDIA + LIVE PORTFOLIO LEDGER --}}
+<section class="bg-white py-20">
     <div class="container-site grid gap-10 lg:grid-cols-12" data-tabs>
 
         {{-- Left Column: Six Pillars Compact Index --}}
@@ -315,7 +315,7 @@
                         <span class="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-paper-100 text-xs font-bold text-brass-700">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
                         <div>
                             <h3 class="text-sm font-bold text-ink">{{ __($why['title']) }}</h3>
-                            <p class="mt-0.5 text-xs leading-relaxed text-stone-600">{{ __($why['text']) }}</p>
+                            <p class="mt-0.5 text-xs leading-relaxed text-zinc-600">{{ __($why['text']) }}</p>
                         </div>
                     </div>
                 @endforeach
@@ -328,8 +328,8 @@
             <div class="flex flex-wrap items-end justify-between gap-4">
                 <x-section-head :eyebrow="__('Portfolio')" :title="__('Ongoing and completed')" />
                 <div class="inline-flex rounded-full border border-paper-300 bg-white p-1 shadow-sm" role="tablist" aria-label="{{ __('Project status') }}">
-                    <button type="button" role="tab" id="tab-ongoing" aria-controls="panel-ongoing" aria-selected="true" class="is-active rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-stone-600 transition [&.is-active]:bg-navy-900 [&.is-active]:text-white">{{ __('Ongoing') }} ({{ $ongoing->count() }})</button>
-                    <button type="button" role="tab" id="tab-completed" aria-controls="panel-completed" aria-selected="false" class="rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-stone-600 transition [&.is-active]:bg-navy-900 [&.is-active]:text-white">{{ __('Completed') }} ({{ $completed->count() }})</button>
+                    <button type="button" role="tab" id="tab-ongoing" aria-controls="panel-ongoing" aria-selected="true" class="is-active rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-zinc-600 transition [&.is-active]:bg-navy-900 [&.is-active]:text-white">{{ __('Ongoing') }} ({{ $ongoing->count() }})</button>
+                    <button type="button" role="tab" id="tab-completed" aria-controls="panel-completed" aria-selected="false" class="rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-zinc-600 transition [&.is-active]:bg-navy-900 [&.is-active]:text-white">{{ __('Completed') }} ({{ $completed->count() }})</button>
                 </div>
             </div>
             @foreach(['ongoing' => $ongoing, 'completed' => $completed] as $key => $list)
@@ -337,9 +337,9 @@
                     @foreach($list as $project)
                         <a href="{{ route('projects.show', $project->slug) }}" class="group grid items-center gap-3 px-6 py-4 transition hover:bg-paper-100/60 sm:grid-cols-12">
                             <span class="font-serif text-base font-bold text-ink transition group-hover:text-brass-700 sm:col-span-4">{{ $project->name }}</span>
-                            <span class="text-sm text-stone-600 sm:col-span-3">{{ $project->location }} · {{ $project->type }}</span>
-                            <span class="text-xs font-medium text-stone-500 tabular-nums sm:col-span-3">RERA {{ $project->rera_number }}</span>
-                            <span class="text-right text-xs font-semibold uppercase tracking-wide sm:col-span-2 {{ $key === 'ongoing' ? 'text-status-available' : 'text-stone-400' }}">
+                            <span class="text-sm text-zinc-600 sm:col-span-3">{{ $project->location }} · {{ $project->type }}</span>
+                            <span class="text-xs font-medium text-zinc-500 tabular-nums sm:col-span-3">RERA {{ $project->rera_number }}</span>
+                            <span class="text-right text-xs font-semibold uppercase tracking-wide sm:col-span-2 {{ $key === 'ongoing' ? 'text-status-available' : 'text-zinc-400' }}">
                                 @if($key === 'ongoing'){{ $project->available_units_count }} {{ __('units available') }}@else{{ __('Delivered') }}@endif →
                             </span>
                         </a>
@@ -351,7 +351,7 @@
 </section>
 
 {{-- 5. LEADERSHIP (Compact Edge-to-Edge Horizontal Portrait Cards) --}}
-<section class="bg-white py-14">
+<section class="border-y border-paper-200 bg-paper-100 py-14">
     <div class="container-site">
         <div class="flex flex-wrap items-end justify-between gap-4">
             <x-section-head :eyebrow="__('Leadership')" :title="__('Three generations of builders')">
@@ -362,15 +362,15 @@
 
         <div class="mt-8 grid gap-5 lg:grid-cols-3">
             @foreach($leaders as $leader)
-                <article class="flex overflow-hidden rounded-2xl border border-paper-300 bg-paper-100/50 transition hover:border-navy/35 hover:bg-white hover:shadow-md">
-                    <div class="aspect-[5/7] w-32 flex-none overflow-hidden bg-stone-200 sm:w-40 lg:w-36 xl:w-44">
+                <article class="flex overflow-hidden rounded-2xl border border-paper-300 bg-white transition hover:border-navy/35 hover:shadow-md">
+                    <div class="aspect-[5/7] w-32 flex-none overflow-hidden bg-zinc-200 sm:w-40 lg:w-36 xl:w-44">
                         <img src="{{ str_starts_with($leader['photo'], 'http') ? $leader['photo'] : asset(ltrim($leader['photo'], '/')) }}" alt="{{ $leader['name'] }}" decoding="async" class="h-full w-full object-cover object-top">
                     </div>
                     <div class="flex flex-1 flex-col justify-center p-4 sm:p-5">
                         <div class="text-[11px] font-semibold uppercase tracking-wider text-brass-700">{{ __($leader['role']) }}</div>
                         <h3 class="mt-1 font-serif text-lg font-bold leading-snug text-ink xl:text-xl">{{ __($leader['name']) }}</h3>
-                        <p class="mt-0.5 text-[11px] font-medium text-stone-500">{{ __($leader['meta']) }}</p>
-                        <p class="mt-2.5 text-xs leading-relaxed text-stone-600 sm:text-[13px]">{{ __($leader['bio']) }}</p>
+                        <p class="mt-0.5 text-[11px] font-medium text-zinc-500">{{ __($leader['meta']) }}</p>
+                        <p class="mt-2.5 text-xs leading-relaxed text-zinc-600 sm:text-[13px]">{{ __($leader['bio']) }}</p>
                     </div>
                 </article>
             @endforeach
@@ -379,7 +379,7 @@
 </section>
 
 {{-- 6. OFFERS & TESTIMONIALS BENTO --}}
-<section class="border-t border-paper-300 bg-paper-100 py-20">
+<section class="bg-white py-20">
     <div class="container-site grid gap-8 lg:grid-cols-12">
 
         {{-- Left: Monthly Offers Obsidian Bento Card --}}
@@ -392,7 +392,7 @@
                     </div>
                     <button type="button" data-open="visitModal" class="btn-brass btn-sm">{{ __('Book a Visit') }}</button>
                 </div>
-                <p class="mt-3 max-w-lg text-sm text-stone-300">{{ __('Ask our team which offers apply to the unit you like.') }}</p>
+                <p class="mt-3 max-w-lg text-sm text-zinc-300">{{ __('Ask our team which offers apply to the unit you like.') }}</p>
 
                 <div class="mt-8 divide-y divide-white/10 border-t border-white/10">
                     @foreach(config('kedia.offers') as $offer)
@@ -402,7 +402,7 @@
                                     <h3 class="font-serif text-lg font-bold text-white transition group-hover:text-brass-300">{{ __($offer['title']) }}</h3>
                                     @if(!empty($offer['placeholder']))<x-sample-tag />@endif
                                 </div>
-                                <p class="mt-1 text-sm text-stone-300">{{ __($offer['text']) }}</p>
+                                <p class="mt-1 text-sm text-zinc-300">{{ __($offer['text']) }}</p>
                             </div>
                             <span class="mt-1 flex-none text-brass-300 transition group-hover:translate-x-1" aria-hidden="true">→</span>
                         </a>
@@ -413,7 +413,7 @@
             <div class="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4">
                 <div>
                     <div class="text-xs font-semibold uppercase tracking-wider text-brass-300">{{ __('Find your address in Jaipur.') }}</div>
-                    <div class="text-sm text-stone-200">{{ __('Browse live inventory, hold a unit with a small online token, and track everything from your account.') }}</div>
+                    <div class="text-sm text-zinc-200">{{ __('Browse live inventory, hold a unit with a small online token, and track everything from your account.') }}</div>
                 </div>
                 <a href="{{ route('projects.index', ['view' => 'units']) }}" class="btn-ghost-light btn-sm whitespace-nowrap">{{ __('Browse all units') }} →</a>
             </div>
@@ -432,7 +432,7 @@
                         <blockquote class="mt-2 text-sm font-medium leading-relaxed text-ink">{{ __($item['quote']) }}</blockquote>
                         <figcaption class="mt-4 flex items-center justify-between border-t border-paper-200 pt-3 text-xs">
                             <span class="font-bold text-ink">{{ __($item['name']) }}</span>
-                            <span class="text-stone-500">{{ $item['project'] }}</span>
+                            <span class="text-zinc-500">{{ $item['project'] }}</span>
                         </figcaption>
                     </figure>
                 @endforeach
@@ -491,7 +491,7 @@
                     b.setAttribute('aria-pressed', active ? 'true' : 'false');
                     b.className = active
                         ? 'rounded-full border border-brass bg-brass px-4 py-2 text-xs font-semibold text-white transition'
-                        : 'rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs font-semibold text-stone-200 transition hover:border-white/50 hover:text-white';
+                        : 'rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs font-semibold text-zinc-200 transition hover:border-white/50 hover:text-white';
                 });
                 cards.forEach((card) => {
                     const loc = (card.dataset.corridorCard || '').toLowerCase();

@@ -37,9 +37,9 @@
 <section class="bg-navy text-white">
     <div class="container-site relative grid items-center gap-10 py-12 lg:grid-cols-12 lg:py-16">
         <div class="lg:col-span-7">
-            <nav class="text-xs font-medium text-stone-300" aria-label="{{ __('Breadcrumb') }}">
-                <a href="{{ route('home') }}" class="hover:text-brass-300">{{ __('Home') }}</a> <span class="mx-1.5 text-stone-500">/</span>
-                <a href="{{ route('projects.index') }}" class="hover:text-brass-300">{{ __('Projects') }}</a> <span class="mx-1.5 text-stone-500">/</span> {{ $project->name }}
+            <nav class="text-xs font-medium text-zinc-300" aria-label="{{ __('Breadcrumb') }}">
+                <a href="{{ route('home') }}" class="hover:text-brass-300">{{ __('Home') }}</a> <span class="mx-1.5 text-zinc-500">/</span>
+                <a href="{{ route('projects.index') }}" class="hover:text-brass-300">{{ __('Projects') }}</a> <span class="mx-1.5 text-zinc-500">/</span> {{ $project->name }}
             </nav>
             <div class="mt-5 flex flex-wrap items-center gap-2">
                 <span class="rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide {{ $ongoing ? 'bg-brass text-white' : 'bg-white text-ink' }}">{{ $ongoing ? __('Ongoing') : __('Completed') }}</span>
@@ -47,16 +47,16 @@
                 @if($project->rera_number)<span class="rounded-full border border-brass/50 bg-brass/15 px-3 py-1 text-xs font-semibold text-brass-300">RERA {{ $project->rera_number }}</span>@endif
             </div>
             <h1 class="display-xl mt-4 text-white">{{ $project->name }}</h1>
-            <p class="mt-3 flex items-center gap-2 text-base text-stone-200 sm:text-lg">
+            <p class="mt-3 flex items-center gap-2 text-base text-zinc-200 sm:text-lg">
                 <svg class="h-5 w-5 text-brass-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21c-4-3-7-6.5-7-10a7 7 0 0114 0c0 3.5-3 7-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg>
                 {{ $project->address ?: $project->location . ', Jaipur' }}
             </p>
-            <p class="mt-4 max-w-2xl leading-relaxed text-stone-300">{{ $description }}</p>
+            <p class="mt-4 max-w-2xl leading-relaxed text-zinc-300">{{ $description }}</p>
 
             <dl class="mt-7 grid max-w-xl grid-cols-3 gap-6 border-t border-white/15 pt-5">
-                <div><dt class="text-[11px] font-semibold uppercase tracking-wider text-stone-400">{{ __('Starting') }}</dt><dd class="mt-1 text-xl font-bold text-brass-300 sm:text-2xl">{{ str_replace(['Starting at ', '*'], '', $project->price_range) }}</dd></div>
-                <div><dt class="text-[11px] font-semibold uppercase tracking-wider text-stone-400">{{ __('Possession') }}</dt><dd class="mt-1 text-sm font-medium text-white">{{ $project->possession_label ?: '—' }}</dd></div>
-                <div><dt class="text-[11px] font-semibold uppercase tracking-wider text-stone-400">{{ __('Available') }}</dt><dd class="mt-1 text-xl font-bold text-white sm:text-2xl">{{ $unitStats['available'] }}<span class="text-sm font-normal text-stone-400"> / {{ $unitStats['total'] }}</span></dd></div>
+                <div><dt class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">{{ __('Starting') }}</dt><dd class="mt-1 text-xl font-bold text-brass-300 sm:text-2xl">{{ str_replace(['Starting at ', '*'], '', $project->price_range) }}</dd></div>
+                <div><dt class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">{{ __('Possession') }}</dt><dd class="mt-1 text-sm font-medium text-white">{{ $project->possession_label ?: '—' }}</dd></div>
+                <div><dt class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">{{ __('Available') }}</dt><dd class="mt-1 text-xl font-bold text-white sm:text-2xl">{{ $unitStats['available'] }}<span class="text-sm font-normal text-zinc-400"> / {{ $unitStats['total'] }}</span></dd></div>
             </dl>
 
             <div class="mt-7 flex flex-wrap gap-3">

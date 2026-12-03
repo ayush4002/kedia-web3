@@ -1,43 +1,24 @@
-# DESIGN.md — Kedia Builders & Colonizers (Modern Architectural Bento)
+# DESIGN.md — Kedia Builders & Colonizers (Crisp White & Forest Architectural Bento)
 
-> Custom architectural real-estate design system built on **Travertine Stone**, **Deep Forest Olive**, **Obsidian Ink**, and **Copper Sand** accents. Features interactive split hero switching, asymmetric 12-column Bento showcase grids, and crisp geometric sans-serif typography (`Outfit` + `Inter`).
-
----
-
-## 1. Visual Theme & Atmosphere
-- **Mood:** Architectural studio, sunlit materiality, tactile stone & timber warmth, modern spatial geometry. Distinct from both generic corporate templates and dark AI blueprint aesthetics.
-- **Design Philosophy:** *Material Contrast & Bento Rhythm.* Warm Travertine Stone (`#F4F2ED`) meets pure white surfaces (`#FFFFFF`), anchored by Deep Forest Olive (`#1A2E25`) feature bands, Obsidian Ink (`#111315`) typography, and Copper Sand (`#C67D4B`) interactive highlights.
+> Custom architectural Bento design system anchored on **Crisp Pure White (`#FFFFFF`)**, **Soft Cool Grey (`#F4F4F5`)**, **Deep Forest (`#143326`)**, and **Warm Gold (`#B8862D`)** highlights — with clean geometric sans-serif typography (`Outfit` + `Inter`) and zero beige/cream tints.
 
 ---
 
-## 2. Color Palette & Roles
+## 1. Color Palette & Roles
 
 | Role | Token | Hex Code | Functional Usage |
 | :--- | :--- | :--- | :--- |
-| Primary Canvas | `paper` / `bg-white` | `#FFFFFF` | Clean white bento cards, showcase tiles & reading blocks |
-| Travertine Surface | `paper.100` | `#F4F2ED` | Signature warm travertine stone backgrounds, header & hero |
-| Limestone Tint | `paper.200` | `#EAE6DD` | Hover states, soft stone pills & secondary panels |
-| Travertine Border | `paper.300` | `#DCD6CA` | Subtle 1px stone structural dividers & borders |
-| Forest Olive | `navy` (`DEFAULT`) | `#1A2E25` | Deep architectural olive for signature bands, buttons & primary headings |
-| Obsidian Ink | `navy.900` / `ink` | `#111315` | Ultra-crisp obsidian text, footer anchor & dark overlay cards |
-| Forest Hover | `navy.700` | `#233C31` | Elevated olive panel & interactive hover background |
-| Copper Sand | `brass` (`DEFAULT`) | `#C67D4B` | Warm architectural copper-sand highlights, badges & primary accent buttons |
-| Copper Light | `brass.300` / `400` | `#DFA57B` / `#D18D5E` | Highlights on dark forest olive surfaces |
-| Deep Copper | `terracotta` / `brass.700` | `#8F5127` | Active link & hover contrast states |
-| Status Available | `status.available` | `#1F7A53` | Architectural sage green for available units |
-| Status Hold | `status.hold` | `#C67D4B` | Copper amber for held inventory |
-| Status Sold | `status.sold` | `#6B7280` | Neutral slate stone for sold units |
-
----
-
-## 3. Typography Rules
-- **Display & Headings (`Outfit`):** Crisp geometric sans-serif with tight architectural tracking (`-0.03em` on hero titles) and confident medium-to-bold weights (`600–700`).
-- **Body & Telemetry (`Inter`):** Everyday high-clarity sans-serif with `tabular-nums` alignment for RERA IDs, pricing, and plot dimensions.
-
----
-
-## 4. Layout & Signature Patterns
-- **Centered Capsule Navbar:** Sticky Travertine bar (`#F4F2ED/95`) with frosted white navigation pill (`bg-white/85 rounded-full border-[#DCD6CA]`).
-- **Interactive Split Hero:** Bold typographic left panel with compact white property search bar paired with a live interactive project reel switcher on the right.
-- **12-Column Bento Showcase Grid:** Asymmetric flagship plate (`7 cols × 2 rows`) beside stacked cards (`5 cols`) and a 3-card row (`4 cols` each).
-- **Jaipur Corridor Explorer:** Interactive corridor tabs (`Sikar Road`, `Ajmer Road`, `Vaishali Nagar`, `Bani Park`) inside a Deep Forest Olive `#1A2E25` band.
+| Primary Canvas | `paper` / `bg-white` | `#FFFFFF` | Header, hero canvas, elevated Bento cards |
+| Soft Cool Surface | `paper.100` | `#F4F4F5` | Alternating cool-grey neutral bands & subtle card backdrops |
+| Muted Cool Tint | `paper.200` | `#E4E4E7` | Dividers, hover fills & table row separators |
+| Crisp Border | `paper.300` | `#D4D4D8` | Clean 1px zinc structural borders |
+| Deep Forest | `navy` (`DEFAULT`) | `#143326` | Deep architectural pine for dark sections, buttons & headings |
+| Obsidian Dark | `navy.900` | `#0D1712` | Footer, hero spotlight card & offers panel |
+| Forest Hover | `navy.700` | `#1C4534` | Elevated dark card & button hover states |
+| Warm Gold | `brass` (`DEFAULT`) | `#B8862D` | Classic architectural gold highlights, badges & primary accent actions |
+| Gold Light | `brass.300` / `400` | `#E3BC73` / `#CA9A42` | Accents on dark forest bands |
+| Gold Deep | `terracotta` / `brass.700` | `#7D5817` | Accessible gold-ink contrast on white/cool-grey cards |
+| Ink | `ink` | `#18181B` | High-contrast neutral charcoal ink |
+| Status Available | `status.available` | `#15803D` | Crisp emerald green for available units |
+| Status Hold | `status.hold` | `#B8862D` | Gold amber for held units |
+| Status Sold | `status.sold` | `#71717A` | Neutral cool zinc grey for sold units |

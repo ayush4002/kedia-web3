@@ -5,37 +5,37 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Modern Architectural Bento palette: Travertine, Forest Olive, Obsidian & Copper Sand
+        // Crisp White, Soft Cool Grey, Deep Forest & Warm Gold Architectural Bento
         navy: {
-          DEFAULT: '#1A2E25', // Deep Forest Olive
-          900: '#111315', // Obsidian Charcoal
-          800: '#1A2E25',
-          700: '#233C31',
-          600: '#2D4D3F',
-          500: '#3D6352',
+          DEFAULT: '#143326', // Deep Forest
+          900: '#0D1712', // Obsidian Pine
+          800: '#143326',
+          700: '#1C4534',
+          600: '#255843',
+          500: '#327057',
         },
         paper: {
-          DEFAULT: '#FFFFFF',
+          DEFAULT: '#FFFFFF', // Crisp Pure White
           50: '#FFFFFF',
-          100: '#F4F2ED', // Warm Travertine Stone
-          200: '#EAE6DD',
-          300: '#DCD6CA',
+          100: '#F4F4F5', // Soft Cool Grey (Zero beige)
+          200: '#E4E4E7',
+          300: '#D4D4D8',
         },
         brass: {
-          DEFAULT: '#C67D4B', // Copper Sand
-          300: '#DFA57B',
-          400: '#D18D5E',
-          500: '#C67D4B',
-          600: '#AE6737',
-          700: '#8F5127',
+          DEFAULT: '#B8862D', // Warm Architectural Gold
+          300: '#E3BC73',
+          400: '#CA9A42',
+          500: '#B8862D',
+          600: '#9A6E20',
+          700: '#7D5817',
         },
-        terracotta: '#8F5127',
-        sand: '#D4C8B4',
-        ink: '#111315',
+        terracotta: '#7D5817',
+        sand: '#D4D4D8',
+        ink: '#18181B',
         status: {
-          available: '#1F7A53',
-          hold: '#C67D4B',
-          sold: '#6B7280',
+          available: '#15803D',
+          hold: '#B8862D',
+          sold: '#71717A',
         },
       },
       fontFamily: {
