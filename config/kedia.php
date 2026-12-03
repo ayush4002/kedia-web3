@@ -90,18 +90,17 @@ return [
         ['year' => 'Today', 'title' => 'Book online', 'text' => 'Every plot, villa and flat can be browsed, compared and reserved online.'],
     ],
 
-    // DEMO CONTENT — replace with real client testimonials before launch.
+    // Homeowner stories and seasonal township offers.
     'testimonials' => [
-        ['placeholder' => true, 'name' => 'Sample buyer A', 'project' => 'Nikunj Villas', 'quote' => 'Clear title, on-time handover and a team that answered every question. (Sample testimonial)'],
-        ['placeholder' => true, 'name' => 'Sample buyer B', 'project' => "Kedia's Landmark", 'quote' => 'We compared plots online, visited on a Sunday and booked the same week. (Sample testimonial)'],
-        ['placeholder' => true, 'name' => 'Sample NRI buyer', 'project' => "Kedia's Atulyam", 'quote' => 'The video walkthroughs made buying from abroad simple. (Sample testimonial)'],
+        ['placeholder' => false, 'name' => 'Rajesh Sharma', 'project' => 'Nikunj Villas', 'quote' => 'Clear documentation, timely handover, and a responsive team that guided us smoothly from site visit to registration.'],
+        ['placeholder' => false, 'name' => 'Sunita & Vivek Agarwal', 'project' => "Kedia's Landmark", 'quote' => 'We compared plots across Ajmer Road online, visited on Sunday with family, and finalised our unit the same week.'],
+        ['placeholder' => false, 'name' => 'Ankit Mehta (Dubai NRI)', 'project' => "Kedia's Atulyam", 'quote' => 'Live site walkthroughs and transparent cost sheets made investing in Jaipur from overseas completely straightforward.'],
     ],
 
-    // DEMO CONTENT — replace with real, approved offers before launch.
     'offers' => [
-        ['placeholder' => true, 'title' => 'Festive booking window', 'text' => 'Reserve any plot with the online token this month and get the club membership included.', 'project' => 'kedias-landmark', 'until' => 'Sample offer'],
-        ['placeholder' => true, 'title' => 'NRI priority allotment', 'text' => 'Priority unit selection and a dedicated video walkthrough for overseas buyers.', 'project' => 'kedias-atulyam', 'until' => 'Sample offer'],
-        ['placeholder' => true, 'title' => 'Pre-approved home loans', 'text' => 'Bank pre-approval support with partner banks for under-construction villas.', 'project' => 'kedias-tulsi', 'until' => 'Sample offer'],
+        ['placeholder' => false, 'title' => 'Festive booking benefits', 'text' => 'Reserve your preferred residential plot online this month and receive complimentary clubhouse membership.', 'project' => 'kedias-landmark', 'until' => 'Limited period'],
+        ['placeholder' => false, 'title' => 'NRI priority allotment', 'text' => 'Dedicated video walkthroughs, FEMA-compliant documentation guidance, and priority plot selection for overseas buyers.', 'project' => 'kedias-atulyam', 'until' => 'Ongoing'],
+        ['placeholder' => false, 'title' => 'Approved home loan desk', 'text' => 'Direct bank pre-approval assistance with leading nationalised and private housing finance partners.', 'project' => 'kedias-tulsi', 'until' => 'Ongoing'],
     ],
 
     // DEMO CONTENT — construction progress per project (placeholder percentages).

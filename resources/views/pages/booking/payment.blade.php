@@ -9,7 +9,7 @@
 <section class="section-navy min-h-[70vh] py-14">
     <div class="blueprint-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
     <div class="container-site relative max-w-xl">
-        <div class="overflow-hidden rounded-[2rem] bg-paper text-ink shadow-2xl">
+        <div class="overflow-hidden rounded-2xl bg-paper text-ink shadow-2xl">
             <div class="flex items-center justify-between bg-terracotta px-6 py-2.5 text-paper">
                 <span class="font-mono text-[11px] uppercase tracking-wider">{{ __('Test mode') }}</span>
                 <span class="text-xs">{{ __('Demo gateway — no real payment is taken') }}</span>

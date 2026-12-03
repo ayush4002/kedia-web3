@@ -11,13 +11,13 @@
                 </a>
                 <p class="mt-4 max-w-sm text-sm leading-relaxed text-zinc-300">“{{ __($company['tagline']) }}”</p>
                 <div class="mt-5 flex flex-wrap gap-2">
-                    <span class="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-zinc-200">{{ __('Est.') }} {{ $company['founded'] }}</span>
-                    <span class="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-zinc-200">{{ __('200+ projects') }}</span>
-                    <span class="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-zinc-200">{{ __('JDA approved') }}</span>
+                    <span class="rounded-md border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-zinc-200">{{ __('Est.') }} {{ $company['founded'] }}</span>
+                    <span class="rounded-md border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-zinc-200">{{ __('200+ projects') }}</span>
+                    <span class="rounded-md border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-zinc-200">{{ __('JDA approved') }}</span>
                 </div>
                 <div class="mt-5 flex gap-2">
                     @foreach(config('kedia.socials') as $social)
-                        <a href="{{ $social['url'] }}" target="_blank" rel="noopener" class="rounded-full border border-white/15 px-3.5 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-brass hover:text-brass-300" aria-label="{{ $social['label'] }} {{ $social['handle'] }}">{{ $social['label'] }}</a>
+                        <a href="{{ $social['url'] }}" target="_blank" rel="noopener" class="rounded-lg border border-white/15 px-3.5 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-brass hover:text-brass-300" aria-label="{{ $social['label'] }} {{ $social['handle'] }}">{{ $social['label'] }}</a>
                     @endforeach
                 </div>
             </div>

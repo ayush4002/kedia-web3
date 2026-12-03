@@ -46,7 +46,7 @@
                 <a href="{{ route('projects.index', ['view' => 'units']) }}" class="btn-navy mt-6">{{ __('Browse units') }}</a>
             </div>
         @else
-            <div class="overflow-x-auto rounded-[1.5rem] border border-navy/10 bg-paper-50">
+            <div class="overflow-x-auto rounded-xl border border-navy/10 bg-paper-50">
                 <table class="w-full min-w-[40rem] text-left text-sm">
                     <caption class="sr-only">{{ __('Unit comparison') }}</caption>
                     <thead>

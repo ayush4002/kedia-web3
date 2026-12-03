@@ -46,7 +46,7 @@
         {{-- BOOKINGS --}}
         <div id="p-bookings" role="tabpanel" aria-labelledby="t-bookings" class="mt-8 space-y-5">
             @forelse($bookings as $booking)
-                <article class="grid gap-6 rounded-[1.5rem] border border-navy/10 bg-paper-50 p-6 md:grid-cols-[8rem_minmax(0,1fr)_auto]">
+                <article class="grid gap-6 rounded-xl border border-navy/10 bg-paper-50 p-6 md:grid-cols-[8rem_minmax(0,1fr)_auto]">
                     <img src="{{ $booking->project ? \App\Models\Project::media($booking->project->cover_image, 600) : asset('media/img/2021/04/Kedia-Nikunj-1-1920.webp') }}" alt="" loading="lazy" class="arch-soft hidden h-36 w-32 object-cover md:block">
                     <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-2">
@@ -71,7 +71,7 @@
                     </div>
                 </article>
             @empty
-                <div class="rounded-[2rem] border border-dashed border-navy/20 p-12 text-center">
+                <div class="rounded-2xl border border-dashed border-navy/20 p-12 text-center">
                     <h2 class="font-serif text-3xl text-navy">{{ __('No bookings on this number yet') }}</h2>
                     <p class="mt-2 text-ink/60">{{ __('Bookings made with this mobile number appear here automatically.') }}</p>
                     <a href="{{ route('projects.index', ['view' => 'units']) }}" class="btn-navy mt-6">{{ __('Browse available units') }}</a>
@@ -85,7 +85,7 @@
                 <p class="text-ink/60">{{ __('No upcoming payments.') }}</p>
             @else
                 @php $next = $reminders->first(); @endphp
-                <div class="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-[1.5rem] border border-brass/40 bg-brass/10 p-6">
+                <div class="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-brass/40 bg-brass/10 p-6">
                     <div>
                         <div class="label text-brass-700">{{ __('Reminder') }}</div>
                         <div class="mt-1 font-serif text-2xl text-navy">₹ {{ \App\Support\Format::inr($next['amount']) }} {{ __('due') }} {{ \Illuminate\Support\Carbon::parse($next['due_date'])->format('d M Y') }}</div>
@@ -93,7 +93,7 @@
                     </div>
                     <span class="label text-ink/50">{{ \Illuminate\Support\Carbon::parse($next['due_date'])->diffForHumans() }}</span>
                 </div>
-                <div class="overflow-x-auto rounded-[1.5rem] border border-navy/10 bg-paper-50">
+                <div class="overflow-x-auto rounded-xl border border-navy/10 bg-paper-50">
                     <table class="table-clean min-w-[36rem]">
                         <thead><tr><th>{{ __('Milestone') }}</th><th>{{ __('Booking') }}</th><th>{{ __('Due') }}</th><th class="text-right">{{ __('Amount') }}</th></tr></thead>
                         <tbody>
@@ -115,7 +115,7 @@
         {{-- DOCUMENTS --}}
         <div id="p-documents" role="tabpanel" aria-labelledby="t-documents" class="mt-8 space-y-6" hidden>
             @forelse($active as $booking)
-                <div class="rounded-[1.5rem] border border-navy/10 bg-paper-50 p-6">
+                <div class="rounded-xl border border-navy/10 bg-paper-50 p-6">
                     <h2 class="font-serif text-xl text-navy">{{ $booking->booking_id }} · {{ $booking->unit_code }}</h2>
                     <ul class="mt-4 divide-y divide-navy/10 text-sm">
                         <li class="flex items-center justify-between gap-4 py-3"><span>{{ __('Booking receipt') }}</span><a href="{{ $booking->status === \App\Models\Booking::STATUS_AWAITING_PAYMENT ? '#' : $booking->voucherUrl() }}" class="label text-navy underline">{{ __('Open') }}</a></li>
@@ -134,7 +134,7 @@
         {{-- CONSTRUCTION --}}
         <div id="p-progress" role="tabpanel" aria-labelledby="t-progress" class="mt-8 space-y-6" hidden>
             @forelse($projects as $project)
-                <div class="rounded-[1.5rem] bg-navy p-6 text-paper sm:p-8">
+                <div class="rounded-xl bg-navy p-6 text-paper sm:p-8">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <h2 class="font-serif text-2xl">{{ $project->name }}</h2>
                         <x-sample-tag />

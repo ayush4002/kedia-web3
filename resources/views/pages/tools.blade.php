@@ -20,7 +20,7 @@
 
         {{-- EMI --}}
         <div id="tp-emi" role="tabpanel" aria-labelledby="tt-emi" class="mt-10 grid gap-8 lg:grid-cols-12">
-            <div class="space-y-7 rounded-[1.5rem] border border-navy/10 bg-paper-50 p-6 sm:p-8 lg:col-span-7">
+            <div class="space-y-7 rounded-xl border border-navy/10 bg-paper-50 p-6 sm:p-8 lg:col-span-7">
                 @foreach([
                     ['inputProperty', __('Property value'), 1000000, 30000000, 100000, 5000000, 'inr'],
                     ['inputLoan', __('Loan amount'), 500000, 25000000, 100000, 4000000, 'inr'],
@@ -36,7 +36,7 @@
                     </div>
                 @endforeach
             </div>
-            <div class="rounded-[1.5rem] bg-navy p-6 text-paper sm:p-8 lg:col-span-5" aria-live="polite">
+            <div class="rounded-xl bg-navy p-6 text-paper sm:p-8 lg:col-span-5" aria-live="polite">
                 <div class="label text-brass">{{ __('Monthly EMI') }}</div>
                 <div class="mt-2 font-serif text-6xl" id="resultEmi">—</div>
                 <dl class="mt-8 space-y-3 border-t border-paper/10 pt-6 text-sm">
@@ -53,7 +53,7 @@
 
         {{-- PRICE --}}
         <div id="tp-price" role="tabpanel" aria-labelledby="tt-price" class="mt-10 grid gap-8 lg:grid-cols-12" hidden data-price data-rates="{{ json_encode($rates) }}">
-            <div class="space-y-6 rounded-[1.5rem] border border-navy/10 bg-paper-50 p-6 sm:p-8 lg:col-span-7">
+            <div class="space-y-6 rounded-xl border border-navy/10 bg-paper-50 p-6 sm:p-8 lg:col-span-7">
                 <div>
                     <label for="pc_project" class="field-label">{{ __('Project & unit type') }}</label>
                     <select id="pc_project" class="field">
@@ -66,7 +66,7 @@
                     <div class="mt-1 flex justify-between font-mono text-[11px] text-ink/40"><span id="pc_min"></span><span id="pc_max"></span></div>
                 </div>
             </div>
-            <div class="rounded-[1.5rem] bg-navy p-6 text-paper sm:p-8 lg:col-span-5" aria-live="polite">
+            <div class="rounded-xl bg-navy p-6 text-paper sm:p-8 lg:col-span-5" aria-live="polite">
                 <div class="label text-brass">{{ __('Estimated all-inclusive price') }}</div>
                 <div class="mt-2 font-serif text-6xl" id="pc_total">—</div>
                 <dl class="mt-8 space-y-3 border-t border-paper/10 pt-6 text-sm">
@@ -80,7 +80,7 @@
 
         {{-- LOAN ENQUIRY --}}
         <div id="tp-loan" role="tabpanel" aria-labelledby="tt-loan" class="mt-10 grid gap-8 lg:grid-cols-12" hidden>
-            <form action="{{ route('leads.store') }}" method="POST" class="space-y-5 rounded-[1.5rem] border border-navy/10 bg-paper-50 p-6 sm:p-8 lg:col-span-7">
+            <form action="{{ route('leads.store') }}" method="POST" class="space-y-5 rounded-xl border border-navy/10 bg-paper-50 p-6 sm:p-8 lg:col-span-7">
                 @csrf
                 <input type="hidden" name="source" value="home_loan">
                 <h2 class="font-serif text-3xl text-navy">{{ __('Home loan enquiry') }}</h2>

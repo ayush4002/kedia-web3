@@ -29,7 +29,7 @@
         </div>
 
         <div class="lg:col-span-5">
-            <form id="apply" action="{{ route('leads.store') }}" method="POST" class="scroll-mt-28 space-y-4 rounded-[1.5rem] bg-navy p-6 text-paper sm:p-8 lg:sticky lg:top-28">
+            <form id="apply" action="{{ route('leads.store') }}" method="POST" class="scroll-mt-28 space-y-4 rounded-xl bg-navy p-6 text-paper sm:p-8 lg:sticky lg:top-28">
                 @csrf
                 <input type="hidden" name="source" value="career_application">
                 <h2 class="font-serif text-3xl">{{ __('Apply') }}</h2>

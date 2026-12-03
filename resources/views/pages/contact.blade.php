@@ -34,7 +34,7 @@
 <section class="section-paper pb-24">
     <div class="container-site grid gap-10 lg:grid-cols-12">
         {{-- Enquiry form + visit scheduler --}}
-        <form action="{{ route('leads.store') }}" method="POST" class="space-y-5 rounded-[1.5rem] border border-navy/10 bg-paper-50 p-6 sm:p-8 lg:col-span-7">
+        <form action="{{ route('leads.store') }}" method="POST" class="space-y-5 rounded-xl border border-navy/10 bg-paper-50 p-6 sm:p-8 lg:col-span-7">
             @csrf
             <input type="hidden" name="source" value="contact_page">
             <h2 class="font-serif text-3xl text-navy">{{ __('Send an enquiry') }}</h2>
@@ -70,7 +70,7 @@
         </form>
 
         <div class="space-y-4 lg:col-span-5">
-            <div class="overflow-hidden rounded-[1.5rem] border border-navy/10 bg-paper-200" data-reveal>
+            <div class="overflow-hidden rounded-xl border border-navy/10 bg-paper-200" data-reveal>
                 <iframe src="{{ $mapSrc }}" title="{{ __('Map of Kedia Builders head office, Jaipur') }}" loading="lazy" referrerpolicy="no-referrer" class="h-80 w-full border-0 grayscale-[35%]"></iframe>
             </div>
             <a href="https://www.google.com/maps/dir/?api=1&destination={{ $lat }},{{ $lng }}" target="_blank" rel="noopener" class="btn-ghost w-full">{{ __('Get directions') }}</a>

@@ -73,7 +73,7 @@
 
 {{-- Add unit --}}
 <div id="addUnitModal" data-panel hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="addUnitTitle" class="no-print fixed inset-0 z-[70] grid place-items-center bg-navy/60 p-4 opacity-0 backdrop-blur-sm transition-opacity [&.is-open]:opacity-100">
-    <form action="{{ route('admin.units.store') }}" method="POST" class="grid w-full max-w-lg grid-cols-2 gap-4 rounded-[1.5rem] bg-paper p-6 sm:p-8">
+    <form action="{{ route('admin.units.store') }}" method="POST" class="grid w-full max-w-lg grid-cols-2 gap-4 rounded-xl bg-paper p-6 sm:p-8">
         @csrf
         <div class="col-span-2 flex items-center justify-between">
             <h2 id="addUnitTitle" class="font-serif text-2xl text-navy">{{ __('Add unit') }}</h2>

@@ -29,7 +29,7 @@
 <section class="section-paper pb-24">
     <div class="container-site grid gap-10 lg:grid-cols-12">
         {{-- Currency converter --}}
-        <div class="rounded-[1.5rem] bg-navy p-6 text-paper sm:p-8 lg:col-span-5" data-fx data-rates="{{ json_encode($fx['rates']) }}">
+        <div class="rounded-xl bg-navy p-6 text-paper sm:p-8 lg:col-span-5" data-fx data-rates="{{ json_encode($fx['rates']) }}">
             <div class="flex items-center justify-between gap-3">
                 <h2 class="font-serif text-3xl">{{ __('Currency converter') }}</h2>
                 @if(!empty($fx['placeholder']))<x-sample-tag class="!border-paper/40 !text-paper/70" />@endif
@@ -55,7 +55,7 @@
         </div>
 
         {{-- Enquiry flow --}}
-        <form action="{{ route('leads.store') }}" method="POST" class="space-y-5 rounded-[1.5rem] border border-navy/10 bg-paper-50 p-6 sm:p-8 lg:col-span-7">
+        <form action="{{ route('leads.store') }}" method="POST" class="space-y-5 rounded-xl border border-navy/10 bg-paper-50 p-6 sm:p-8 lg:col-span-7">
             @csrf
             <input type="hidden" name="source" value="nri_desk">
             <h2 class="font-serif text-3xl text-navy">{{ __('Talk to the NRI desk') }}</h2>

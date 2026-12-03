@@ -39,7 +39,7 @@
         </div>
         @if(!$cancelled && !$paid)
             <div class="lg:col-span-5">
-                <div class="rounded-[1.5rem] border border-brass/40 bg-white/[0.03] p-6 text-paper" data-countdown="{{ $holdUntil->toIso8601String() }}">
+                <div class="rounded-xl border border-brass/40 bg-white/[0.03] p-6 text-paper" data-countdown="{{ $holdUntil->toIso8601String() }}">
                     <div class="label text-brass">{{ __('Unit held for you until') }}</div>
                     <div class="mt-1 text-sm text-paper/70">{{ $holdUntil->timezone(config('app.timezone'))->format('d M Y, h:i A') }}</div>
                     <div class="mt-4 grid grid-cols-3 gap-3 text-center font-serif text-4xl" aria-live="off">
@@ -55,7 +55,7 @@
 
 <section class="section-paper py-12">
     <div class="container-site max-w-4xl">
-        <article class="print-sheet rounded-[1.5rem] border border-navy/10 bg-white p-6 shadow-xl sm:p-10">
+        <article class="print-sheet rounded-xl border border-navy/10 bg-white p-6 shadow-xl sm:p-10">
             <header class="flex flex-wrap items-start justify-between gap-6 border-b border-navy/10 pb-6">
                 <div>
                     <img src="{{ asset('assets/logo-navy.png') }}" alt="Kedia Builders & Colonizers" class="h-11 w-auto">

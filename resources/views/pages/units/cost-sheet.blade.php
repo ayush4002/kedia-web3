@@ -16,7 +16,7 @@
             </div>
         </div>
 
-        <article class="print-sheet rounded-[1.5rem] border border-navy/10 bg-white p-8 shadow-xl sm:p-12">
+        <article class="print-sheet rounded-xl border border-navy/10 bg-white p-8 shadow-xl sm:p-12">
             <header class="flex flex-wrap items-start justify-between gap-6 border-b border-navy/10 pb-6">
                 <div>
                     <img src="{{ asset('assets/logo-navy.png') }}" alt="Kedia Builders & Colonizers" class="h-12 w-auto">

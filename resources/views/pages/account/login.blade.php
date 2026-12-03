@@ -18,7 +18,7 @@
             </ul>
         </div>
 
-        <div class="rounded-[2rem] bg-paper p-8 text-ink shadow-2xl sm:p-10">
+        <div class="rounded-2xl bg-paper p-8 text-ink shadow-2xl sm:p-10">
             @if(!$pending)
                 <h2 class="font-serif text-3xl text-navy">{{ __('Sign in with your mobile') }}</h2>
                 <p class="mt-2 text-sm text-ink/60">{{ __('Use the number you booked with. We will send a one-time code.') }}</p>

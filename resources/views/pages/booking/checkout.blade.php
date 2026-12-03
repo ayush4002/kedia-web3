@@ -30,7 +30,7 @@
 
         <div class="space-y-8 lg:col-span-7">
             {{-- Buyer details --}}
-            <fieldset class="rounded-[1.5rem] border border-navy/10 bg-paper-50 p-6 sm:p-8">
+            <fieldset class="rounded-xl border border-navy/10 bg-paper-50 p-6 sm:p-8">
                 <legend class="sr-only">{{ __('Your details') }}</legend>
                 <h2 class="font-serif text-2xl text-navy">{{ __('Your details') }}</h2>
                 <p class="mt-1 text-sm text-ink/60">{{ __('Use the name on your PAN card; the provisional allotment is issued in this name.') }}</p>
@@ -69,7 +69,7 @@
             </fieldset>
 
             {{-- Payment method --}}
-            <fieldset class="rounded-[1.5rem] border border-navy/10 bg-paper-50 p-6 sm:p-8">
+            <fieldset class="rounded-xl border border-navy/10 bg-paper-50 p-6 sm:p-8">
                 <legend class="sr-only">{{ __('Payment method') }}</legend>
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <h2 class="font-serif text-2xl text-navy">{{ __('Payment method') }}</h2>
@@ -96,7 +96,7 @@
         {{-- Order summary --}}
         <aside class="lg:col-span-5">
             <div class="space-y-5 lg:sticky lg:top-28">
-                <div class="overflow-hidden rounded-[1.5rem] bg-navy text-paper">
+                <div class="overflow-hidden rounded-xl bg-navy text-paper">
                     <div class="flex gap-4 border-b border-paper/10 p-6">
                         @if($project)
                             <img src="{{ \App\Models\Project::media($project->cover_image, 600) }}" alt="" class="arch-soft h-24 w-20 flex-none object-cover">

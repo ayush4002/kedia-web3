@@ -14,8 +14,8 @@
         ['route' => 'nri', 'label' => __('NRI Corner')],
         ['route' => 'contact', 'label' => __('Contact')],
     ];
-    $navLink = 'rounded-full px-3.5 py-1.5 text-[13px] font-medium text-zinc-700 transition hover:bg-white hover:text-ink';
-    $iconBtn = 'relative grid h-9 w-9 place-items-center rounded-full text-zinc-700 transition hover:bg-paper-100 hover:text-ink';
+    $navLink = 'rounded-md px-3.5 py-1.5 text-[13px] font-medium text-zinc-700 transition hover:bg-paper-100 hover:text-ink';
+    $iconBtn = 'relative grid h-9 w-9 place-items-center rounded-lg text-zinc-700 transition hover:bg-paper-100 hover:text-ink';
 @endphp
 <header id="siteHeader" class="group/header sticky top-0 z-50 border-b border-paper-200 bg-white/95 text-ink backdrop-blur-md transition-shadow [&.is-scrolled]:shadow-[0_10px_30px_-18px_rgba(17,19,21,0.16)]">
     <div class="container-site flex h-20 items-center justify-between gap-4">
@@ -24,8 +24,8 @@
             <span class="hidden border-l border-paper-300 pl-3 text-[11px] font-semibold uppercase tracking-wider text-zinc-500 2xl:inline-block">Est. {{ $company['founded'] }}</span>
         </a>
 
-        {{-- Centered Architectural Capsule Navigation --}}
-        <nav class="hidden items-center gap-0.5 rounded-full border border-paper-200 bg-paper-100 p-1 xl:flex" aria-label="{{ __('Main') }}">
+        {{-- Clean Architectural Navigation --}}
+        <nav class="hidden items-center gap-1 xl:flex" aria-label="{{ __('Main') }}">
             <div class="group/menu relative">
                 <a href="{{ route('projects.index') }}" class="{{ $navLink }} inline-flex items-center gap-1" aria-haspopup="true">
                     {{ __('Projects') }}
@@ -76,9 +76,9 @@
             <a href="{{ route('account') }}" class="{{ $iconBtn }}" aria-label="{{ __('My account') }}">
                 <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0115 0"/></svg>
             </a>
-            <div class="ml-1 hidden items-center rounded-full border border-paper-200 bg-paper-100 p-0.5 text-[11px] font-semibold md:flex" role="group" aria-label="{{ __('Language') }}">
-                <a href="{{ route('language.switch', 'en') }}" class="rounded-full px-2.5 py-1 {{ $locale === 'en' ? 'bg-navy text-white shadow-sm' : 'text-zinc-600 hover:text-ink' }}" @if($locale === 'en') aria-current="true" @endif lang="en">EN</a>
-                <a href="{{ route('language.switch', 'hi') }}" class="rounded-full px-2.5 py-1 {{ $locale === 'hi' ? 'bg-navy text-white shadow-sm' : 'text-zinc-600 hover:text-ink' }}" @if($locale === 'hi') aria-current="true" @endif lang="hi">हिन्दी</a>
+            <div class="ml-1 hidden items-center rounded-lg border border-paper-200 bg-paper-100 p-0.5 text-[11px] font-semibold md:flex" role="group" aria-label="{{ __('Language') }}">
+                <a href="{{ route('language.switch', 'en') }}" class="rounded-md px-2.5 py-1 {{ $locale === 'en' ? 'bg-navy text-white shadow-sm' : 'text-zinc-600 hover:text-ink' }}" @if($locale === 'en') aria-current="true" @endif lang="en">EN</a>
+                <a href="{{ route('language.switch', 'hi') }}" class="rounded-md px-2.5 py-1 {{ $locale === 'hi' ? 'bg-navy text-white shadow-sm' : 'text-zinc-600 hover:text-ink' }}" @if($locale === 'hi') aria-current="true" @endif lang="hi">हिन्दी</a>
             </div>
             <button type="button" data-open="visitModal" class="btn-navy ml-2 hidden !py-2.5 lg:inline-flex">
                 {{ __('Book a Visit') }}

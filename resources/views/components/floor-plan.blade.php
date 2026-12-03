@@ -38,7 +38,7 @@
     }
     $uid = 'fp' . $unit->id;
 @endphp
-<figure {{ $attributes->merge(['class' => 'rounded-[1.5rem] border border-navy/10 bg-paper-50 p-5 sm:p-6']) }} data-floor-plan>
+<figure {{ $attributes->merge(['class' => 'rounded-xl border border-navy/10 bg-paper-50 p-5 sm:p-6']) }} data-floor-plan>
     <div class="flex flex-wrap items-center justify-between gap-3">
         <figcaption class="font-serif text-xl text-navy">{{ $isPlot ? __('Plot layout') : __('Floor plan') }}</figcaption>
         <div class="flex items-center gap-2">

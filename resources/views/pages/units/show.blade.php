@@ -79,7 +79,7 @@
 
             <x-floor-plan :unit="$unit" />
 
-            <div class="rounded-[1.5rem] border border-navy/10 bg-paper-50 p-6">
+            <div class="rounded-xl border border-navy/10 bg-paper-50 p-6">
                 <h2 class="font-serif text-2xl text-navy">{{ __('Specifications') }}</h2>
                 <dl class="mt-4 grid gap-x-8 sm:grid-cols-2">
                     @foreach($specs as $label => $value)
@@ -119,7 +119,7 @@
                     </div>
                 </div>
 
-                <div class="rounded-[1.5rem] bg-navy p-6 text-paper sm:p-8" data-reveal>
+                <div class="rounded-xl bg-navy p-6 text-paper sm:p-8" data-reveal>
                     <div class="flex items-center justify-between">
                         <h2 class="eyebrow">{{ __('Price breakup') }}</h2>
                         <a href="{{ route('units.cost-sheet', $unit->id) }}" target="_blank" rel="noopener" class="label text-paper/60 underline hover:text-brass">{{ __('Cost sheet PDF') }}</a>

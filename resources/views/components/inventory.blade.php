@@ -40,7 +40,7 @@
     $btn = 'transition focus-visible:outline-brass aria-pressed:ring-2 aria-pressed:ring-brass aria-pressed:ring-offset-2 aria-pressed:ring-offset-navy';
     $shared = ['tone' => $tone, 'payload' => $payload, 'first' => $first, 'btn' => $btn, 'sqyd' => $sqyd];
 @endphp
-<div {{ $attributes->merge(['class' => 'overflow-hidden rounded-[2rem] bg-navy text-paper']) }} data-inventory>
+<div {{ $attributes->merge(['class' => 'overflow-hidden rounded-2xl bg-navy text-paper']) }} data-inventory>
     <div class="grid lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div class="relative min-w-0 p-6 sm:p-8">
             <div class="blueprint-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>

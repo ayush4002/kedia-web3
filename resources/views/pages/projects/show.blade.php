@@ -95,14 +95,14 @@
         <x-section-head :eyebrow="__('Gallery')" :title="__('See it before you visit')" />
         <div class="mt-10 grid gap-4 lg:grid-cols-12">
             @if($project->video_url)
-                <div class="overflow-hidden rounded-[1.5rem] bg-navy lg:col-span-7" data-reveal>
+                <div class="overflow-hidden rounded-xl bg-navy lg:col-span-7" data-reveal>
                     <video class="aspect-video w-full object-cover" controls muted playsinline preload="none" poster="{{ $project->hero_image }}" aria-label="{{ __('Drone flyover of') }} {{ $project->name }}">
                         <source src="{{ $project->video_url }}" type="video/mp4">
                     </video>
                     <div class="flex items-center justify-between px-5 py-3 text-paper"><span class="label text-brass">{{ __('Drone flyover') }}</span><span class="text-xs text-paper/50">{{ $project->name }}</span></div>
                 </div>
             @endif
-            <div class="relative overflow-hidden rounded-[1.5rem] bg-navy {{ $project->video_url ? 'lg:col-span-5' : 'lg:col-span-12' }}" data-reveal>
+            <div class="relative overflow-hidden rounded-xl bg-navy {{ $project->video_url ? 'lg:col-span-5' : 'lg:col-span-12' }}" data-reveal>
                 <img src="{{ \App\Models\Project::media($project->aerial_backdrop) ?: $project->hero_image }}" alt="" loading="lazy" decoding="async" class="h-full max-h-[26rem] w-full object-cover opacity-60">
                 <div class="absolute inset-0 grid place-items-center p-6 text-center text-paper">
                     <div>
@@ -163,7 +163,7 @@
         </div>
         <div class="lg:col-span-8">
             @php $amenities = $project->amenities ?: ['JDA approved layout', 'Wide internal roads', 'Gated entrance', 'Street lighting', 'Water & electricity connections']; @endphp
-            <ul class="grid gap-px overflow-hidden rounded-[1.5rem] border border-paper/10 bg-paper/10 sm:grid-cols-2 lg:grid-cols-3">
+            <ul class="grid gap-px overflow-hidden rounded-xl border border-paper/10 bg-paper/10 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach($amenities as $i => $amenity)
                     <li class="flex items-center gap-3 bg-navy px-5 py-4 text-sm text-paper/85" data-reveal data-reveal-delay="{{ ($i % 6) * 50 }}">
                         <span class="font-mono text-[10px] text-brass">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>{{ $amenity }}
@@ -248,7 +248,7 @@
             @endif
         </div>
         <div class="lg:col-span-7">
-            <div class="overflow-hidden rounded-[1.5rem] border border-navy/10 bg-paper-200" data-reveal>
+            <div class="overflow-hidden rounded-xl border border-navy/10 bg-paper-200" data-reveal>
                 @if($mapSrc)
                     <iframe src="{{ $mapSrc }}" title="{{ __('Map showing') }} {{ $project->name }}" loading="lazy" referrerpolicy="no-referrer" class="h-[26rem] w-full border-0 grayscale-[35%]"></iframe>
                 @else
@@ -286,7 +286,7 @@
 {{-- RERA --}}
 <section id="rera" class="section-paper scroll-mt-32 py-20">
     <div class="container-site">
-        <div class="grid items-center gap-8 rounded-[2rem] border border-navy/10 bg-paper-50 p-8 sm:p-12 lg:grid-cols-[minmax(0,1fr)_auto]">
+        <div class="grid items-center gap-8 rounded-2xl border border-navy/10 bg-paper-50 p-8 sm:p-12 lg:grid-cols-[minmax(0,1fr)_auto]">
             <div>
                 <div class="eyebrow">{{ __('RAJ-RERA registration') }}</div>
                 <div class="mt-3 font-mono text-3xl text-navy sm:text-4xl">{{ $project->rera_number ?: '—' }}</div>

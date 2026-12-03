@@ -174,7 +174,7 @@
             @endif
 
             @if($resultCount === 0)
-                <div class="mt-10 rounded-[2rem] border border-dashed border-navy/20 p-12 text-center">
+                <div class="mt-10 rounded-2xl border border-dashed border-navy/20 p-12 text-center">
                     <x-blueprint class="mx-auto h-32 w-48 text-brass/60" />
                     <h2 class="mt-6 font-serif text-3xl text-navy">{{ __('Nothing matches those filters') }}</h2>
                     <p class="mt-2 text-ink/60">{{ __('Try widening the budget or area, or clear the filters to see everything.') }}</p>
