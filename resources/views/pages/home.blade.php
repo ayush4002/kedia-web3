@@ -6,7 +6,7 @@
 @php
     $company = config('kedia.company');
     $field = 'w-full bg-transparent py-1 text-sm font-semibold text-ink focus:outline-none';
-    $spotlight = $ongoing->take(4)->values();
+    $firstHero = $ongoing->first();
     $bentoPool = $ongoing->concat($completed)->unique('slug')->values();
     $bentoLead = $bentoPool->first();
     $bentoSide = $bentoPool->slice(1, 2)->values();
@@ -105,30 +105,14 @@
                 </form>
             </div>
 
-            {{-- Right Interactive Township Switcher Showcase --}}
-            <div class="lg:col-span-6" data-hero-switcher>
-                @php $firstHero = $spotlight->first(); @endphp
+            {{-- Right Featured Township Showcase --}}
+            <div class="lg:col-span-6">
                 <div class="relative flex h-[430px] flex-col justify-between overflow-hidden rounded-2xl border border-paper-300 bg-navy-900 p-5 text-white shadow-xl sm:h-[510px] sm:p-6">
-                    <img id="heroPreviewImg" src="{{ $firstHero ? $firstHero->hero_image : asset('media/img/2025/04/DSC07902-1920.webp') }}" alt="{{ $firstHero->name ?? 'Kedia Township' }}" class="absolute inset-0 h-full w-full object-cover transition duration-500">
-                    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-900/95 via-navy-900/20 to-navy-900/45" aria-hidden="true"></div>
+                    <img src="{{ $firstHero ? $firstHero->hero_image : asset('media/img/2025/04/DSC07902-1920.webp') }}" alt="{{ $firstHero->name ?? 'Kedia Township' }}" class="absolute inset-0 h-full w-full object-cover transition duration-500">
+                    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-900/95 via-navy-900/20 to-navy-900/35" aria-hidden="true"></div>
 
-                    {{-- Top Township Tabs --}}
-                    <div class="relative z-10 flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex flex-wrap gap-1 rounded-lg border border-white/15 bg-navy-900/75 p-1 backdrop-blur-md">
-                            @foreach($spotlight as $idx => $sp)
-                                <button type="button"
-                                    data-hero-pick
-                                    data-title="{{ $sp->name }}"
-                                    data-meta="{{ $sp->location }} · {{ $sp->type }}"
-                                    data-price="{{ str_replace(['Starting at ', '*'], '', $sp->price_range) }}"
-                                    data-units="{{ $sp->available_units_count }} {{ __('units available') }}"
-                                    data-img="{{ $sp->hero_image }}"
-                                    data-url="{{ route('projects.show', $sp->slug) }}"
-                                    class="rounded-md px-3 py-1.5 text-xs font-semibold transition {{ $idx === 0 ? 'bg-white text-ink shadow-sm' : 'text-white/80 hover:text-white' }}">
-                                    {{ \Illuminate\Support\Str::after($sp->name, 'Kedia\'s ') ?: $sp->name }}
-                                </button>
-                            @endforeach
-                        </div>
+                    {{-- Top Status Badge --}}
+                    <div class="relative z-10 flex items-center justify-end">
                         <span class="hidden rounded-md bg-brass px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white sm:inline-block">
                             {{ __('Now booking') }}
                         </span>
@@ -138,24 +122,24 @@
                     <div class="relative z-10 rounded-xl border border-white/15 bg-navy-900/85 p-5 backdrop-blur-md">
                         <div class="flex flex-wrap items-end justify-between gap-4">
                             <div>
-                                <div id="heroPreviewUnits" class="text-[11px] font-semibold uppercase tracking-wider text-brass-300">
+                                <div class="text-[11px] font-semibold uppercase tracking-wider text-brass-300">
                                     {{ $firstHero ? $firstHero->available_units_count . ' ' . __('units available') : '' }}
                                 </div>
-                                <h2 id="heroPreviewTitle" class="mt-1 font-serif text-2xl font-bold text-white sm:text-3xl">
+                                <h2 class="mt-1 font-serif text-2xl font-bold text-white sm:text-3xl">
                                     {{ $firstHero->name ?? '' }}
                                 </h2>
-                                <p id="heroPreviewMeta" class="mt-0.5 text-sm text-zinc-300">
+                                <p class="mt-0.5 text-sm text-zinc-300">
                                     {{ $firstHero ? ($firstHero->location . ' · ' . $firstHero->type) : '' }}
                                 </p>
                             </div>
                             <div class="flex items-center gap-4">
                                 <div class="text-right">
                                     <div class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">{{ __('Starting') }}</div>
-                                    <div id="heroPreviewPrice" class="text-lg font-bold text-white sm:text-xl">
+                                    <div class="text-lg font-bold text-white sm:text-xl">
                                         {{ $firstHero ? str_replace(['Starting at ', '*'], '', $firstHero->price_range) : '' }}
                                     </div>
                                 </div>
-                                <a id="heroPreviewUrl" href="{{ $firstHero ? route('projects.show', $firstHero->slug) : route('projects.index') }}" class="btn-brass btn-sm whitespace-nowrap">
+                                <a href="{{ $firstHero ? route('projects.show', $firstHero->slug) : route('projects.index') }}" class="btn-brass btn-sm whitespace-nowrap">
                                     {{ __('View Project') }}
                                 </a>
                             </div>
@@ -438,35 +422,6 @@
 @push('scripts')
 <script>
 (function () {
-    // Interactive Hero Township Switcher
-    const root = document.querySelector('[data-hero-switcher]');
-    if (root) {
-        const img = document.getElementById('heroPreviewImg');
-        const title = document.getElementById('heroPreviewTitle');
-        const meta = document.getElementById('heroPreviewMeta');
-        const price = document.getElementById('heroPreviewPrice');
-        const units = document.getElementById('heroPreviewUnits');
-        const url = document.getElementById('heroPreviewUrl');
-        const buttons = root.querySelectorAll('[data-hero-pick]');
-
-        buttons.forEach((btn) => {
-            btn.addEventListener('click', () => {
-                buttons.forEach((b) => {
-                    b.classList.remove('bg-white', 'text-ink', 'shadow-sm');
-                    b.classList.add('text-white/80');
-                });
-                btn.classList.add('bg-white', 'text-ink', 'shadow-sm');
-                btn.classList.remove('text-white/80');
-                if (img) img.src = btn.dataset.img;
-                if (title) title.textContent = btn.dataset.title;
-                if (meta) meta.textContent = btn.dataset.meta;
-                if (price) price.textContent = btn.dataset.price;
-                if (units) units.textContent = btn.dataset.units;
-                if (url) url.href = btn.dataset.url;
-            });
-        });
-    }
-
     // Interactive Jaipur Corridor Filter
     const corridorRoot = document.querySelector('[data-corridor-root]');
     if (corridorRoot) {
