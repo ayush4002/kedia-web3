@@ -3,21 +3,52 @@
 @section('title', 'Admin · Overview | Kedia Builders')
 @section('admin_title', __('Overview'))
 @section('admin_actions')
-    <a href="{{ route('admin.export.orders') }}" class="btn-ghost-light btn-sm">{{ __('Export orders (CSV)') }}</a>
-    <a href="{{ route('admin.export.catalog') }}" class="btn-ghost-light btn-sm">{{ __('Export catalogue (JSON)') }}</a>
+    <a href="{{ route('admin.cms.index') }}" class="btn-brass btn-sm">{{ __('Open Website CMS') }}</a>
+    <a href="{{ route('admin.export.orders') }}" class="btn-ghost btn-sm">{{ __('Export orders (CSV)') }}</a>
+    <a href="{{ route('admin.export.catalog') }}" class="btn-ghost btn-sm">{{ __('Export catalogue (JSON)') }}</a>
 @endsection
 
 @php
-    // Chart status palette, validated for the light paper surface (see dataviz validator):
-    $statusColors = ['available' => '#2E9A68', 'on_hold' => '#C8A24B', 'sold' => '#4A6FB0'];
+    $statusColors = ['available' => '#15803D', 'on_hold' => '#B8862D', 'sold' => '#71717A'];
     $statusLabels = ['available' => __('Available'), 'on_hold' => __('On Hold'), 'sold' => __('Sold')];
     $maxBookings = max(1, $monthly->max('bookings'));
     $maxUnits = max(1, $byProject->map(fn ($p) => $p->available + $p->on_hold + $p->sold)->max());
     $maxSource = max(1, $leadsBySource->max('total'));
-    $kpiTile = 'rounded-2xl border border-navy/10 bg-paper-50 p-5';
+    $kpiTile = 'rounded-xl border border-paper-300 bg-white p-5 shadow-sm';
 @endphp
 
 @section('admin')
+{{-- Website CMS Quick Strip --}}
+<div class="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <a href="{{ route('admin.cms.index') }}" class="flex items-center justify-between rounded-xl border border-paper-300 bg-white px-4 py-3.5 shadow-sm transition hover:border-brass">
+        <div>
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-brass-700">{{ __('CMS') }}</div>
+            <div class="text-sm font-semibold text-ink">{{ __('Brand, Hero & About') }}</div>
+        </div>
+        <span class="rounded-md bg-paper-100 px-2 py-1 text-xs font-semibold text-navy">{{ __('Edit') }}</span>
+    </a>
+    <a href="{{ route('admin.cms.marketing') }}" class="flex items-center justify-between rounded-xl border border-paper-300 bg-white px-4 py-3.5 shadow-sm transition hover:border-brass">
+        <div>
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-brass-700">{{ __('CMS') }}</div>
+            <div class="text-sm font-semibold text-ink">{{ __('Offers, Reviews & Jobs') }}</div>
+        </div>
+        <span class="rounded-md bg-paper-100 px-2 py-1 text-xs font-semibold text-navy">{{ __('Edit') }}</span>
+    </a>
+    <a href="{{ route('admin.cms.pages') }}" class="flex items-center justify-between rounded-xl border border-paper-300 bg-white px-4 py-3.5 shadow-sm transition hover:border-brass">
+        <div>
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-brass-700">{{ __('CMS') }}</div>
+            <div class="text-sm font-semibold text-ink">{{ __('Leadership & Milestones') }}</div>
+        </div>
+        <span class="rounded-md bg-paper-100 px-2 py-1 text-xs font-semibold text-navy">{{ __('Edit') }}</span>
+    </a>
+    <a href="{{ route('admin.cms.media') }}" class="flex items-center justify-between rounded-xl border border-paper-300 bg-white px-4 py-3.5 shadow-sm transition hover:border-brass">
+        <div>
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-brass-700">{{ __('CMS') }}</div>
+            <div class="text-sm font-semibold text-ink">{{ __('Media Library & Gallery') }}</div>
+        </div>
+        <span class="rounded-md bg-paper-100 px-2 py-1 text-xs font-semibold text-navy">{{ __('Manage') }}</span>
+    </a>
+</div>
 {{-- KPI tiles --}}
 <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-6">
     <div class="{{ $kpiTile }} xl:col-span-2">
@@ -42,7 +73,7 @@
 
 <div class="mt-6 grid gap-6 xl:grid-cols-12">
     {{-- Bookings per month: single series, so no legend --}}
-    <figure class="rounded-2xl border border-navy/10 bg-paper-50 p-6 xl:col-span-5">
+    <figure class="rounded-xl border border-paper-300 bg-white p-6 shadow-sm xl:col-span-5">
         <figcaption class="font-serif text-xl text-navy">{{ __('Bookings per month') }}</figcaption>
         <p class="text-xs text-ink/50">{{ __('Last 6 months, excluding unpaid checkouts') }}</p>
         <svg viewBox="0 0 360 200" class="mt-4 w-full" role="img" aria-label="{{ __('Bookings per month') }}: {{ $monthly->map(fn ($m) => $m['label'] . ' ' . $m['bookings'])->implode(', ') }}">
@@ -65,7 +96,7 @@
     </figure>
 
     {{-- Inventory by project: stacked bars, status colours + legend + table view --}}
-    <figure class="rounded-2xl border border-navy/10 bg-paper-50 p-6 xl:col-span-7">
+    <figure class="rounded-xl border border-paper-300 bg-white p-6 shadow-sm xl:col-span-7">
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
                 <figcaption class="font-serif text-xl text-navy">{{ __('Inventory by project') }}</figcaption>
@@ -108,7 +139,7 @@
 </div>
 
 <div class="mt-6 grid gap-6 xl:grid-cols-12">
-    <section class="rounded-2xl border border-navy/10 bg-paper-50 p-6 xl:col-span-7">
+    <section class="rounded-xl border border-paper-300 bg-white p-6 shadow-sm xl:col-span-7">
         <div class="flex items-center justify-between">
             <h2 class="font-serif text-xl text-navy">{{ __('Recent bookings') }}</h2>
             <a href="{{ route('admin.bookings') }}" class="label text-ink/50 underline hover:text-terracotta">{{ __('All bookings') }}</a>
@@ -133,7 +164,7 @@
         </div>
     </section>
 
-    <section class="rounded-2xl border border-navy/10 bg-paper-50 p-6 xl:col-span-5">
+    <section class="rounded-xl border border-paper-300 bg-white p-6 shadow-sm xl:col-span-5">
         <div class="flex items-center justify-between">
             <h2 class="font-serif text-xl text-navy">{{ __('Leads to follow up') }}</h2>
             <a href="{{ route('admin.leads') }}" class="label text-ink/50 underline hover:text-terracotta">{{ __('Lead tracker') }}</a>

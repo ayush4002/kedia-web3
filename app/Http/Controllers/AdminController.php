@@ -8,6 +8,7 @@ use App\Models\SiteVisitLead;
 use App\Models\Unit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -260,6 +261,20 @@ class AdminController extends Controller
         return redirect()->route('admin.projects')->with('success', "Project {$project->name} saved.");
     }
 
+    public function destroyProject($id)
+    {
+        $project = Project::withCount('units')->findOrFail($id);
+
+        if ($project->units_count > 0) {
+            return back()->with('error', "Project {$project->name} still has {$project->units_count} units. Remove or move its units first.");
+        }
+
+        $name = $project->name;
+        $project->delete();
+
+        return redirect()->route('admin.projects')->with('success', "Project {$name} deleted.");
+    }
+
     private function validateProject(Request $request, ?Project $project = null): array
     {
         $data = $request->validate([
@@ -272,16 +287,53 @@ class AdminController extends Controller
             'description' => 'nullable|string|max:3000',
             'rera_number' => 'nullable|string|max:60',
             'starting_price' => 'nullable|integer|min:0',
+            'price_label' => 'nullable|string|max:120',
             'possession_label' => 'nullable|string|max:120',
+            'sales_phone' => 'nullable|string|max:40',
+            'sort_order' => 'nullable|integer|min:0|max:9999',
             'latitude' => 'nullable|numeric|between:-90,90',
             'longitude' => 'nullable|numeric|between:-180,180',
+            'cover_image' => 'nullable|string|max:255',
+            'cover_upload' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
+            'brochure_path' => 'nullable|string|max:255',
+            'brochure_upload' => 'nullable|mimes:pdf|max:15360',
             'amenities_text' => 'nullable|string|max:2000',
         ]);
+
+        if ($request->hasFile('cover_upload')) {
+            $dir = public_path('uploads/projects');
+            File::ensureDirectoryExists($dir);
+            $file = $request->file('cover_upload');
+            $filename = Str::slug($data['name']) . '-' . time() . '.' . $file->getClientOriginalExtension();
+            $file->move($dir, $filename);
+            $data['cover_image'] = '/uploads/projects/' . $filename;
+        }
+        unset($data['cover_upload']);
+
+        if ($request->hasFile('brochure_upload')) {
+            $dir = public_path('uploads/brochures');
+            File::ensureDirectoryExists($dir);
+            $file = $request->file('brochure_upload');
+            $filename = Str::slug($data['name']) . '-brochure-' . time() . '.pdf';
+            $file->move($dir, $filename);
+            $data['brochure_path'] = '/uploads/brochures/' . $filename;
+        }
+        unset($data['brochure_upload']);
+
+        if (empty($data['cover_image']) && $project) {
+            unset($data['cover_image']);
+        }
+        if (empty($data['brochure_path']) && $project) {
+            unset($data['brochure_path']);
+        }
 
         $data['amenities'] = collect(preg_split('/\r?\n/', (string) ($data['amenities_text'] ?? '')))
             ->map(fn ($l) => trim($l))->filter()->values()->all();
         unset($data['amenities_text']);
         $data['starting_price'] = (int) ($data['starting_price'] ?? 0);
+        if (!isset($data['sort_order'])) {
+            unset($data['sort_order']);
+        }
         $data['rera_verified'] = !empty($data['rera_number']);
 
         return $data;

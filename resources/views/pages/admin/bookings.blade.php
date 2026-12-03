@@ -3,7 +3,7 @@
 @section('title', 'Admin · Bookings | Kedia Builders')
 @section('admin_title', __('Bookings'))
 @section('admin_actions')
-    <a href="{{ route('admin.export.orders') }}" class="btn-ghost-light btn-sm">{{ __('Export CSV') }}</a>
+    <a href="{{ route('admin.export.orders') }}" class="btn-ghost btn-sm">{{ __('Export CSV') }}</a>
 @endsection
 
 @section('admin')
@@ -14,7 +14,7 @@
     @endforeach
 </div>
 
-<div class="mt-6 overflow-x-auto rounded-2xl border border-navy/10 bg-paper-50">
+<div class="mt-6 overflow-x-auto rounded-xl border border-paper-300 bg-white shadow-sm">
     <table class="table-clean min-w-[60rem]">
         <thead><tr><th>{{ __('Booking') }}</th><th>{{ __('Date') }}</th><th>{{ __('Buyer') }}</th><th>{{ __('Unit') }}</th><th class="text-right">{{ __('Token') }}</th><th class="text-right">{{ __('Total') }}</th><th>{{ __('Status') }}</th></tr></thead>
         <tbody>
@@ -30,7 +30,7 @@
                         <form action="{{ route('admin.bookings.status', $b->id) }}" method="POST">
                             @csrf
                             <label for="bs-{{ $b->id }}" class="sr-only">{{ __('Status of') }} {{ $b->booking_id }}</label>
-                            <select id="bs-{{ $b->id }}" name="booking_status" onchange="this.form.submit()" class="rounded-full border border-navy/15 bg-white px-2.5 py-1 text-xs">
+                            <select id="bs-{{ $b->id }}" name="booking_status" onchange="this.form.submit()" class="rounded-lg border border-paper-300 bg-white px-2.5 py-1 text-xs font-medium">
                                 @foreach(\App\Models\Booking::STATUSES as $key => $label)<option value="{{ $key }}" @selected($b->status === $key)>{{ __($label) }}</option>@endforeach
                             </select>
                         </form>

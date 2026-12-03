@@ -15,16 +15,40 @@ class AdminTest extends TestCase
 
     public function test_admin_requires_credentials(): void
     {
-        $this->get('/admin')->assertUnauthorized();
+        // Browser visits without session redirect to the login page; Basic Auth & exports enforce 401.
+        $this->get('/admin')->assertRedirect(route('admin.login'));
+        $this->get('/admin/login')->assertOk()->assertSee('Sign in to Admin');
         $this->withServerVariables(['PHP_AUTH_USER' => 'admin', 'PHP_AUTH_PW' => 'wrong'])->get('/admin')->assertUnauthorized();
         $this->get('/admin/export/orders')->assertUnauthorized();
         $this->withServerVariables($this->admin())->get('/admin')->assertOk();
+    }
+
+    public function test_session_admin_login_and_logout(): void
+    {
+        $this->post('/admin/login', [
+            'username' => 'admin',
+            'password' => 'wrong-password',
+        ])->assertSessionHasErrors('username');
+
+        $this->get('/admin')->assertRedirect(route('admin.login'));
+
+        $this->post('/admin/login', [
+            'username' => 'admin',
+            'password' => 'test-admin-password',
+        ])->assertRedirect(route('admin.dashboard'));
+
+        $this->get('/admin')->assertOk()->assertSee('Kedia Console');
+        $this->get('/admin/login')->assertRedirect(route('admin.dashboard'));
+
+        $this->post('/admin/logout')->assertRedirect(route('admin.login'));
+        $this->get('/admin')->assertRedirect(route('admin.login'));
     }
 
     public function test_admin_is_closed_when_no_password_is_configured(): void
     {
         config(['app.admin.password' => '']);
         $this->withServerVariables($this->admin())->get('/admin')->assertStatus(503);
+        $this->get('/admin/login')->assertStatus(503);
     }
 
     public function test_public_pages_do_not_link_to_admin(): void
@@ -122,6 +146,17 @@ class AdminTest extends TestCase
             'name' => 'Kedia Test Enclave II', 'type' => 'Villas', 'classification' => 'Residential', 'status' => 'completed', 'location' => 'Ajmer Road',
         ])->assertRedirect(route('admin.projects'));
         $this->assertSame('completed', $project->fresh()->status);
+
+        // Project with zero units can be deleted safely.
+        $this->withServerVariables($this->admin())->delete("/admin/projects/{$project->id}")
+            ->assertRedirect(route('admin.projects'));
+        $this->assertNull(\App\Models\Project::find($project->id));
+
+        // Project that owns seeded units refuses deletion.
+        $populated = \App\Models\Project::has('units')->first();
+        $this->withServerVariables($this->admin())->delete("/admin/projects/{$populated->id}")
+            ->assertSessionHas('error');
+        $this->assertNotNull(\App\Models\Project::find($populated->id));
     }
 
     public function test_unit_edit_keeps_the_breakdown_consistent(): void

@@ -3,13 +3,13 @@
 @section('title', 'Admin · Edit ' . $unit->unit_code . ' | Kedia Builders')
 @section('admin_title', __('Edit unit') . ' ' . $unit->unit_code)
 @section('admin_actions')
-    <a href="{{ $unit->url }}" target="_blank" class="btn-ghost-light btn-sm">{{ __('View on site') }}</a>
+    <a href="{{ $unit->url }}" target="_blank" class="btn-ghost btn-sm">{{ __('View on site') }}</a>
 @endsection
 
 @section('admin')
 <form action="{{ route('admin.units.update', $unit->id) }}" method="POST" class="grid gap-8 lg:grid-cols-12">
     @csrf @method('PUT')
-    <div class="grid gap-5 rounded-2xl border border-navy/10 bg-paper-50 p-6 sm:grid-cols-2 lg:col-span-8">
+    <div class="grid gap-5 rounded-xl border border-paper-300 bg-white p-6 shadow-sm sm:grid-cols-2 lg:col-span-8">
         <div><span class="field-label">{{ __('Project') }}</span><div class="py-3 text-navy">{{ $unit->project_name }}</div></div>
         <div><span class="field-label">{{ __('Unit code') }}</span><div class="py-3 font-mono text-navy">{{ $unit->unit_code }}</div></div>
         @foreach([
@@ -35,7 +35,7 @@
         <label class="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" name="is_featured" value="1" class="h-4 w-4 accent-navy" @checked($unit->is_featured)> {{ __('Featured unit') }}</label>
     </div>
     <div class="space-y-4 lg:col-span-4">
-        <div class="rounded-2xl bg-navy p-6 text-paper">
+        <div class="rounded-xl bg-navy p-6 text-paper shadow-sm">
             <label for="ue_price" class="label mb-1.5 block text-paper/60">{{ __('All-inclusive price (INR)') }} *</label>
             <input id="ue_price" name="total_price" type="number" min="100000" step="1000" required value="{{ old('total_price', $unit->total_price) }}" class="field-dark font-mono text-lg">
             <p class="mt-3 text-xs text-paper/50">{{ __('Changing the price rescales the cost-sheet breakdown so its parts still add up.') }}</p>

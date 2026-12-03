@@ -5,6 +5,7 @@
 
 @php
     $company = config('kedia.company');
+    $hero = array_merge(\App\Support\Cms::defaultHero(), config('kedia.hero', []));
     $field = 'w-full bg-transparent py-1 text-sm font-semibold text-ink focus:outline-none';
     $firstHero = $ongoing->first();
     $bentoPool = $ongoing->concat($completed)->unique('slug')->values();
@@ -25,20 +26,20 @@
             <div class="flex flex-col justify-between lg:col-span-6">
                 <div>
                     <div class="text-xs font-semibold uppercase tracking-widest text-brass-700">
-                        {{ __('Jaipur') }} · {{ __('Est.') }} {{ $company['founded'] }} · {{ __('JDA & RAJ-RERA Approved') }}
+                        {{ __($hero['eyebrow']) }}
                     </div>
 
                     <h1 class="display-xl mt-4 text-ink">
-                        {{ __('Homes drawn') }} <span class="text-navy">{{ __('with care,') }}</span>
-                        <br class="hidden sm:inline">{{ __('built to last.') }}
+                        {{ __($hero['title_prefix']) }} <span class="text-navy">{{ __($hero['title_accent']) }}</span>
+                        <br class="hidden sm:inline">{{ __($hero['title_suffix']) }}
                     </h1>
 
                     <p class="mt-4 max-w-xl text-base leading-relaxed text-zinc-600 sm:text-lg">
-                        {{ __($company['tagline']) }}
+                        {{ __($hero['subtitle']) }}
                     </p>
 
                     <div class="mt-7 flex flex-wrap items-center gap-3">
-                        <a href="{{ route('projects.index') }}" class="btn-navy">{{ __('Browse projects') }}</a>
+                        <a href="{{ route('projects.index') }}" class="btn-navy">{{ __($hero['primary_cta']) }}</a>
                         <a href="{{ route('projects.index', ['view' => 'units', 'unit_status' => 'available']) }}" class="btn-ghost">
                             {{ $inventory['available'] }} {{ __('units available now') }}
                         </a>
@@ -114,7 +115,7 @@
                     {{-- Top Status Badge --}}
                     <div class="relative z-10 flex items-center justify-end">
                         <span class="hidden rounded-md bg-brass px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white sm:inline-block">
-                            {{ __('Now booking') }}
+                            {{ __($hero['spotlight_badge']) }}
                         </span>
                     </div>
 

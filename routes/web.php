@@ -2,8 +2,10 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\CmsController;
 use App\Http\Controllers\CompareController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LanguageController;
@@ -48,7 +50,12 @@ Route::post('/account/verify', [AccountController::class, 'verify'])->middleware
 Route::post('/account/logout', [AccountController::class, 'logout'])->name('account.logout');
 Route::redirect('/dashboard', '/account')->name('customer.dashboard');
 
-// Admin (HTTP Basic Auth, see .env ADMIN_USER / ADMIN_PASSWORD)
+// Admin Auth (Session login / logout)
+Route::get('/admin/login', [AdminAuthController::class, 'showLogin'])->name('admin.login');
+Route::post('/admin/login', [AdminAuthController::class, 'login'])->middleware('throttle:10,1')->name('admin.login.post');
+Route::post('/admin/logout', [AdminAuthController::class, 'logout'])->name('admin.logout');
+
+// Admin & CMS Console (Session login or HTTP Basic Auth, see .env ADMIN_USER / ADMIN_PASSWORD)
 Route::prefix('admin')->middleware([AdminBasicAuth::class, 'throttle:120,1'])->group(function () {
     Route::get('/', [AdminController::class, 'dashboard'])->name('admin.dashboard');
     Route::get('/inventory', [AdminController::class, 'inventory'])->name('admin.inventory');
@@ -63,12 +70,38 @@ Route::prefix('admin')->middleware([AdminBasicAuth::class, 'throttle:120,1'])->g
     Route::post('/projects', [AdminController::class, 'storeProject'])->name('admin.projects.store');
     Route::get('/projects/{id}/edit', [AdminController::class, 'editProject'])->name('admin.projects.edit');
     Route::put('/projects/{id}', [AdminController::class, 'updateProject'])->name('admin.projects.update');
+    Route::delete('/projects/{id}', [AdminController::class, 'destroyProject'])->name('admin.projects.destroy');
     Route::get('/bookings', [AdminController::class, 'bookings'])->name('admin.bookings');
     Route::post('/bookings/{id}/status', [AdminController::class, 'updateBookingStatus'])->name('admin.bookings.status');
     Route::get('/leads', [AdminController::class, 'leads'])->name('admin.leads');
     Route::put('/leads/{id}', [AdminController::class, 'updateLead'])->name('admin.leads.update');
     Route::get('/export/orders', [AdminController::class, 'exportOrders'])->name('admin.export.orders');
     Route::get('/export/catalog', [AdminController::class, 'exportCatalog'])->name('admin.export.catalog');
+
+    // Website CMS
+    Route::prefix('cms')->name('admin.cms.')->group(function () {
+        Route::get('/', [CmsController::class, 'index'])->name('index');
+        Route::put('/hero', [CmsController::class, 'updateHero'])->name('hero.update');
+        Route::put('/company', [CmsController::class, 'updateCompany'])->name('company.update');
+        Route::put('/about', [CmsController::class, 'updateAbout'])->name('about.update');
+
+        Route::get('/marketing', [CmsController::class, 'marketing'])->name('marketing');
+        Route::put('/testimonials', [CmsController::class, 'updateTestimonials'])->name('testimonials.update');
+        Route::put('/offers', [CmsController::class, 'updateOffers'])->name('offers.update');
+        Route::put('/careers', [CmsController::class, 'updateCareers'])->name('careers.update');
+
+        Route::get('/pages', [CmsController::class, 'pages'])->name('pages');
+        Route::put('/leaders', [CmsController::class, 'updateLeaders'])->name('leaders.update');
+        Route::put('/why-invest', [CmsController::class, 'updateWhyInvest'])->name('why.update');
+        Route::put('/timeline', [CmsController::class, 'updateTimeline'])->name('timeline.update');
+
+        Route::get('/media', [CmsController::class, 'media'])->name('media');
+        Route::post('/media/upload', [CmsController::class, 'uploadMedia'])->name('media.upload');
+        Route::delete('/media/file', [CmsController::class, 'deleteMediaFile'])->name('media.delete');
+        Route::put('/gallery', [CmsController::class, 'updateGallery'])->name('gallery.update');
+
+        Route::post('/reset/{key}', [CmsController::class, 'resetKey'])->name('reset');
+    });
 });
 
 // Enquiries (visit booking, contact, careers, NRI, loan enquiry)

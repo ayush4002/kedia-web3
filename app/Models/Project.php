@@ -165,8 +165,18 @@ class Project extends Model
      */
     public function getBrochureUrlAttribute(): ?string
     {
-        $path = ltrim((string) $this->brochure_path, '/');
-        if ($path === '' || !is_file(public_path('media/' . $path))) {
+        $raw = trim((string) $this->brochure_path);
+        if ($raw === '') {
+            return null;
+        }
+        if (str_starts_with($raw, 'http://') || str_starts_with($raw, 'https://')) {
+            return $raw;
+        }
+        $path = ltrim($raw, '/');
+        if (str_starts_with($raw, '/')) {
+            return is_file(public_path($path)) ? asset($path) : null;
+        }
+        if (!is_file(public_path('media/' . $path))) {
             return null;
         }
         return asset('media/' . $path);

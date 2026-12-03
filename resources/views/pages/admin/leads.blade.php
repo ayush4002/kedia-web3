@@ -10,7 +10,7 @@
 <ol class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6" aria-label="{{ __('Pipeline') }}">
     @foreach($statuses as $key => $label)
         <li>
-            <a href="{{ route('admin.leads', ['status' => $key]) }}" class="block rounded-2xl border px-4 py-3 transition {{ ($filters['status'] ?? null) === $key ? 'border-navy bg-navy text-paper' : 'border-navy/10 bg-paper-50 hover:border-brass' }}">
+            <a href="{{ route('admin.leads', ['status' => $key]) }}" class="block rounded-xl border px-4 py-3 shadow-sm transition {{ ($filters['status'] ?? null) === $key ? 'border-navy bg-navy text-paper' : 'border-paper-300 bg-white hover:border-brass' }}">
                 <div class="label opacity-70">{{ __($label) }}</div>
                 <div class="font-serif text-3xl">{{ $pipeline[$key] ?? 0 }}</div>
             </a>
@@ -31,7 +31,7 @@
 
 <div class="mt-6 space-y-3">
     @forelse($leads as $lead)
-        <details class="group rounded-2xl border {{ $lead->is_overdue ? 'border-terracotta/50' : 'border-navy/10' }} bg-paper-50">
+        <details class="group rounded-xl border {{ $lead->is_overdue ? 'border-terracotta/50' : 'border-paper-300' }} bg-white shadow-sm">
             <summary class="grid cursor-pointer list-none items-center gap-3 p-4 sm:grid-cols-12">
                 <div class="sm:col-span-4">
                     <div class="text-navy">{{ $lead->name }} <span class="font-mono text-xs text-ink/40">{{ $lead->lead_code }}</span></div>

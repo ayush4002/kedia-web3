@@ -30,7 +30,7 @@
     <span class="label ml-auto text-ink/50">{{ $units->total() }} {{ __('units') }}</span>
 </form>
 
-<div class="mt-6 overflow-x-auto rounded-2xl border border-navy/10 bg-paper-50">
+<div class="mt-6 overflow-x-auto rounded-xl border border-paper-300 bg-white shadow-sm">
     <table class="table-clean min-w-[56rem]">
         <thead><tr><th>{{ __('Unit') }}</th><th>{{ __('Project') }}</th><th>{{ __('Type') }}</th><th>{{ __('Area') }}</th><th>{{ __('Price') }}</th><th>{{ __('Status') }}</th><th></th></tr></thead>
         <tbody>
@@ -52,7 +52,7 @@
                         <form action="{{ route('admin.units.status', $u->id) }}" method="POST">
                             @csrf
                             <label for="status-{{ $u->id }}" class="sr-only">{{ __('Status of') }} {{ $u->unit_code }}</label>
-                            <select id="status-{{ $u->id }}" name="status" onchange="this.form.submit()" class="rounded-full border border-navy/15 bg-white px-2.5 py-1 text-xs">
+                            <select id="status-{{ $u->id }}" name="status" onchange="this.form.submit()" class="rounded-lg border border-paper-300 bg-white px-2.5 py-1 text-xs font-medium">
                                 @foreach(['available' => __('Available'), 'on_hold' => __('On Hold'), 'sold' => __('Sold')] as $v => $l)<option value="{{ $v }}" @selected($u->status === $v)>{{ $l }}</option>@endforeach
                             </select>
                         </form>

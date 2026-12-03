@@ -7,7 +7,7 @@
 @endsection
 
 @section('admin')
-<div class="overflow-x-auto rounded-2xl border border-navy/10 bg-paper-50">
+<div class="overflow-x-auto rounded-xl border border-paper-300 bg-white shadow-sm">
     <table class="table-clean min-w-[52rem]">
         <thead><tr><th>{{ __('Project') }}</th><th>{{ __('Location') }}</th><th>{{ __('Status') }}</th><th>RERA</th><th class="text-right">{{ __('Units') }}</th><th class="text-right">{{ __('Available') }}</th><th></th></tr></thead>
         <tbody>
