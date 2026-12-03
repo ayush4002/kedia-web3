@@ -352,7 +352,7 @@
     </div>
 </section>
 
-{{-- 5. LEADERSHIP (Compact Single-Screen Bento Studio Row) --}}
+{{-- 5. LEADERSHIP (Compact Edge-to-Edge Horizontal Portrait Cards) --}}
 <section class="bg-white py-14">
     <div class="container-site">
         <div class="flex flex-wrap items-end justify-between gap-4">
@@ -362,19 +362,17 @@
             <a href="{{ route('about.chairman') }}" class="btn-ghost btn-sm">{{ __('Meet the leadership') }} →</a>
         </div>
 
-        <div class="mt-8 grid gap-6 md:grid-cols-3">
+        <div class="mt-8 grid gap-5 lg:grid-cols-3">
             @foreach($leaders as $leader)
-                <article class="flex flex-col overflow-hidden rounded-3xl border border-paper-300 bg-paper-100/45 transition hover:border-navy/35 hover:bg-white hover:shadow-md">
-                    <div class="flex justify-center bg-paper-100 px-6 pt-6">
-                        <div class="aspect-[5/7] w-44 overflow-hidden rounded-2xl border border-paper-300 bg-stone-200 shadow-sm">
-                            <img src="{{ str_starts_with($leader['photo'], 'http') ? $leader['photo'] : asset(ltrim($leader['photo'], '/')) }}" alt="{{ $leader['name'] }}" decoding="async" class="h-full w-full object-cover object-top">
-                        </div>
+                <article class="flex overflow-hidden rounded-2xl border border-paper-300 bg-paper-100/50 transition hover:border-navy/35 hover:bg-white hover:shadow-md">
+                    <div class="aspect-[5/7] w-32 flex-none overflow-hidden bg-stone-200 sm:w-40 lg:w-36 xl:w-44">
+                        <img src="{{ str_starts_with($leader['photo'], 'http') ? $leader['photo'] : asset(ltrim($leader['photo'], '/')) }}" alt="{{ $leader['name'] }}" decoding="async" class="h-full w-full object-cover object-top">
                     </div>
-                    <div class="flex flex-1 flex-col p-6">
+                    <div class="flex flex-1 flex-col justify-center p-4 sm:p-5">
                         <div class="text-[11px] font-semibold uppercase tracking-wider text-brass-700">{{ __($leader['role']) }}</div>
-                        <h3 class="mt-1 font-serif text-xl font-bold text-ink">{{ __($leader['name']) }}</h3>
-                        <p class="mt-0.5 text-xs font-medium text-stone-500">{{ __($leader['meta']) }}</p>
-                        <p class="mt-3 text-sm leading-relaxed text-stone-600">{{ __($leader['bio']) }}</p>
+                        <h3 class="mt-1 font-serif text-lg font-bold leading-snug text-ink xl:text-xl">{{ __($leader['name']) }}</h3>
+                        <p class="mt-0.5 text-[11px] font-medium text-stone-500">{{ __($leader['meta']) }}</p>
+                        <p class="mt-2.5 text-xs leading-relaxed text-stone-600 sm:text-[13px]">{{ __($leader['bio']) }}</p>
                     </div>
                 </article>
             @endforeach
