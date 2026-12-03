@@ -1,16 +1,15 @@
 @extends('pages.admin.shell')
 
-@section('title', 'Admin · CMS Leadership & Milestones | Kedia Builders')
+@section('title', 'Admin · CMS Leadership & Pages | Kedia Builders')
 @section('admin_title', __('Website CMS · Leadership & Milestones'))
-@section('admin_actions')
-    <a href="{{ route('admin.cms.index') }}" class="btn-ghost btn-sm">{{ __('Brand & Hero') }}</a>
-    <a href="{{ route('admin.cms.media') }}" class="btn-ghost btn-sm">{{ __('Media Library') }}</a>
+
+@section('admin_subnav')
+    @include('pages.admin.cms._tabs', ['currentTabKey' => $activeTab])
 @endsection
 
 @section('admin')
-<div class="space-y-8">
 
-    {{-- 1. LEADERSHIP PROFILES --}}
+@if($activeTab === 'leaders')
     <section class="rounded-xl border border-paper-300 bg-white p-6 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-paper-200 pb-4">
             <div>
@@ -69,7 +68,7 @@
         </form>
     </section>
 
-    {{-- 2. WHY INVEST PILLARS --}}
+@elseif($activeTab === 'why')
     <section class="rounded-xl border border-paper-300 bg-white p-6 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-paper-200 pb-4">
             <div>
@@ -108,7 +107,7 @@
         </form>
     </section>
 
-    {{-- 3. TIMELINE, CONSTRUCTION PROGRESS & NEARBY LANDMARKS --}}
+@else
     <section class="rounded-xl border border-paper-300 bg-white p-6 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-paper-200 pb-4">
             <div>
@@ -175,6 +174,6 @@
             </div>
         </form>
     </section>
+@endif
 
-</div>
 @endsection

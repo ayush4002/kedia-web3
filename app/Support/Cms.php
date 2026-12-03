@@ -32,12 +32,49 @@ class Cms
         ];
     }
 
+    /** Default global & per-page SEO configuration. */
+    public static function defaultSeo(): array
+    {
+        return [
+            'default_title' => 'Kedia Builders & Colonizers | Jaipur Real Estate since 1980',
+            'default_description' => 'Browse, compare and book JDA-approved plots, villas and apartments by Kedia Builders & Colonizers, Jaipur — building since 1980.',
+            'default_keywords' => 'Kedia Builders, Jaipur real estate, JDA approved plots Jaipur, luxury villas Jaipur, Ajmer Road plots, Sikar Road townships, RAJ-RERA projects',
+            'og_image' => '/assets/og-default.jpg',
+            'robots' => 'index, follow',
+            'google_verification' => '',
+            'bing_verification' => '',
+            'ga4_id' => '',
+            'gtm_id' => '',
+            'schema_street' => 'Sikar Road & Bani Park',
+            'schema_city' => 'Jaipur',
+            'schema_region' => 'Rajasthan',
+            'schema_postal' => '302016',
+            'robots_extra' => '',
+            'pages' => [
+                'home' => ['label' => 'Homepage', 'path' => '/', 'title' => '', 'description' => '', 'keywords' => '', 'og_image' => '', 'robots' => ''],
+                'projects.index' => ['label' => 'All Projects & Units', 'path' => '/projects', 'title' => '', 'description' => '', 'keywords' => '', 'og_image' => '', 'robots' => ''],
+                'about' => ['label' => 'Our Story', 'path' => '/about', 'title' => '', 'description' => '', 'keywords' => '', 'og_image' => '', 'robots' => ''],
+                'about.chairman' => ['label' => 'Chairman & Leadership', 'path' => '/about/chairman', 'title' => '', 'description' => '', 'keywords' => '', 'og_image' => '', 'robots' => ''],
+                'about.vision' => ['label' => 'Vision & Mission', 'path' => '/about/vision-mission', 'title' => '', 'description' => '', 'keywords' => '', 'og_image' => '', 'robots' => ''],
+                'about.why' => ['label' => 'Why Invest in Jaipur', 'path' => '/why-invest', 'title' => '', 'description' => '', 'keywords' => '', 'og_image' => '', 'robots' => ''],
+                'gallery' => ['label' => 'Gallery & Events', 'path' => '/gallery', 'title' => '', 'description' => '', 'keywords' => '', 'og_image' => '', 'robots' => ''],
+                'tools' => ['label' => 'EMI & Plot Calculators', 'path' => '/tools', 'title' => '', 'description' => '', 'keywords' => '', 'og_image' => '', 'robots' => ''],
+                'nri' => ['label' => 'NRI Corner', 'path' => '/nri', 'title' => '', 'description' => '', 'keywords' => '', 'og_image' => '', 'robots' => ''],
+                'careers' => ['label' => 'Careers', 'path' => '/careers', 'title' => '', 'description' => '', 'keywords' => '', 'og_image' => '', 'robots' => ''],
+                'contact' => ['label' => 'Contact Us', 'path' => '/contact', 'title' => '', 'description' => '', 'keywords' => '', 'og_image' => '', 'robots' => ''],
+                'legal' => ['label' => 'RERA Disclosures', 'path' => '/legal', 'title' => '', 'description' => '', 'keywords' => '', 'og_image' => '', 'robots' => ''],
+            ],
+            'projects' => [],
+        ];
+    }
+
     /** Capture baseline config defaults before any runtime hydration overwrites them. */
     public static function defaults(): array
     {
         if (self::$defaults === null) {
             self::$defaults = config('kedia', []);
             self::$defaults['hero'] = self::defaultHero();
+            self::$defaults['seo'] = self::defaultSeo();
         }
 
         return self::$defaults;

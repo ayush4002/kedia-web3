@@ -19,32 +19,39 @@
 
 @section('admin')
 {{-- Website CMS Quick Strip --}}
-<div class="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+<div class="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
     <a href="{{ route('admin.cms.index') }}" class="flex items-center justify-between rounded-xl border border-paper-300 bg-white px-4 py-3.5 shadow-sm transition hover:border-brass">
         <div>
             <div class="text-[10px] font-semibold uppercase tracking-wider text-brass-700">{{ __('CMS') }}</div>
-            <div class="text-sm font-semibold text-ink">{{ __('Brand, Hero & About') }}</div>
+            <div class="text-sm font-semibold text-ink">{{ __('Site & Brand') }}</div>
         </div>
         <span class="rounded-md bg-paper-100 px-2 py-1 text-xs font-semibold text-navy">{{ __('Edit') }}</span>
+    </a>
+    <a href="{{ route('admin.cms.seo') }}" class="flex items-center justify-between rounded-xl border border-paper-300 bg-white px-4 py-3.5 shadow-sm transition hover:border-brass">
+        <div>
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-brass-700">{{ __('SEO') }}</div>
+            <div class="text-sm font-semibold text-ink">{{ __('Meta & Analytics') }}</div>
+        </div>
+        <span class="rounded-md bg-paper-100 px-2 py-1 text-xs font-semibold text-navy">{{ __('Configure') }}</span>
     </a>
     <a href="{{ route('admin.cms.marketing') }}" class="flex items-center justify-between rounded-xl border border-paper-300 bg-white px-4 py-3.5 shadow-sm transition hover:border-brass">
         <div>
             <div class="text-[10px] font-semibold uppercase tracking-wider text-brass-700">{{ __('CMS') }}</div>
-            <div class="text-sm font-semibold text-ink">{{ __('Offers, Reviews & Jobs') }}</div>
+            <div class="text-sm font-semibold text-ink">{{ __('Offers & Reviews') }}</div>
         </div>
         <span class="rounded-md bg-paper-100 px-2 py-1 text-xs font-semibold text-navy">{{ __('Edit') }}</span>
     </a>
     <a href="{{ route('admin.cms.pages') }}" class="flex items-center justify-between rounded-xl border border-paper-300 bg-white px-4 py-3.5 shadow-sm transition hover:border-brass">
         <div>
             <div class="text-[10px] font-semibold uppercase tracking-wider text-brass-700">{{ __('CMS') }}</div>
-            <div class="text-sm font-semibold text-ink">{{ __('Leadership & Milestones') }}</div>
+            <div class="text-sm font-semibold text-ink">{{ __('Leadership & Pages') }}</div>
         </div>
         <span class="rounded-md bg-paper-100 px-2 py-1 text-xs font-semibold text-navy">{{ __('Edit') }}</span>
     </a>
     <a href="{{ route('admin.cms.media') }}" class="flex items-center justify-between rounded-xl border border-paper-300 bg-white px-4 py-3.5 shadow-sm transition hover:border-brass">
         <div>
             <div class="text-[10px] font-semibold uppercase tracking-wider text-brass-700">{{ __('CMS') }}</div>
-            <div class="text-sm font-semibold text-ink">{{ __('Media Library & Gallery') }}</div>
+            <div class="text-sm font-semibold text-ink">{{ __('Media & Gallery') }}</div>
         </div>
         <span class="rounded-md bg-paper-100 px-2 py-1 text-xs font-semibold text-navy">{{ __('Manage') }}</span>
     </a>

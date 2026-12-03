@@ -19,9 +19,20 @@ class SeoController extends Controller
             'Disallow: /language',
             'Disallow: /cpanel-setup',
             'Disallow: /account',
-            '',
-            'Sitemap: ' . route('sitemap'),
         ];
+
+        $extra = trim((string) config('kedia.seo.robots_extra', ''));
+        if ($extra !== '') {
+            foreach (preg_split('/\r?\n/', $extra) as $line) {
+                $clean = trim($line);
+                if ($clean !== '' && !str_starts_with(strtolower($clean), 'sitemap:')) {
+                    $lines[] = $clean;
+                }
+            }
+        }
+
+        $lines[] = '';
+        $lines[] = 'Sitemap: ' . route('sitemap');
 
         return response(implode("\n", $lines) . "\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
     }

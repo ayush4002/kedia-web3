@@ -1,8 +1,40 @@
 @php
     $company = config('kedia.company');
-    $pageTitle = html_entity_decode(trim($__env->yieldContent('title', 'Kedia Builders & Colonizers | Jaipur Real Estate since 1980')), ENT_QUOTES);
-    $pageDescription = html_entity_decode(trim($__env->yieldContent('meta_description', 'Browse, compare and book JDA-approved plots, villas and apartments by Kedia Builders & Colonizers, Jaipur — building since 1980.')), ENT_QUOTES);
-    $pageImage = asset(ltrim(trim($__env->yieldContent('og_image', 'assets/og-default.jpg')), '/'));
+    $seo = array_replace_recursive(\App\Support\Cms::defaultSeo(), (array) config('kedia.seo', []));
+    $routeName = request()->route()?->getName();
+    $pageSeo = [];
+    if ($routeName && isset($seo['pages'][$routeName]) && is_array($seo['pages'][$routeName])) {
+        $pageSeo = $seo['pages'][$routeName];
+    } elseif ($routeName === 'projects.show' && ($projectSlug = request()->route('slug')) && isset($seo['projects'][$projectSlug])) {
+        $pageSeo = $seo['projects'][$projectSlug];
+    }
+
+    $rawTitle = !empty($pageSeo['title'])
+        ? $pageSeo['title']
+        : trim($__env->yieldContent('title', $seo['default_title']));
+    $pageTitle = html_entity_decode($rawTitle, ENT_QUOTES);
+
+    $rawDesc = !empty($pageSeo['description'])
+        ? $pageSeo['description']
+        : trim($__env->yieldContent('meta_description', $seo['default_description']));
+    $pageDescription = html_entity_decode($rawDesc, ENT_QUOTES);
+
+    $pageKeywords = !empty($pageSeo['keywords'])
+        ? $pageSeo['keywords']
+        : (string) ($seo['default_keywords'] ?? '');
+
+    $rawOg = !empty($pageSeo['og_image'])
+        ? $pageSeo['og_image']
+        : trim($__env->yieldContent('og_image', $seo['og_image'] ?: 'assets/og-default.jpg'));
+    $pageImage = (str_starts_with($rawOg, 'http://') || str_starts_with($rawOg, 'https://'))
+        ? $rawOg
+        : asset(ltrim($rawOg, '/'));
+
+    $yieldedRobots = trim($__env->yieldContent('robots', ''));
+    $pageRobots = $yieldedRobots !== ''
+        ? $yieldedRobots
+        : (!empty($pageSeo['robots']) ? $pageSeo['robots'] : ($seo['robots'] ?: 'index, follow'));
+
     $navProjects = \App\Models\Project::whereIn('slug', config('kedia.nav_projects'))->get(['slug', 'name', 'location', 'status', 'rera_number'])->sortBy(fn ($p) => array_search($p->slug, config('kedia.nav_projects')));
     $locale = app()->getLocale();
 
@@ -18,13 +50,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="theme-color" content="#1A2E25">
+    <meta name="theme-color" content="#143326">
     <script>document.documentElement.classList.add('js');</script>
 
     <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $pageDescription }}">
+    @if($pageKeywords !== '')<meta name="keywords" content="{{ $pageKeywords }}">@endif
     <link rel="canonical" href="{{ url()->current() }}">
-    <meta name="robots" content="@yield('robots', 'index, follow')">
+    <meta name="robots" content="{{ $pageRobots }}">
+    @if(!empty($seo['google_verification']))<meta name="google-site-verification" content="{{ $seo['google_verification'] }}">@endif
+    @if(!empty($seo['bing_verification']))<meta name="msvalidate.01" content="{{ $seo['bing_verification'] }}">@endif
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="{{ $company['name'] }}">
@@ -46,15 +81,30 @@
         'slogan' => $company['tagline'],
         'url' => url('/'),
         'logo' => asset('assets/logo-navy.png'),
-        'image' => asset('assets/og-default.jpg'),
+        'image' => $pageImage,
         'telephone' => $company['phone_href'],
         'email' => $company['email'],
         'foundingDate' => (string) $company['founded'],
         'sameAs' => array_column(config('kedia.socials'), 'url'),
-        'address' => ['@type' => 'PostalAddress', 'streetAddress' => 'Sikar Road & Bani Park', 'addressLocality' => 'Jaipur', 'addressRegion' => 'Rajasthan', 'postalCode' => '302016', 'addressCountry' => 'IN'],
+        'address' => [
+            '@type' => 'PostalAddress',
+            'streetAddress' => $seo['schema_street'] ?: 'Sikar Road & Bani Park',
+            'addressLocality' => $seo['schema_city'] ?: 'Jaipur',
+            'addressRegion' => $seo['schema_region'] ?: 'Rajasthan',
+            'postalCode' => $seo['schema_postal'] ?: '302016',
+            'addressCountry' => 'IN',
+        ],
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}
     </script>
     @stack('structured_data')
+
+    @if(!empty($seo['ga4_id']) && preg_match('/^G-[A-Z0-9]+$/i', $seo['ga4_id']))
+        <script async src="https://www.googletagmanager.com/gtag/js?id={{ $seo['ga4_id'] }}"></script>
+        <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',@json($seo['ga4_id']));</script>
+    @endif
+    @if(!empty($seo['gtm_id']) && preg_match('/^GTM-[A-Z0-9]+$/i', $seo['gtm_id']))
+        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',@json($seo['gtm_id']));</script>
+    @endif
 
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('assets/favicon-32.png') }}">
     <link rel="icon" type="image/png" href="{{ asset('assets/favicon.png') }}">

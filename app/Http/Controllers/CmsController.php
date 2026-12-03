@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
+use App\Models\Unit;
 use App\Support\Cms;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 /**
  * Full database-backed CMS console for Kedia Builders:
@@ -32,11 +34,13 @@ class CmsController extends Controller
         'construction',
         'landmarks',
         'gallery',
+        'seo',
     ];
 
-    public function index()
+    public function index(Request $request)
     {
         return view('pages.admin.cms.index', [
+            'activeTab' => in_array($request->query('tab'), ['hero', 'company', 'about'], true) ? $request->query('tab') : 'hero',
             'hero' => array_merge(Cms::defaultHero(), (array) Cms::get('hero', [])),
             'company' => Cms::get('company'),
             'socials' => Cms::get('socials'),
@@ -62,7 +66,7 @@ class CmsController extends Controller
 
         Cms::set('hero', $data, 'general');
 
-        return back()->with('success', __('Hero section updated cleanly.'));
+        return redirect()->route('admin.cms.index', ['tab' => 'hero'])->with('success', __('Hero section updated cleanly.'));
     }
 
     public function updateCompany(Request $request)
@@ -120,7 +124,7 @@ class CmsController extends Controller
             Cms::set('advisors', $advisors, 'general');
         }
 
-        return back()->with('success', __('Company details, contacts, socials, and advisors saved.'));
+        return redirect()->route('admin.cms.index', ['tab' => 'company'])->with('success', __('Company details, contacts, socials, and advisors saved.'));
     }
 
     public function updateAbout(Request $request)
@@ -153,14 +157,15 @@ class CmsController extends Controller
 
         Cms::set('stats', $stats, 'general');
 
-        return back()->with('success', __('About story and key statistics saved.'));
+        return redirect()->route('admin.cms.index', ['tab' => 'about'])->with('success', __('About story and key statistics saved.'));
     }
 
     /* ------------------------------------------------------------------ Marketing: Testimonials, Offers, Careers */
 
-    public function marketing()
+    public function marketing(Request $request)
     {
         return view('pages.admin.cms.marketing', [
+            'activeTab' => in_array($request->query('tab'), ['offers', 'testimonials', 'careers'], true) ? $request->query('tab') : 'offers',
             'testimonials' => Cms::get('testimonials', []),
             'offers' => Cms::get('offers', []),
             'careers' => Cms::get('careers', []),
@@ -190,7 +195,7 @@ class CmsController extends Controller
 
         Cms::set('testimonials', $items, 'marketing');
 
-        return back()->with('success', __('Homeowner testimonials updated.'));
+        return redirect()->route('admin.cms.marketing', ['tab' => 'testimonials'])->with('success', __('Homeowner testimonials updated.'));
     }
 
     public function updateOffers(Request $request)
@@ -216,7 +221,7 @@ class CmsController extends Controller
 
         Cms::set('offers', $items, 'marketing');
 
-        return back()->with('success', __('Township offers updated.'));
+        return redirect()->route('admin.cms.marketing', ['tab' => 'offers'])->with('success', __('Township offers updated.'));
     }
 
     public function updateCareers(Request $request)
@@ -243,14 +248,15 @@ class CmsController extends Controller
 
         Cms::set('careers', $items, 'marketing');
 
-        return back()->with('success', __('Career openings updated.'));
+        return redirect()->route('admin.cms.marketing', ['tab' => 'careers'])->with('success', __('Career openings updated.'));
     }
 
     /* ------------------------------------------------------------------ Pages: Leadership, Why Invest, Timeline, Construction */
 
-    public function pages()
+    public function pages(Request $request)
     {
         return view('pages.admin.cms.pages', [
+            'activeTab' => in_array($request->query('tab'), ['leaders', 'why', 'timeline'], true) ? $request->query('tab') : 'leaders',
             'leaders' => Cms::get('leaders', []),
             'whyInvest' => Cms::get('why_invest', []),
             'timeline' => Cms::get('timeline', []),
@@ -299,7 +305,7 @@ class CmsController extends Controller
 
         Cms::set('leaders', $items, 'pages');
 
-        return back()->with('success', __('Leadership profiles saved.'));
+        return redirect()->route('admin.cms.pages', ['tab' => 'leaders'])->with('success', __('Leadership profiles saved.'));
     }
 
     public function updateWhyInvest(Request $request)
@@ -331,7 +337,7 @@ class CmsController extends Controller
 
         Cms::set('why_invest', $items, 'pages');
 
-        return back()->with('success', __('Why Invest reasons updated.'));
+        return redirect()->route('admin.cms.pages', ['tab' => 'why'])->with('success', __('Why Invest reasons updated.'));
     }
 
     public function updateTimeline(Request $request)
@@ -358,14 +364,154 @@ class CmsController extends Controller
         ])->values()->all(), 'pages');
         Cms::set('landmarks', array_values($data['landmarks']), 'pages');
 
-        return back()->with('success', __('Timeline milestones, construction phases, and landmarks updated.'));
+        return redirect()->route('admin.cms.pages', ['tab' => 'timeline'])->with('success', __('Timeline milestones, construction phases, and landmarks updated.'));
+    }
+
+    /* ------------------------------------------------------------------ SEO & Meta */
+
+    public function seo(Request $request)
+    {
+        $seo = array_replace_recursive(Cms::defaultSeo(), (array) Cms::get('seo', []));
+        $projects = Project::orderBy('sort_order')->get(['slug', 'name', 'location', 'status']);
+        $staticCount = 9;
+        $projectsCount = $projects->count();
+        $unitsCount = Unit::count();
+
+        return view('pages.admin.cms.seo', [
+            'activeTab' => in_array($request->query('tab'), ['global', 'pages', 'technical'], true) ? $request->query('tab') : 'global',
+            'seo' => $seo,
+            'projects' => $projects,
+            'sitemapStats' => [
+                'static' => $staticCount,
+                'projects' => $projectsCount,
+                'units' => $unitsCount,
+                'total' => $staticCount + $projectsCount + $unitsCount,
+            ],
+            'overridden' => Cms::overriddenKeys(),
+        ]);
+    }
+
+    public function updateSeoGlobal(Request $request)
+    {
+        $data = $request->validate([
+            'default_title' => 'required|string|max:160',
+            'default_description' => 'required|string|max:320',
+            'default_keywords' => 'nullable|string|max:500',
+            'og_image' => 'nullable|string|max:255',
+            'og_upload' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
+            'robots' => ['required', Rule::in(['index, follow', 'noindex, nofollow', 'index, nofollow', 'noindex, follow'])],
+            'google_verification' => 'nullable|string|max:120',
+            'bing_verification' => 'nullable|string|max:120',
+            'ga4_id' => ['nullable', 'string', 'max:40', 'regex:/^(G-[A-Z0-9]+)?$/i'],
+            'gtm_id' => ['nullable', 'string', 'max:40', 'regex:/^(GTM-[A-Z0-9]+)?$/i'],
+            'schema_street' => 'required|string|max:160',
+            'schema_city' => 'required|string|max:80',
+            'schema_region' => 'required|string|max:80',
+            'schema_postal' => 'required|string|max:20',
+            'robots_extra' => 'nullable|string|max:2000',
+        ], [
+            'ga4_id.regex' => 'GA4 Measurement ID must follow G-XXXXXXXX format.',
+            'gtm_id.regex' => 'GTM Container ID must follow GTM-XXXXXXX format.',
+        ]);
+
+        $existing = array_replace_recursive(Cms::defaultSeo(), (array) Cms::get('seo', []));
+
+        if ($request->hasFile('og_upload')) {
+            $dir = public_path('uploads/cms');
+            File::ensureDirectoryExists($dir);
+            $file = $request->file('og_upload');
+            $filename = 'og-share-' . time() . '.' . $file->getClientOriginalExtension();
+            $file->move($dir, $filename);
+            $data['og_image'] = '/uploads/cms/' . $filename;
+        }
+        unset($data['og_upload']);
+
+        if (empty($data['og_image'])) {
+            $data['og_image'] = $existing['og_image'] ?? '/assets/og-default.jpg';
+        }
+
+        $merged = array_merge($existing, [
+            'default_title' => trim($data['default_title']),
+            'default_description' => trim($data['default_description']),
+            'default_keywords' => trim((string) ($data['default_keywords'] ?? '')),
+            'og_image' => trim($data['og_image']),
+            'robots' => $data['robots'],
+            'google_verification' => trim((string) ($data['google_verification'] ?? '')),
+            'bing_verification' => trim((string) ($data['bing_verification'] ?? '')),
+            'ga4_id' => strtoupper(trim((string) ($data['ga4_id'] ?? ''))),
+            'gtm_id' => strtoupper(trim((string) ($data['gtm_id'] ?? ''))),
+            'schema_street' => trim($data['schema_street']),
+            'schema_city' => trim($data['schema_city']),
+            'schema_region' => trim($data['schema_region']),
+            'schema_postal' => trim($data['schema_postal']),
+            'robots_extra' => trim((string) ($data['robots_extra'] ?? '')),
+        ]);
+
+        Cms::set('seo', $merged, 'seo');
+
+        return redirect()->route('admin.cms.seo', ['tab' => $request->input('tab', 'global')])
+            ->with('success', __('Global SEO settings, analytics tags, and robots configuration saved.'));
+    }
+
+    public function updateSeoPages(Request $request)
+    {
+        $data = $request->validate([
+            'pages' => 'nullable|array',
+            'pages.*.title' => 'nullable|string|max:160',
+            'pages.*.description' => 'nullable|string|max:320',
+            'pages.*.keywords' => 'nullable|string|max:400',
+            'pages.*.og_image' => 'nullable|string|max:255',
+            'pages.*.robots' => ['nullable', Rule::in(['', 'index, follow', 'noindex, nofollow', 'index, nofollow', 'noindex, follow'])],
+            'projects' => 'nullable|array',
+            'projects.*.title' => 'nullable|string|max:160',
+            'projects.*.description' => 'nullable|string|max:320',
+            'projects.*.keywords' => 'nullable|string|max:400',
+            'projects.*.robots' => ['nullable', Rule::in(['', 'index, follow', 'noindex, nofollow', 'index, nofollow', 'noindex, follow'])],
+        ]);
+
+        $existing = array_replace_recursive(Cms::defaultSeo(), (array) Cms::get('seo', []));
+        $defaultPages = Cms::defaultSeo()['pages'];
+
+        foreach ($defaultPages as $routeKey => $meta) {
+            $input = $data['pages'][$routeKey] ?? [];
+            $existing['pages'][$routeKey] = array_merge($meta, [
+                'title' => trim((string) ($input['title'] ?? '')),
+                'description' => trim((string) ($input['description'] ?? '')),
+                'keywords' => trim((string) ($input['keywords'] ?? '')),
+                'og_image' => trim((string) ($input['og_image'] ?? '')),
+                'robots' => trim((string) ($input['robots'] ?? '')),
+            ]);
+        }
+
+        $projectSeo = [];
+        foreach ((array) ($data['projects'] ?? []) as $slug => $input) {
+            $title = trim((string) ($input['title'] ?? ''));
+            $desc = trim((string) ($input['description'] ?? ''));
+            $kw = trim((string) ($input['keywords'] ?? ''));
+            $rob = trim((string) ($input['robots'] ?? ''));
+            if ($title !== '' || $desc !== '' || $kw !== '' || $rob !== '') {
+                $projectSeo[$slug] = [
+                    'title' => $title,
+                    'description' => $desc,
+                    'keywords' => $kw,
+                    'robots' => $rob,
+                ];
+            }
+        }
+        $existing['projects'] = $projectSeo;
+
+        Cms::set('seo', $existing, 'seo');
+
+        return redirect()->route('admin.cms.seo', ['tab' => 'pages'])
+            ->with('success', __('Page and project SEO meta overrides saved.'));
     }
 
     /* ------------------------------------------------------------------ Media & Gallery */
 
-    public function media()
+    public function media(Request $request)
     {
         return view('pages.admin.cms.media', [
+            'activeTab' => in_array($request->query('tab'), ['library', 'gallery'], true) ? $request->query('tab') : 'library',
             'gallery' => Cms::get('gallery', []),
             'uploads' => Cms::listMedia(),
             'overridden' => Cms::overriddenKeys(),

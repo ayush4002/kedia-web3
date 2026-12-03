@@ -95,6 +95,10 @@ Route::prefix('admin')->middleware([AdminBasicAuth::class, 'throttle:120,1'])->g
         Route::put('/why-invest', [CmsController::class, 'updateWhyInvest'])->name('why.update');
         Route::put('/timeline', [CmsController::class, 'updateTimeline'])->name('timeline.update');
 
+        Route::get('/seo', [CmsController::class, 'seo'])->name('seo');
+        Route::put('/seo/global', [CmsController::class, 'updateSeoGlobal'])->name('seo.global');
+        Route::put('/seo/pages', [CmsController::class, 'updateSeoPages'])->name('seo.pages');
+
         Route::get('/media', [CmsController::class, 'media'])->name('media');
         Route::post('/media/upload', [CmsController::class, 'uploadMedia'])->name('media.upload');
         Route::delete('/media/file', [CmsController::class, 'deleteMediaFile'])->name('media.delete');

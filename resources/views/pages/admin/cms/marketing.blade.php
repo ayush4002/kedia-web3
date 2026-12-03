@@ -2,15 +2,14 @@
 
 @section('title', 'Admin · CMS Offers, Reviews & Jobs | Kedia Builders')
 @section('admin_title', __('Website CMS · Offers, Reviews & Careers'))
-@section('admin_actions')
-    <a href="{{ route('admin.cms.index') }}" class="btn-ghost btn-sm">{{ __('Brand & Hero') }}</a>
-    <a href="{{ route('admin.cms.pages') }}" class="btn-ghost btn-sm">{{ __('Leadership & Milestones') }}</a>
+
+@section('admin_subnav')
+    @include('pages.admin.cms._tabs', ['currentTabKey' => $activeTab])
 @endsection
 
 @section('admin')
-<div class="space-y-8">
 
-    {{-- 1. TOWNSHIP OFFERS --}}
+@if($activeTab === 'offers')
     <section class="rounded-xl border border-paper-300 bg-white p-6 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-paper-200 pb-4">
             <div>
@@ -65,7 +64,7 @@
         </form>
     </section>
 
-    {{-- 2. HOMEOWNER TESTIMONIALS --}}
+@elseif($activeTab === 'testimonials')
     <section class="rounded-xl border border-paper-300 bg-white p-6 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-paper-200 pb-4">
             <div>
@@ -112,7 +111,7 @@
         </form>
     </section>
 
-    {{-- 3. CAREER OPENINGS --}}
+@else
     <section class="rounded-xl border border-paper-300 bg-white p-6 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-paper-200 pb-4">
             <div>
@@ -152,7 +151,7 @@
                             <input name="items[{{ $i }}][location]" value="{{ $job['location'] }}" required class="field !py-2">
                         </div>
                         <div class="sm:col-span-1">
-                            <label class="field-label">{{ __('Experience') }}</label>
+                            <label class="field-label">{{ __('Exp.') }}</label>
                             <input name="items[{{ $i }}][experience]" value="{{ $job['experience'] }}" required class="field !py-2">
                         </div>
                         <div class="sm:col-span-1 flex items-end justify-end">
@@ -166,8 +165,7 @@
             </div>
         </form>
     </section>
-
-</div>
+@endif
 
 <template id="offerTpl">
     <div class="cms-row grid gap-3 rounded-lg border border-paper-200 bg-paper-100/50 p-4 sm:grid-cols-12">
@@ -194,7 +192,7 @@
         <div class="sm:col-span-2"><label class="field-label">{{ __('Department') }}</label><input name="items[__IDX__][team]" value="Sales" required class="field !py-2"></div>
         <div class="sm:col-span-2"><label class="field-label">{{ __('Type') }}</label><input name="items[__IDX__][type]" value="Full time" required class="field !py-2"></div>
         <div class="sm:col-span-2"><label class="field-label">{{ __('Location') }}</label><input name="items[__IDX__][location]" value="Jaipur" required class="field !py-2"></div>
-        <div class="sm:col-span-1"><label class="field-label">{{ __('Experience') }}</label><input name="items[__IDX__][experience]" value="2-4 yrs" required class="field !py-2"></div>
+        <div class="sm:col-span-1"><label class="field-label">{{ __('Exp.') }}</label><input name="items[__IDX__][experience]" value="2-4 yrs" required class="field !py-2"></div>
         <div class="sm:col-span-1 flex items-end justify-end"><button type="button" onclick="this.closest('.cms-row').remove()" class="rounded-lg border border-red-200 bg-white px-2.5 py-2 text-xs font-semibold text-red-700 hover:bg-red-50">{{ __('Remove') }}</button></div>
     </div>
 </template>

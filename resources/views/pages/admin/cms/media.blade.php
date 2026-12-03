@@ -6,15 +6,18 @@
     <a href="{{ route('gallery') }}" target="_blank" class="btn-ghost btn-sm">{{ __('View Public Gallery') }}</a>
 @endsection
 
-@section('admin')
-<div class="space-y-8">
+@section('admin_subnav')
+    @include('pages.admin.cms._tabs', ['currentTabKey' => $activeTab])
+@endsection
 
-    {{-- 1. UPLOAD MEDIA --}}
+@section('admin')
+
+@if($activeTab === 'library')
     <section class="rounded-xl border border-paper-300 bg-white p-6 shadow-sm">
         <div class="border-b border-paper-200 pb-4">
             <div class="text-[11px] font-semibold uppercase tracking-wider text-brass-700">{{ __('Media Uploader') }}</div>
             <h2 class="font-serif text-xl font-bold text-ink">{{ __('Upload Images to Media Library') }}</h2>
-            <p class="text-xs text-zinc-500 mt-1">{{ __('Supports JPG, PNG, and WEBP up to 5 MB. Uploaded files are stored in /uploads/cms/ with no symlink required.') }}</p>
+            <p class="text-xs text-zinc-500 mt-1">{{ __('Supports JPG, PNG, and WEBP up to 5 MB. Uploaded files are stored directly in /uploads/cms/.') }}</p>
         </div>
 
         <form action="{{ route('admin.cms.media.upload') }}" method="POST" enctype="multipart/form-data" class="mt-5 grid gap-4 sm:grid-cols-12 items-end">
@@ -47,7 +50,7 @@
 
         @if(!empty($uploads))
             <div class="mt-6 border-t border-paper-200 pt-5">
-                <div class="field-label">{{ __('Recently Uploaded Files') }} ({{ count($uploads) }})</div>
+                <div class="field-label">{{ __('Uploaded Assets') }} ({{ count($uploads) }})</div>
                 <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                     @foreach($uploads as $file)
                         <div class="rounded-lg border border-paper-200 bg-paper-100/50 p-2.5 flex flex-col gap-2">
@@ -70,10 +73,12 @@
                     @endforeach
                 </div>
             </div>
+        @else
+            <p class="mt-6 border-t border-paper-200 pt-5 text-xs text-zinc-500">{{ __('No custom CMS uploads yet. Upload an image above to add it to /uploads/cms/.') }}</p>
         @endif
     </section>
 
-    {{-- 2. GALLERY ITEMS --}}
+@else
     <section class="rounded-xl border border-paper-300 bg-white p-6 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-paper-200 pb-4">
             <div>
@@ -131,8 +136,7 @@
             </div>
         </form>
     </section>
-
-</div>
+@endif
 
 <template id="galleryRowTpl">
     <div class="cms-gallery-row grid gap-3 rounded-lg border border-paper-200 bg-paper-100/50 p-3.5 sm:grid-cols-12 items-end">

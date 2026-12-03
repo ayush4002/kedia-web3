@@ -24,21 +24,22 @@
         ['route' => 'admin.leads', 'match' => 'admin.leads*', 'label' => __('Leads CRM'), 'badge' => $dueLeadsCount, 'icon' => 'M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zm13 10v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75'],
     ];
     $cmsNav = [
-        ['route' => 'admin.cms.index', 'match' => 'admin.cms.index', 'label' => __('Brand, Hero & About'), 'icon' => 'M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z'],
-        ['route' => 'admin.cms.marketing', 'match' => 'admin.cms.marketing*', 'label' => __('Offers, Reviews & Jobs'), 'icon' => 'M7 7h10v10H7z M3 11h1M3 15h1M20 11h1M20 15h1'],
-        ['route' => 'admin.cms.pages', 'match' => 'admin.cms.pages*', 'label' => __('Leadership & Milestones'), 'icon' => 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253'],
-        ['route' => 'admin.cms.media', 'match' => 'admin.cms.media*', 'label' => __('Media & Gallery'), 'icon' => 'M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z'],
+        ['route' => 'admin.cms.index', 'match' => 'admin.cms.index|admin.cms.hero.*|admin.cms.company.*|admin.cms.about.*', 'label' => __('Site & Brand'), 'icon' => 'M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z'],
+        ['route' => 'admin.cms.seo', 'match' => 'admin.cms.seo*', 'label' => __('SEO & Meta'), 'icon' => 'M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z'],
+        ['route' => 'admin.cms.marketing', 'match' => 'admin.cms.marketing*|admin.cms.offers.*|admin.cms.testimonials.*|admin.cms.careers.*', 'label' => __('Offers & Reviews'), 'icon' => 'M7 7h10v10H7z M3 11h1M3 15h1M20 11h1M20 15h1'],
+        ['route' => 'admin.cms.pages', 'match' => 'admin.cms.pages*|admin.cms.leaders.*|admin.cms.why.*|admin.cms.timeline.*', 'label' => __('Leadership & Pages'), 'icon' => 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253'],
+        ['route' => 'admin.cms.media', 'match' => 'admin.cms.media*|admin.cms.gallery.*', 'label' => __('Media & Gallery'), 'icon' => 'M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z'],
     ];
     $adminUser = session('admin_user', config('app.admin.user', 'admin'));
 @endphp
-<body class="min-h-screen bg-paper-100 text-ink antialiased">
-<div class="flex min-h-screen">
+<body class="min-h-screen bg-paper-100 text-ink antialiased lg:h-screen lg:overflow-hidden">
+<div class="flex min-h-screen lg:h-screen lg:overflow-hidden">
 
     {{-- Mobile Backdrop --}}
     <div id="adminSidebarBackdrop" class="fixed inset-0 z-40 hidden bg-navy-900/60 backdrop-blur-sm lg:hidden" aria-hidden="true"></div>
 
-    {{-- Sidebar --}}
-    <aside id="adminSidebar" class="no-print fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col justify-between bg-navy-900 text-white transition-transform duration-200 lg:static lg:translate-x-0">
+    {{-- Sidebar (Locked in viewport) --}}
+    <aside id="adminSidebar" class="no-print fixed inset-y-0 left-0 z-50 flex w-64 shrink-0 -translate-x-full flex-col justify-between bg-navy-900 text-white transition-transform duration-200 lg:static lg:h-screen lg:translate-x-0">
         <div class="flex-1 overflow-y-auto px-4 py-6">
             <div class="flex items-center justify-between px-2">
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5">
@@ -90,7 +91,7 @@
             </div>
         </div>
 
-        <div class="border-t border-white/10 p-4 text-xs">
+        <div class="shrink-0 border-t border-white/10 p-4 text-xs">
             <div class="rounded-lg bg-white/5 px-3 py-2.5">
                 <div class="text-[10px] uppercase tracking-wider text-zinc-400">{{ __('Signed in as') }}</div>
                 <div class="mt-0.5 truncate font-semibold text-white">{{ $adminUser }}</div>
@@ -105,17 +106,17 @@
         </div>
     </aside>
 
-    {{-- Main Workspace --}}
-    <div class="flex min-w-0 flex-1 flex-col">
-        <header class="no-print sticky top-0 z-30 border-b border-paper-300 bg-white">
-            <div class="flex flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8">
+    {{-- Main Workspace (Independent scroll container) --}}
+    <div class="flex min-w-0 flex-1 flex-col lg:h-screen lg:overflow-hidden">
+        <header class="no-print shrink-0 border-b border-paper-300 bg-white">
+            <div class="flex flex-wrap items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
                 <div class="flex items-center gap-3">
                     <button type="button" id="adminSidebarOpen" class="rounded-lg border border-paper-300 p-2 text-ink hover:bg-paper-100 lg:hidden" aria-label="{{ __('Open navigation') }}">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
                     </button>
                     <div>
                         <div class="text-[10px] font-semibold uppercase tracking-widest text-brass-700">{{ __('Kedia Builders Console') }}</div>
-                        <h1 class="font-serif text-2xl font-bold text-ink sm:text-3xl">@yield('admin_title')</h1>
+                        <h1 class="font-serif text-xl font-bold text-ink sm:text-2xl">@yield('admin_title')</h1>
                     </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
@@ -124,7 +125,13 @@
             </div>
         </header>
 
-        <main class="flex-1 px-5 py-7 sm:px-8">
+        @hasSection('admin_subnav')
+            <div class="no-print shrink-0 border-b border-paper-300 bg-white px-5 sm:px-8">
+                @yield('admin_subnav')
+            </div>
+        @endif
+
+        <main class="flex-1 overflow-y-auto px-5 py-6 sm:px-8">
             @if(session('success'))
                 <div role="status" class="mb-6 flex items-start justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900">
                     <span>{{ session('success') }}</span>
