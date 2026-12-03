@@ -25,7 +25,6 @@
             <div class="flex flex-col justify-between lg:col-span-6">
                 <div>
                     <div class="inline-flex items-center gap-2 rounded-full border border-paper-300 bg-white px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-navy shadow-sm">
-                        <span class="h-2 w-2 rounded-full bg-brass" aria-hidden="true"></span>
                         <span>{{ __('Jaipur') }} · {{ __('Est.') }} {{ $company['founded'] }}</span>
                         <span class="text-stone-300">|</span>
                         <span class="text-stone-600">{{ __('JDA & RAJ-RERA') }}</span>
@@ -47,7 +46,6 @@
                     <div class="mt-7 flex flex-wrap items-center gap-3">
                         <a href="{{ route('projects.index') }}" class="btn-navy">{{ __('Browse projects') }} →</a>
                         <a href="{{ route('projects.index', ['view' => 'units', 'unit_status' => 'available']) }}" class="btn-ghost">
-                            <span class="h-2 w-2 rounded-full bg-status-available" aria-hidden="true"></span>
                             {{ $inventory['available'] }} {{ __('units available now') }}
                         </a>
                     </div>

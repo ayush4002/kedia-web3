@@ -75,14 +75,12 @@
             </a>
             <a href="{{ route('account') }}" class="{{ $iconBtn }}" aria-label="{{ __('My account') }}">
                 <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0115 0"/></svg>
-                @if(session('customer_phone'))<span class="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-status-available ring-2 ring-paper-100"></span>@endif
             </a>
             <div class="ml-1 hidden items-center rounded-full border border-paper-300 bg-white p-0.5 text-[11px] font-semibold md:flex" role="group" aria-label="{{ __('Language') }}">
                 <a href="{{ route('language.switch', 'en') }}" class="rounded-full px-2.5 py-1 {{ $locale === 'en' ? 'bg-navy text-white' : 'text-stone-600 hover:text-ink' }}" @if($locale === 'en') aria-current="true" @endif lang="en">EN</a>
                 <a href="{{ route('language.switch', 'hi') }}" class="rounded-full px-2.5 py-1 {{ $locale === 'hi' ? 'bg-navy text-white' : 'text-stone-600 hover:text-ink' }}" @if($locale === 'hi') aria-current="true" @endif lang="hi">हिन्दी</a>
             </div>
             <button type="button" data-open="visitModal" class="btn-navy ml-2 hidden !py-2.5 lg:inline-flex">
-                <span class="h-2 w-2 rounded-full bg-brass" aria-hidden="true"></span>
                 {{ __('Book a Visit') }}
             </button>
             <button type="button" data-open="mobileNav" class="{{ $iconBtn }} xl:hidden" aria-label="{{ __('Open menu') }}">

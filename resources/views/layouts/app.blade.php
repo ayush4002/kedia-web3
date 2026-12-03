@@ -73,14 +73,12 @@
 
     @if(session('success'))
         <div role="status" class="no-print fixed right-4 top-24 z-[75] flex max-w-sm items-start gap-3 rounded-2xl border border-brass/40 bg-navy px-5 py-4 text-sm text-paper shadow-2xl">
-            <span class="mt-1.5 h-2 w-2 flex-none rounded-full bg-status-available"></span>
             <div class="flex-1">{{ session('success') }}</div>
             <button type="button" onclick="this.parentElement.remove()" class="text-paper/50 hover:text-paper" aria-label="{{ __('Dismiss') }}">&times;</button>
         </div>
     @endif
     @if(session('error'))
         <div role="alert" class="no-print fixed right-4 top-24 z-[75] flex max-w-sm items-start gap-3 rounded-2xl border border-terracotta/60 bg-navy px-5 py-4 text-sm text-paper shadow-2xl">
-            <span class="mt-1.5 h-2 w-2 flex-none rounded-full bg-terracotta"></span>
             <div class="flex-1">{{ session('error') }}</div>
             <button type="button" onclick="this.parentElement.remove()" class="text-paper/50 hover:text-paper" aria-label="{{ __('Dismiss') }}">&times;</button>
         </div>
